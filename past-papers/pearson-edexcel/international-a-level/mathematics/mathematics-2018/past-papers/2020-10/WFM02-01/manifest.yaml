@@ -13,7 +13,7 @@ series:
   normalized: 2020-10
   year: '2020'
   session_month: '10'
-  printed: October 2020
+  printed: October 2020; June 2020
   source: pdf_text
 paper:
   official_reference: WFM02/01
@@ -35,6 +35,17 @@ materials:
     source_url: https://archive.paperlords.org/library/IAL/Maths/May 2020/IAL_Maths_2020_May_FP2_MS_1784112918408.pdf
     collected_by: SyllabAI agent (2026-09-14 wave 8)
     note: 'official Pearson Edexcel document obtained from Paperlords (paperlords.org archive CDN); collected 2026-09-14 wave 8 (operator direction: update Edexcel to latest exam season + cover remaining subjects) catalog said May 2020; cover prints October 2020'
+- type: question-paper
+  path: qp.pdf
+  sha256: 5b9b1474f6d2c59a7a675cecfb8ec82c64a1f1f308bf8d3012e1a28403e09121
+  size_bytes: 429792
+  original_filename: 'Questionpaper-Unit2(WFM02)-October2020.pdf'
+  source:
+    source_type: third-party-archive
+    archive: 'XtremePapers (papers.xtremepape.rs)'
+    source_url: https://papers.xtremepape.rs/Edexcel/Advanced%20Level/Mathematics/2020%20Oct/Question-paper/Questionpaper-Unit2%28WFM02%29-October2020.pdf
+    collected_by: 'SyllabAI agent (2026-11-29 addendum-27 source-gap closure execution; operator ratification ''Ratify'' 2026-11-29 gateway trace 1a227a43f68b985d; re-fetch sha256-verified against the addendum-27 hunt records before placement)'
+    note: 'official Pearson Edexcel document obtained via XtremePapers; the October 2020 sitting reused the printed-for-summer-2020 paper (cover prints WFM02/01 Friday 15 May 2020); Q1 content matches the dir October 2020 MS answers (d3y/dx3 + 3*dy/dx + 3x*d2y/dx2 = -2 sin x); same accepted class as the shipped 2020-10/WME01-01 qp; the DAM has no public WFM02 que file (May/June 2020 and Oct 1-31 2020 dates swept)'
 - type: examiner-report
   path: er.pdf
   sha256: fdfdfbf0998e53dded686f4dab1ca845f67bce16bc83d42c4317e947238380de
@@ -56,6 +67,10 @@ identification:
   notes:
   - catalog said May 2020; cover prints October 2020
   - catalog said May 2020; cover prints October 2020
+  - '2026-11-29 addendum-27 source-gap closure (operator ratify trace 1a227a43f68b985d): qp.pdf placed from XtremePapers (Questionpaper-Unit2(WFM02)-October2020.pdf, cover prints WFM02/01 Friday 15 May 2020) - the October 2020 sitting reused the printed-for-summer-2020 paper; Q1 content matches the dir October 2020 MS answers; cross-ref the 2020-06/WFM02-01 dir; series.printed gains the printed-for series per the shipped 2020-10/WME01-01 record'
+
+  - '2026-11-29 addendum-27 correction note (operator ratify trace 1a227a43f68b985d): the sibling dir 2022-06/WFM02-02 retired as spurious - its ms.pdf was byte-identical to this dir ms.pdf (sha fc455bee96d5f246), i.e. the official /01 MS whose cover prints ''Paper 02'' as a cover artifact while its publications code WFM02_01_2206_MS and question paper log number P72402A are the /01 paper; no wfm02-02-que/rms exists on the public DAM (May-August 2022 swept), no archive carries a WFM02/02 QP, and the 2026 provisional timetable lists only WFM02/01 per series; one WFM02 paper exists in Summer 2022 and it is this dir'
+
 ingestion:
   agent: SyllabAI ingestion agent (wave-17 metadata normalization)
   run_date: '2026-09-15'

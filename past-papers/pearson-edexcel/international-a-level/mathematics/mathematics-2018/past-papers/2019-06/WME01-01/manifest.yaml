@@ -32,6 +32,17 @@ materials:
     source_url: null
     collected_by: operator (download date not recorded)
     note: official Pearson Edexcel document obtained via PMT; PMT watermark may be present in the file
+- type: question-paper
+  path: qp.pdf
+  sha256: 9bf1933e5e544fad0a73742351f28566201dc47e86e432f1c2b061a193fd15b1
+  size_bytes: 180469
+  original_filename: 'June 2019 (IAL) QP - M1 Edexcel.pdf'
+  source:
+    source_type: third-party-archive
+    archive: 'PhysicsAndMathsTutor.com'
+    source_url: https://pmt.physicsandmathstutor.com/download/Maths/A-level/M1/Papers-Edexcel/June%202019%20(IAL)%20QP%20-%20M1%20Edexcel.pdf
+    collected_by: 'SyllabAI agent (2026-11-29 addendum-27 source-gap closure execution; operator ratification ''Ratify'' 2026-11-29 gateway trace 1a227a43f68b985d; re-fetch sha256-verified against the addendum-27 hunt records before placement)'
+    note: 'official Pearson Edexcel document obtained via PMT; the PMT listing page omits the June 2019 QP but the CDN file exists; cover prints WME01/01 Monday 3 June 2019, 8 questions, total 75; Q1 CLM content matches the dir MS answer (6mu+8mu=3mu+2mv, impulse I=3mu)'
 - type: examiner-report
   path: er.pdf
   sha256: 8b76553073aa9e23291ec42e1944ea4347e0c1ee3c4912242405e470cbc6d227
@@ -51,7 +62,8 @@ identification:
   - WME01/01
   stray_prints: []
   session_printed: June 2019
-  notes: []
+  notes:
+  - '2026-11-29 addendum-27 source-gap closure (operator ratify trace 1a227a43f68b985d): qp.pdf placed from the PMT CDN (June 2019 (IAL) QP - M1 Edexcel.pdf, source_url recorded); PMT listing page omits the June 2019 QP (ledger na:pmt-not-listed) but the CDN file exists; cover prints WME01/01 Monday 3 June 2019, 8 questions, total 75; Q1 CLM content matches the dir MS answer (6mu+8mu=3mu+2mv, impulse I=3mu)'
 ingestion:
   agent: SyllabAI ingestion agent
   run_date: '2026-09-11'

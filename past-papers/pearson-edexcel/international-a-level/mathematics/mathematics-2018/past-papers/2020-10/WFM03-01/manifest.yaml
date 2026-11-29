@@ -13,7 +13,7 @@ series:
   normalized: 2020-10
   year: '2020'
   session_month: '10'
-  printed: October 2020
+  printed: October 2020; June 2020
   source: pdf_text
 paper:
   official_reference: WFM03/01
@@ -35,6 +35,17 @@ materials:
     source_url: https://archive.paperlords.org/library/IAL/Maths/May 2020/IAL_Maths_2020_May_FP3_MS_1784112920937.pdf
     collected_by: SyllabAI agent (2026-09-14 wave 8)
     note: 'official Pearson Edexcel document obtained from Paperlords (paperlords.org archive CDN); collected 2026-09-14 wave 8 (operator direction: update Edexcel to latest exam season + cover remaining subjects) catalog said May 2020; cover prints October 2020'
+- type: question-paper
+  path: qp.pdf
+  sha256: e86b6c8609a1d1cbd7594bc0fe266e21721ea90ab5116cd46ed4b86e54317c05
+  size_bytes: 484634
+  original_filename: 'wfm03-01-que-20201016.pdf'
+  source:
+    source_type: official-board-website
+    archive: 'Pearson qualifications portal (qualifications.pearson.com content-dam)'
+    source_url: https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Exam-materials/wfm03-01-que-20201016.pdf
+    collected_by: 'SyllabAI agent (2026-11-29 addendum-27 source-gap closure execution; operator ratification ''Ratify'' 2026-11-29 gateway trace 1a227a43f68b985d; re-fetch sha256-verified against the addendum-27 hunt records before placement)'
+    note: 'official Pearson Edexcel document downloaded directly from the board public DAM (October-dated file); the October 2020 sitting reused the printed-for-summer-2020 paper; bytes byte-identical to the corpus 2020-06/WFM03-01 dir qp.pdf (sha e86b6c8609a1d1cb - triple identity: 2026-11-27 hunt staging copy == in-repo 2020-06 blob == this fresh fetch); Q1 content matches the dir October 2020 MS answers (sinh 3x identity)'
 - type: examiner-report
   path: er.pdf
   sha256: ccbbfd10d80bee724775124474681da6be2024b3c97078dff34b0137cac9318c
@@ -56,6 +67,8 @@ identification:
   notes:
   - catalog said May 2020; cover prints October 2020
   - catalog said May 2020; cover prints October 2020
+  - '2026-11-29 addendum-27 source-gap closure (operator ratify trace 1a227a43f68b985d): qp.pdf placed from the official Pearson DAM (wfm03-01-que-20201016.pdf) - byte-identical to the 2020-06/WFM03-01 dir qp.pdf (sha e86b6c8609a1d1cb): the October 2020 sitting reused the printed-for-summer-2020 paper; Q1 content matches the dir October 2020 MS answers; series.printed gains the printed-for series per the shipped 2020-10/WME01-01 record'
+
 ingestion:
   agent: SyllabAI ingestion agent (wave-17 metadata normalization)
   run_date: '2026-09-15'

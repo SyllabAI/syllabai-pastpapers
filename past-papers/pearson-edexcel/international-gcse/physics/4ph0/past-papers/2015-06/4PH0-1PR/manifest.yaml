@@ -26,6 +26,17 @@ variant:
   note: regional variant of 4PH0/1P|2P; same duration as the non-R paper (printed on cover)
 materials:
 - {"type": "mark-scheme", "path": "ms.pdf", "sha256": "70cd66740d5e9263f979451183e73941e4b520956d8bb72150e0f33581b6d45b", "size_bytes": 524669, "original_filename": "4PH0_1PR_msc_20150819.pdf", "source": {"source_type": "official-board-website", "archive": "Pearson qualifications portal (qualifications.pearson.com content-dam)", "source_url": "https://qualifications.pearson.com/content/dam/pdf/Edexcel%20Certificate/Physics/2011/Exam%20materials/4PH0_1PR_msc_20150819.pdf", "collected_by": "SyllabAI agent (2026-09-28 4SC0 legacy wave)", "note": "official Pearson Edexcel document downloaded directly from the board's public DAM"}}
+- type: question-paper
+  path: qp.pdf
+  sha256: 06ccccea7abfc2e13396c65747e74843f78426ee1e3cf206a4278579681577f7
+  size_bytes: 343340
+  original_filename: 'June 2015 (R) QP - Paper 1P Edexcel Physics IGCSE.pdf'
+  source:
+    source_type: third-party-archive
+    archive: 'PhysicsAndMathsTutor.com'
+    source_url: https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/Edexcel-IGCSE/Paper-1/June%202015%20(R)%20QP%20-%20Paper%201P%20Edexcel%20Physics%20IGCSE.pdf
+    collected_by: 'SyllabAI agent (2026-11-29 addendum-27 source-gap closure execution; operator ratification ''Ratify'' 2026-11-29 gateway trace 1a227a43f68b985d; re-fetch sha256-verified against the addendum-27 hunt records before placement)'
+    note: 'official Pearson Edexcel document obtained via PMT; the PMT title prints ''Paper 1P'' but the file content is the regional paper 1PR (cover prints 4PH0/1PR Wednesday 20 May 2015 - Afternoon, 2 hours, Total Marks 120; footer barcode block *P44265A0136*); Q1 nuclear-fission content matches the dir official DAM MS 4PH0_1PR_msc_20150819.pdf Q1 answer; re-adjudicates the wave-10 na:pmt-mislabeled exclusion as the REPAIR-2026-09-25 ''PMT serves some R files under C titles'' class misread'
 - type: examiner-report
   path: er.pdf
   sha256: c455623a2f33fa50848764abca4ab8a62b27874c0495a30139300d916b72eab7
@@ -42,11 +53,14 @@ identification:
   - "partner_inference"
   confidence_rank: 3
   printed_references_seen:
+  - 4PH0/1PR
   session_printed: null
   notes:
   - "cover text did not yield a printed reference; identity (unit + paper number, session) taken from the official Pearson DAM listing label and the exam-date-coded filename; corroborated by sibling print-verified files in the same series"
   - "QP not present in Pearson's DAM (mark scheme only); no official blueprint can be extracted for this paper and coverage stays honestly unverified"
   - "cover carries the Science (Double Award) wording, attesting the 4SC0 sharing"
+  - '2026-11-29 addendum-27 source-gap closure (operator ratify trace 1a227a43f68b985d): the wave-10 ''QP not present'' note is re-adjudicated - the QP exists via PMT under a C-title (title prints ''Paper 1P'', content is the regional 1PR), the REPAIR-2026-09-25 ''PMT serves some R files under C titles'' class misread at wave-10; cover print-verified 4PH0/1PR Wednesday 20 May 2015 Afternoon 2h 120 marks, P-code P44265A; Q1 fission content matches the official DAM MS 4PH0_1PR_msc_20150819.pdf Q1 ''(producing 2) daughter nuclei''; qp.pdf placed (sha 06ccccea7abfc2e1, 36 pp); the recorded DAM absence for an official QP file itself stands'
+
 ingestion:
   agent: SyllabAI ingestion agent (4SC0 legacy wave)
   run_date: 2026-09-28

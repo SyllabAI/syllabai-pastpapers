@@ -13,7 +13,7 @@ series:
   normalized: 2020-10
   year: '2020'
   session_month: '10'
-  printed: October 2020
+  printed: October 2020; June 2020
   source: pdf_text
 paper:
   official_reference: WFM01/01
@@ -35,6 +35,17 @@ materials:
     source_url: https://archive.paperlords.org/library/IAL/Maths/May 2020/IAL_Maths_2020_May_FP1_MS_1784112916277.pdf
     collected_by: SyllabAI agent (2026-09-14 wave 8)
     note: 'official Pearson Edexcel document obtained from Paperlords (paperlords.org archive CDN); collected 2026-09-14 wave 8 (operator direction: update Edexcel to latest exam season + cover remaining subjects) catalog said May 2020; cover prints October 2020'
+- type: question-paper
+  path: qp.pdf
+  sha256: 27fb036c8fcccb97970f412919448cff1d171e4903a76c951e9f828ac835a667
+  size_bytes: 481809
+  original_filename: 'Questionpaper-Unit1(WFM01)-October2020.pdf'
+  source:
+    source_type: third-party-archive
+    archive: 'XtremePapers (papers.xtremepape.rs)'
+    source_url: https://papers.xtremepape.rs/Edexcel/Advanced%20Level/Mathematics/2020%20Oct/Question-paper/Questionpaper-Unit1%28WFM01%29-October2020.pdf
+    collected_by: 'SyllabAI agent (2026-11-29 addendum-27 source-gap closure execution; operator ratification ''Ratify'' 2026-11-29 gateway trace 1a227a43f68b985d; re-fetch sha256-verified against the addendum-27 hunt records before placement)'
+    note: 'official Pearson Edexcel document obtained via XtremePapers; the October 2020 sitting reused the printed-for-summer-2020 paper (cover prints WFM01/01 Monday 11 May 2020); Q1 content matches the dir October 2020 MS answers (f(1.4)=-0.435673 / f(1.5)=0.598356 Newton-Raphson from 1.4); same accepted class as the shipped 2020-10/WME01-01 qp; the DAM has no public WFM01 que file (May/June 2020 and Oct 1-31 2020 dates swept)'
 - type: examiner-report
   path: er.pdf
   sha256: 19d37ac924999f5214899c8d34056ce4bb24e2a0f9e91423dc53ec9dd81adea7
@@ -56,6 +67,8 @@ identification:
   notes:
   - catalog said May 2020; cover prints October 2020
   - catalog said May 2020; cover prints October 2020
+  - '2026-11-29 addendum-27 source-gap closure (operator ratify trace 1a227a43f68b985d): qp.pdf placed from XtremePapers (Questionpaper-Unit1(WFM01)-October2020.pdf, cover prints WFM01/01 Monday 11 May 2020) - the October 2020 sitting reused the printed-for-summer-2020 paper; Q1 content matches the dir October 2020 MS answers; cross-ref the 2020-06/WFM01-01 dir; series.printed gains the printed-for series per the shipped 2020-10/WME01-01 record'
+
 ingestion:
   agent: SyllabAI ingestion agent (wave-17 metadata normalization)
   run_date: '2026-09-15'
