@@ -3244,3 +3244,121 @@ lane and the mathematics-2018 lane now carry no unimaged QP sides from the
 addendum-27 placements.
 
 Base `a10c6d2a`.
+
+
+## The 11-lane imaging queue: corpus census + Phase-A probe + Wave I proposal (Task 46 addendum 31, 2026-11-30)
+
+Operator directive: *"proceed with remaining"* (2026-11-30, gateway trace
+1a228f69ebeed031). No recycle this session — at session open local main ==
+origin/main == `e8f48491` (the addendum-30 tip), sparse-lean armed with the
+recorded 4 patterns + 11 execution-dir extensions, status clean; the
+recovery playbook was not needed. The remaining queue of record (per the
+Task-44/45/46 queue updates) is the 11 zero-image humanities/commercial
+IGCSE lanes + the `4x*` modular lanes, all on the committed trim-v3 stage.
+This addendum: the corpus state census (zero mutation), the Phase-A
+frozen-route probe on 22 representative dirs, and the Wave I proposal
+(awaiting ratify).
+
+### Corpus census at `e8f48491` (git plumbing + one temporary sparse extension, zero mutation)
+
+- 6,758 manifest-holding unit dirs total. pearson-edexcel 3,225: INDEX 1,635;
+  qp sources 3,173 with 1,629 imaged; ms sources 3,132 with 1,607 imaged;
+  90,435 PNGs. cambridge-international 3,533: INDEX 1,862; qp imaged
+  1,862/3,531; ms imaged 1,579/3,532; 45,889 PNGs.
+- **Stamp census** (first row of every one of the 3,497 INDEX.jsonl blobs,
+  materialized through a temporary sparse extension
+  `past-papers/**/images/INDEX.jsonl` + `git sparse-checkout reapply`, then
+  restored; scripts/task46_31_stamp_census2.py): CIE lanes (0580/9709/0620/
+  9701/0625/9702) carry the repo-1/repo-2 harvest stamps
+  (`SyllabAI/syllabai-experimental[-2]`) — the topical-crop lineage, not the
+  pastpapers trim-v3 program; their ~1,669 qp + ~1,954 ms unimaged sides are
+  a separate backlog out of this proposal's scope. **WPH/WBI11–16 still
+  carry the v2-wave stamp `@2f97e4621a`** — the only W*11–16 families never
+  redone to trim-v3 (mathematics-2018 `@06cec79867`, WCH11–16
+  `@a31b702241`, 4sd0 `@96c4f41d6d`/`@f96c584a47` all trim-v3); 250 dirs
+  flagged as a redo candidate for the operator's queue (no directive has
+  ever named it). W*01–06 legacy science lanes carry repo-2-era stamps;
+  4MA1-1H 2020-06 `@41097cc15a` is the gold-fixture lineage the trim-v3
+  rebuild validated against (50/58 byte-identical, left in place); WMA01/
+  WMB0/WMB1/WPS01/WEC01/WPH01 carry `@ab92cee62a`.
+- Ledger `file-gap-sweep.csv`: 743 normalized, 105 planned (29 qp + 76 ms),
+  139 `na:*` dispositions — the planned rows sit outside the imaging
+  program's closed lanes.
+- Per-lane zero-image block at the tip: the 11 queued lanes (4ec1 44, 4ac1
+  41, 4bs1 40, 4cp0 38, 4cm1 36, 4it1 27, 4ea1 26, 4et1 24, 4ge1 24, 4hb0
+  26, 4hb1 39 = 365 dirs), the 4x* modular lanes (28), GCE-2008 science ×3
+  (225), and the old W* non-science lanes (WAC/WBS/WEC/WIT/YLA1/WPS02–04/
+  4ba0/4eb0/4eb1/4ec0/4it0 ≈ 400); partial tails: legacy W*01–06 science
+  (47–92%), 4ma0 96/111, 4ch0 40/44.
+
+### Phase-A probe (scripts/task46_31_lane11_probe.py; stage `lane11_stage/` outside the repo)
+
+- 22 dirs = first + last series of each lane (with their R-variants), frozen
+  standard route both sides: `render_session(sides=('qp','ms') or existing
+  side, ref_check='text', body_extent_mode='widest-family',
+  qp_text_source='pdf', qp_scan='off', qp_marker_mode='task44')`; lib
+  materialized from the HEAD blob (`ecfa03d3d5` == the `a10c6d2a`
+  FOOTER_RE-tolerance lib of record); fresh interpreter per render;
+  determinism ×2 whole-tree sha256 byte-exact; worktree clean verified
+  before and after; report + stage trees outside the repo.
+- **18/22 GREEN** with det2 ×2 byte-exact, complete marker chains, and
+  footer marks parsed on every footer-bearing crop:
+  4EC1-01/02R (1..4, 80), 4AC1-01 (1..18, 100) / 4AC1-02R (1..2, 50),
+  4BS1-01/02R (1..4, 80), 4CP0-01 (1..6, 80), 4CM1-01R/02R (1..4, 80),
+  4IT1-01 (1..5, 100), 4HB0-01 (1..13, 120, qp-only dir), 4HB1-01 (1..9, 90)
+  / 4HB1-02 (1..7, 90), 4EA1-01 (1..7), 4EA1-02R (1..4, 120), 4ET1-02R
+  (1..22), 4GE1-01 (1..6), 4GE1-02R (1..9), 4ET1-01 refused.
+- **13/22 gate-clean** under the frozen marks gate (footer sum == printed
+  total exactly): 4EC1 ×2 (80/80), 4AC1 ×2 (100/100, 50/50), 4BS1 ×2
+  (80/80), 4CP0-01 (80/80), 4CM1 ×2 (80/80), 4IT1-01 (100/100), 4HB0-01
+  (120/120), 4HB1 ×2 (90/90 both).
+- **5/22 render green but hit the new CHOICE-SECTION marks class**: the
+  footer events are real and per-question correct, but the papers instruct
+  "Answer ONE/TWO question(s) only" sections, so the footer sum exceeds the
+  printed candidate total by design — 4GE1-01 (111 vs 62; two-of-three
+  25s + one-of-three 12s = 62 exactly), 4GE1-02R (240 vs 105; the 48-page
+  QP + resource booklet, sections at 25/25/25 + 20/20/20 + 35/35/35 with
+  per-section choice), 4EA1-01 (135 vs 90; answer-all 45 + one-of-two 45),
+  4EA1-02R (120 vs 60; one-of-two 30 + one-of-two 30), 4ET1-02R (660 vs 60;
+  answer TWO of 22 × 30). The selectable-subset sum equals the printed
+  total in every case — a well-formed generalization, but it is new gate
+  machinery and needs its own battery.
+- **4/22 refusals** (frozen-route TrimError, probe stderr recorded in the
+  stage report): 4CP0-02C 2026-06 (ref_check: the digital cover prints the
+  `4CP0/2C` encoding; the padded manifest ref `4CP0/02C` never appears as a
+  contiguous string — split/encoding-wording class, Task-44 lineage),
+  4HB0-02 2019-01 (scanned QP, 14 text chars on pages 1-2 — the no-text-
+  layer class; its identification is already wave-14 operator-ratified with
+  the F12 encoding ruling, so `ref_check='ratified'` + the OCR route is the
+  recorded disposition path), 4IT1-02 2025-11 (`QP marker chain empty` —
+  gutter instrumentation class, addendum-23 lineage), 4ET1-01 2023-01
+  (`QP: run max 13 != expected 1` — DP run gate, new sighting).
+
+### Wave I proposal (awaiting operator ratify)
+
+- **Wave I-a — frozen-route full-lane render** of the 11 lanes (365 dirs;
+  qp-only/ms-only sessions render the existing side, v2-wave scope
+  convention) with per-dir gates at execution: ref_check='text' (the two
+  probe-evidenced text-class refusals queue), marker chain complete 1..N,
+  the 10-gate QA, and the marks gate **frozen sum==printed** — choice-class
+  dirs REFUSE under it and queue for Wave I-b rather than shipping wrong
+  totals. Per-family images commits + a docs addendum 32 execution record;
+  no lib change expected for this wave.
+- **Wave I-b — the choice-section marks gate generalization**: a second lib
+  commit gated on its own pre-commit inertness battery (4MA1 gold A/B ×3
+  byte-identical, shipped v3 rows byte-verbatim across every stamp class,
+  task44 refusal unchanged, the addendum-23/29 probe projections reproduced)
+  — parse the section choice instructions, group footer events by section,
+  gate on `selectable-subset sum == printed` (+ per-question marks exact);
+  then re-run the queued choice-class dirs. Non-choice dirs stay on the
+  default gate (battery proves inertness).
+- **Wave I-c — the `4x*` modular lanes** (28 dirs, 2025-06 modulars) on the
+  same frozen route, same gates.
+- **Queue candidates flagged, not proposed here** (operator's call): the
+  WPH/WBI11–16 v2→trim-v3 redo (250 dirs, the only W*11–16 families on the
+  superseded stage — the stamp-census finding above); the legacy W*01–06
+  science partial tails; the CIE unimaged backlog (different imaging
+  lineage); the GCE-2008 science and old-W* non-science lanes; the Task-42-R
+  docs rewrite.
+
+Base `e8f48491`.
