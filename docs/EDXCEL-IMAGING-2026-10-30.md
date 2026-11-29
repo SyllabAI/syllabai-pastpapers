@@ -3158,3 +3158,89 @@ clean before and after every phase.
 Wave G images commit `76170587` (149 files changed, 144 insertions: 144
 PNGs + 5 INDEX edits), lean sparse restored, worktree clean. Wave H next
 in this addendum.
+
+### Wave H — QP append, 2015-06/4PH0-1PR on the patched lib (+31 PNGs), images commit `dc40b63b`
+
+- **Lib patch** (commit `a10c6d2a`, pushed before Phase A per the wave-D/E/F
+  convention): `FOOTER_RE` number→connector hard space → `\s+` and
+  `marks?` → `[Mm]arks?` — the ratified third-instance generalization.
+  **Pre-commit inertness battery 24/24** (`scripts/task46_30_lib_battery.py`,
+  stage renders outside the repo, fresh interpreter each, threaded):
+  gold A/B ×3 whole-tree byte-identical @`1580a83d04` (2020-06/4MA1-1H
+  `fd785aa536faff92` = 29 PNGs + INDEX per tree — the "60 files" of the
+  d1453792-era message is the A/B pair 2×30; 2016-01/2P `5889fd6e0b5ba98d`;
+  2018-06/2P `ff52cdc7463b9537`); the addendum-23 footer-tolerance dir
+  2015-06/2PR `fdbcdb8c25a2e40c` and the wave-F size13 dir 2018-01/2P
+  `fbc3982d9674b43e` reproduce their probe projections byte-exact under
+  the widened `FOOTER_RE`; **shipped v3 qp rows byte-verbatim ×14** across
+  every trim-v3-lineage stamp — `@06cec79867` (2020-06 WME01/WFM01/WFM02/
+  WFM03/WST03-01 + 2019-01 + 2019-10 WME01-01, modal route) / `@9ee54268ba`
+  (2021-10/WFM03-01) / `@500635eb49` (2012-01/1P) / `@86e49759e2` (2014-01 +
+  2017-01/1P) / `@1580a83d04` (2011-06/2P) / `@dc9d63e0f1` (2015-06/2PR
+  task44 + 2018-01/2P size13) — with staged PNG rehashes vs the row
+  records; MS-side inertness ×2 (`4fda87aa53d5f3fe`/`6b570c420e6ef54d` ==
+  the wave-C staging digests; `FOOTER_RE` is referenced only inside
+  `qp_footers`/`qp_footer_events` so MS rows are structurally immune); the
+  2018-01/2P task44 clean refusal unchanged (TrimError "QP marker chain
+  empty"); same-blob cross-check ×2 (the Wave G 2020-10/WFM03-01 +
+  WST03-01 renders vs the shipped 2020-06 rows: qp.pdf blobs byte-identical
+  per the addendum-27 triple identity → rows equal modulo the recorded
+  session-bound metadata fields, PNG sha256 fields equal). Structural
+  exclusions documented: the 3 broken-CMap OCR-route dirs parse footers
+  via the untouched case-insensitive `FOOTER_RE_OCR` (as does the scanned
+  2019-06/WMA12-01 dir); the v2-era/harvest stamps (`@41097cc15a`,
+  `@59e881615b`, `@22b788076d`, `local:pp_harvest_work`) are not
+  trim-v3-lib lineage rows.
+- **Projection correction recorded at execution** (the addendum-29 table
+  projected +35 rows / INDEX 65 → 100 from the FROZEN-lib probe render):
+  the patched-vs-frozen A/B (mandated by the ratified gates) proves the
+  widened `FOOTER_RE` also (a) recovers the three evaded marks entries
+  exactly on their footer-bearing rows (q1 4 on `qp_q01_p03`, q7 13 on
+  `qp_q07_p19_cont`, q10 12 on `qp_q10_p26_cont`; sum 91 → 120) and
+  shortens those three crops (footer line excluded from the ink bbox:
+  1493→1173 / 1600→451 / 1599→752 tall; the other 28 common files
+  byte-identical; rows identical after stripping marks entries + the
+  provenance head), and (b) suppresses the four frozen-lib artifact strips
+  `qp_q01_p04_cont` / `qp_q07_p20_cont` / `qp_q10_p27_cont` /
+  `qp_q10_p28_cont` — three overlap tails of pages already covered by the
+  next question's base crop (`q02_p04` / `q08_p20` / `q11_p28`,
+  byte-identical across the A/B; the q1 tail's lighting-circuit content
+  visually confirmed fully contained in `qp_q02_p04`) plus the blank
+  frame-only p27. The faithful patched-route output is therefore **31 rows
+  = 2 page + 29 crops**, INDEX 65 → **96** (+31/−0).
+- Phase A 0 failures: two fresh renders byte-identical (det2 tree
+  `d579450adc4aa5d8`); the A/B recorded; census 31 rows, chain COMPLETE
+  1..12, **marks exactly-once sum 120 == printed 120** ("The total mark
+  for this paper is 120" exactly-once — the gate that refused under the
+  frozen lib); schema parity; provenance manifest==blob==source_pdf
+  `06ccccea7a`; HEAD prestate 65.
+- Phase B 0 failures: third fresh render byte-exact; INDEX merge-append
+  +31/−0 byte-verbatim (65 → 96; the 36 ms + 29 topical rows untouched);
+  31 PNGs placed under `images/qp/`; whole-dir INDEX==tree; isolation only
+  the 1 INDEX modified + 31 untracked confined; `git add --sparse`
+  numstat +31/−0.
+- Visual ratification recorded at execution: the 4PH0/1PR cover (re-used
+  from the Wave G contact) and the q7 p19 footer-repaired crop — part
+  (iii) + the average-speed answer line, footer excluded, no furniture.
+- Rows carry `src.repo` `syllabai-pastpapers@a10c6d2ac0` (the lib commit
+  at execution); the addendum-27 provenance (PMT re-adjudication source)
+  lives in the manifest qp `source.note` (placed in 352ace05); the row
+  `source_pdf` sha/bytes verify against it (manifest==blob==source_pdf
+  gate green).
+
+Wave H images commit `dc40b63b` (32 files changed, 31 insertions: 31 PNGs
++ 1 INDEX edit), lean sparse restored, worktree clean.
+
+### Disposition
+
+Both ratified waves executed and pushed: mathematics-2018 Wave G
+(`76170587` + docs part 1 `035cb447`) and 4ph0 Wave H (`a10c6d2a` lib +
+`dc40b63b` images + this docs record). **All 6 addendum-27 QP placements
+are now imaged on the trim-v3 format of record**: +175 PNGs total (144 + 31
+against the projected +179 — the −4 being the frozen-lib artifact strips
+the ratified patch itself eliminates), 6 INDEXes grown by merge-append
+only, zero manifest/pdf changes, zero source changes. The physics 4ph0
+lane and the mathematics-2018 lane now carry no unimaged QP sides from the
+addendum-27 placements.
+
+Base `a10c6d2a`.
