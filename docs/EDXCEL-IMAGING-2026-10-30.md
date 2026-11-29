@@ -3096,3 +3096,65 @@ phase (census + staging reads only; the stage trees + JSON report live
 outside the repo at `qp6_stage/`; worktree clean before and after).
 
 Base `fb678c66`.
+
+
+## Waves G + H QP-append executed (Task 46 addendum 30, 2026-11-30)
+
+Operator directive: *"Ratify"* (2026-11-30, gateway trace
+1a2289fe10769e89) — the addendum-29 proposal executed unchanged: Wave G
+(5 frozen-route math dirs) first, Wave H (2015-06/4PH0-1PR) after the
+patched-lib battery. Recycle recovery first (fifth recycle: local main
+stale at `ab92cee` + 55,277 pseudo-deletions + sparse lost; sparse-lean
+re-armed from the recorded 4 patterns; pure-ff ref move to origin
+`713d350b`; status 0), then the preflight census (batched INDEX
+materialization through a temporary sparse extension — the partial clone
+(blob:none, shallow) lazy-fetches per-blob otherwise; 463 candidate dirs
+enumerated, worktree clean before/after) and executor persisted at
+`scripts/task46_30_gh_exec.py` with all renders in fresh interpreters on
+stage copies outside the repo (`task46_30_stage/`), worktree verified
+clean before and after every phase.
+
+### Wave G — QP append, 5 frozen-route dirs (+144 PNGs), images commit `76170587`
+
+- Phase A 0 failures per dir: two fresh renders byte-identical AND the
+  addendum-29 probe projection equality **byte-exact** vs the surviving
+  `qp6_stage` pass-1 staging — no substitutions needed (the probe used the
+  identical dash-form `paper_code` + provenance head `dc9d63e0f1`;
+  whole-tree sha256 `b726ce0fc715b603` / `a730df9327c202a5` /
+  `d13269de85eae78b` / `5a5eb6cd3d75c71e` / `06745cd84fa349ac`); census
+  28/32/28/32/24 rows = 1 page + 27/31/27/31/23 crops, chains COMPLETE
+  1..8 x4 / 1..7 (WST03), marks exactly-once == printed 75 ("The total
+  mark for this paper is 75" exactly-once on every cover — the gate regex
+  works on the IAL math covers verbatim), schema parity vs the shipped
+  2016-01 v3 qp rows, provenance manifest==blob==source_pdf
+  (`9bf1933e5e`/`27fb036c8f`/`5b9b1474f6`/`e86b6c8609`/`9d09e3b116` ==
+  the addendum-27 hunt records), HEAD prestates 22/24/22/21/12 == the
+  addendum-29 idx-now table.
+- Phase B 0 failures: third fresh render byte-exact; INDEX merge-append
+  +28/+32/+28/+32/+24, −0 each (22→50, 24→56, 22→50, 21→53, 12→36 ==
+  the addendum-29 idx-after table); 144 PNGs placed under `images/qp/`;
+  whole-dir INDEX==tree; isolation only the 5 INDEXes modified + 144
+  untracked confined to `images/qp/`; `git add --sparse` numstat +N/−0 x5.
+- Visual cover ratification 6/6 recorded at execution (4SC0 convention):
+  WME01/01 Monday 3 June 2019 Mechanics M1 75 (P55872A); WFM01/01 Monday
+  11 May 2020 F1 75 (P65754A); WFM02/01 Friday 15 May 2020 F2 75
+  (P64154A); WFM03/01 Monday 8 June 2020 F3 75 (P64770A); WST03/01
+  Tuesday 16 June 2020 S3 75 (P64769A); 4PH0/1PR Wednesday 20 May 2015
+  Afternoon 2h 120, barcode block P44265A — the four 2020-10 reuse dirs
+  print their printed-for-summer sitting dates exactly as the addendum-27
+  re-adjudication records; WFM03-01 and WST03-01 qp.pdf blobs are
+  byte-identical to the corpus 2020-06 dir QPs (the addendum-27 triple
+  identity), WFM01/WFM02/WME01 are different scans of the same printed
+  papers. q1-crop spot check (part markers (a)/(b)/(c), right-margin
+  marks, answer rules, no footer) and the 1PR formulae-sheet page row
+  green.
+- Provenance note: the INDEX rows carry the frozen trim-v3 `NOTE_STR` per
+  the byte-exact probe projections; the addendum-27 provenance (the
+  printed-for-summer reuse; the PMT re-adjudication source) lives in the
+  manifests' qp.pdf `source.note` fields (placed in 352ace05) and the
+  rows' `source_pdf` sha256/bytes verify against those manifest entries
+  (manifest==blob==source_pdf gate green per dir).
+
+Wave G images commit `76170587` (149 files changed, 144 insertions: 144
+PNGs + 5 INDEX edits), lean sparse restored, worktree clean. Wave H next
+in this addendum.
