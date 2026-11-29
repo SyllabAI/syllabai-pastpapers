@@ -3005,3 +3005,94 @@ candidate; the WFM/WME QPs join the existing render program). No INDEX or
 images changes were made in this execution.
 
 Base `de27b229`.
+
+---
+
+## QP imaging route probes for the 6 addendum-27 placements: 5 frozen-route greens + 1 FOOTER_RE tolerance candidate (Task 46 addendum 29, 2026-11-30)
+
+Operator directive: *"Proceed"* (2026-11-30, gateway trace
+1a2284f8fe2957cd) — opening the explicitly-queued next item from addendum
+28: route probes + proposals for imaging the 6 newly-placed QP sides.
+Phase A only, zero repo mutation: recycle recovery first (local main stale
+at `ab92cee` + 55,277 pseudo-deletions + sparse lost; sparse-lean re-armed
+from the recorded 4 patterns; pure-ff ref move to origin `fb678c66`; status
+0), then all 6 dirs' qp.pdf / ms.pdf / manifest blobs materialized to
+`qp6_stage/` OUTSIDE the repo and every probe read the STAGE copies (the
+trim lib materialized from the HEAD blob, git sha1 `c19d1a01` == the
+ratified lib-trio commit `dc9d63e0`; fresh interpreter per render;
+worktree verified clean before and after). Probe driver persisted at
+`scripts/task46_qp6_phaseA_probe.py` (session workspace, outside the repo).
+
+### Frozen-route projections (`scripts/task46_qp6_phaseA_probe.py`)
+
+Route (frozen, wave-E class QP append):
+`render_session(sides=('qp',), ref_check='text',
+body_extent_mode='widest-family', qp_text_source='pdf', qp_scan='off',
+qp_marker_mode='task44')`. Determinism ×2 byte-exact per dir (whole-tree
+hash over the emitted images tree).
+
+- **5/6 GREEN — 2019-06/WME01-01 + the four 2020-10 reuse dirs**:
+  `ref_check='text'` passes on every cover (the reuse covers print the
+  paper reference despite carrying the summer-2020 sitting date), chains
+  complete (1..8 for the WFM/WME units, 1..7 for WST03), detected marks ==
+  printed "75" exactly-once per question on all five, determinism ×2 green.
+- **2015-06/4PH0-1PR: chain green, marks-token refusal class** — the route
+  renders 35 rows (2 page rows = cover + formulae sheet + 33 crops), chain
+  COMPLETE 1..12, the 4PH0/1PR reference passes the literal text gate, but
+  detected marks 91 != printed 120: three of the twelve footers evade the
+  frozen `FOOTER_RE` `\(Total for Question (\d+) (?:is|=)\s*(\d+) marks?\)`:
+  - q1 prints `= 4 Marks)` — capital-M "Marks"; the frozen pattern's
+    `marks?` is lowercase-only;
+  - q7 and q10 print a DOUBLE space between the question number and the
+    connector (`Question 7  = 13 marks`, `Question 10  = 12 marks`) — the
+    frozen pattern has one hard space there (the addendum-23 tolerance only
+    widened the connector→number side).
+  The printed footers sum exactly 120 (4+15+5+8+11+13+13+9+8+12+6+16), so
+  after the tolerance the marks == printed gate projects 120 == 120. This
+  is the third instance of the recorded marks-token instrumentation class
+  (addendum-19 2015-06/2PR q5 fused-spelling, addendum-23 tolerance, wave-E
+  execution) — same lineage, new spelling variants.
+- The physics dir's existing `images/qp/` holds 29 legacy exam-mate topical
+  crops (INDEX 65 rows = 36 ms + 29 qp topical): append-only, topical rows
+  preserved byte-verbatim (the wave-A merge-append class). The math dirs'
+  INDEXes carry ms rows only (12–24 rows) — v3 qp rows are pure additions
+  (+N/−0). INDEX==tree QA extends naturally.
+
+### Proposal (awaits operator ratify) — two QP-append waves, +179 PNGs
+
+| dir | idx now | QP rows | idx after |
+|---|---|---|---|
+| 2019-06/WME01-01 | 22 | +28 (1 page + 27 crops) | 50 |
+| 2020-10/WFM01-01 | 24 | +32 (1 page + 31 crops) | 56 |
+| 2020-10/WFM02-01 | 22 | +28 (1 page + 27 crops) | 50 |
+| 2020-10/WFM03-01 | 21 | +32 (1 page + 31 crops) | 53 |
+| 2020-10/WST03-01 | 12 | +24 (1 page + 23 crops) | 36 |
+| 2015-06/4PH0-1PR | 65 | +35 (2 page + 33 crops) | 100 |
+
+1. **Wave G — QP append, 5 frozen-route dirs** (+144 PNGs; no lib change;
+   the exact frozen route above; marks == printed gate green as probed;
+   `qp_p01` page rows per the trim-v3 rule 7 — the math units carry no
+   in-paper formula sheet).
+2. **Wave H — QP append, 2015-06/4PH0-1PR** (+35 PNGs) gated on the
+   `FOOTER_RE` tolerance generalization: hard space number→connector →
+   `\s+`, and `marks?` → `[Mm]arks?`. Execution order: patched-lib gold A/B
+   inertness battery first (4MA1 2020-06 1H gold 60 files byte-identical;
+   shipped v3 dirs' INDEX rows byte-verbatim; the addendum-23
+   footer-tolerance dir and the wave-F size13 dir reproduce their probe
+   projections byte-exact under the widened FOOTER_RE) → then the append on
+   the patched lib (marks gate projects 120 == 120, chain unchanged 1..12).
+3. Per-dir execution gates (both waves): the addendum-16 10-gate QA suite
+   plus the marks == printed-total gate; determinism ×2 byte-exact; per-dir
+   visual cover ratification recorded at execution (4SC0 convention);
+   provenance head = the lib commit at execution; `source_pdf` notes carry
+   the addendum-27 provenance (the four 2020-10 dirs record the
+   printed-for-summer reuse; 1PR records the PMT re-adjudication source);
+   single images commit per wave; docs record per wave; push.
+4. INDEXes: merge-append only, topical rows byte-verbatim everywhere, ms
+   rows untouched, no other tree changes.
+
+Status: proposal awaiting operator ratify. No repo file mutated in this
+phase (census + staging reads only; the stage trees + JSON report live
+outside the repo at `qp6_stage/`; worktree clean before and after).
+
+Base `fb678c66`.
