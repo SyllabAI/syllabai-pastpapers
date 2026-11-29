@@ -2946,3 +2946,62 @@ dissolved as a corpus artifact.** No lane file mutated in this phase
    frozen-standard discipline); no INDEX/images changes anywhere.
 
 Base `3722ff36`.
+
+## Source-gap closure executed: all 7 recorded gaps resolved, both lanes at zero source gaps (Task 46 addendum 28, 2026-11-29)
+
+Operator directive: *"Ratify"* (2026-11-29, gateway trace `1a227a43f68b985d`)
+— the addendum-27 source-gap closure proposal executed unchanged, with the
+recommended WFM02-02 disposition (full retirement; Option A).
+
+**Phase A 0 failures** (sandbox-recycle recovery first: worktree gutted +
+local main stale at `ab92cee` again — ref moved pure-ff to origin/main
+`de27b229`, sparse-lean re-armed from the recorded patterns plus the
+execution dirs, `git status` 0): all 6 sources re-materialized in
+outside-repo staging and gate-verified against the addendum-27 records —
+sha256 prefixes / byte sizes / page counts all exact (`06ccccea7abfc2e1`
+343,340 B 36 pp; `9bf1933e5e544fad` 180,469 B 28 pp; `27fb036c8fcccb97`
+481,809 B 32 pp; `5b9b1474f6d2c59a` 429,792 B 28 pp; `e86b6c8609a1d1cb`
+484,634 B; `9d09e3b116e6283e` 307,129 B) and cover tokens re-checked on the
+four third-party files (4PH0/1PR Wednesday 20 May 2015 P44265A 120 marks;
+WME01/01 Monday 3 June 2019 75; WFM01/01 11 May 2020; WFM02/01 15 May 2020).
+The two DAM officials were re-fetched FRESH from
+`qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Exam-materials/`
+(the live URL pattern found this session — hyphenated `Exam-materials`; the
+space-form probes 302 to Pearson's 404 page) and are byte-identical to the
+in-repo 2020-06 dir QP blobs (triple identity: hunt staging == in-repo blob
+== fresh fetch). Pre-state gates: all 6 target dirs held exactly
+er+manifest+ms (no qp.pdf); WFM02-02 inventoried (29 files).
+
+**Phase B 0 failures**: 6 qp.pdf placed (bytes == staging, sha re-verified
+in the worktree); 6 manifests edited (question-paper materials block +
+source provenance + identification notes; `series.printed` gains the
+printed-for series "October 2020; June 2020" on the four 2020-10 dirs per
+the shipped WME01-01 record; WFM02-01 gains the WFM02-02 correction note;
+the physics dir gains the wave-10 re-adjudication note + printed reference
+4PH0/1PR); `2022-06/WFM02-02` retired (`git rm -r`, 29 files);
+`docs/ledger/file-gap-sweep.csv` re-statused ×7 (6 `normalized` with source
+URLs recorded; WFM02/02 2022-06 → `na:corpus-artifact`; the 4PH0/1PR row's
+`na:pmt-mislabeled` re-adjudicated). Gates: YAML re-parse ×6 green
+(materials==3, qp sha/size exact, series.printed exact), status-path audit
+green (6 adds + 6 manifests + 1 ledger + 29 deletions confined to the
+retired dir, nothing else — INDEXes and images untouched).
+
+Corpus commit `352ace05` (42 paths: 6 qp.pdf + 6 manifests + 1 ledger +
+29 removals) pushed.
+
+### Census effect — both lanes reach zero source gaps
+
+mathematics-2018 MS-ONLY-SOURCE 6 → 0; 4ph0 MS-ONLY-SOURCE 1 → 0. Every
+"source gap" line recorded across addenda 15–26 (2015-06/4PH0-1PR no-QP;
+the math lane MS-ONLY-SOURCE dirs) is superseded by this record: the six
+dirs now carry qp.pdf with print-verified provenance, and the seventh was a
+corpus artifact (a dir for a paper that does not exist), not a gap. Nothing
+in the Edexcel lane waits on operator-supplied sources any more.
+
+**Explicitly out of scope (per the proposal)**: imaging the 6 newly-placed
+QP sides — those need their own route probes + proposals under the
+frozen-standard discipline (the 1PR QP opens a fresh physics lane-side
+candidate; the WFM/WME QPs join the existing render program). No INDEX or
+images changes were made in this execution.
+
+Base `de27b229`.
