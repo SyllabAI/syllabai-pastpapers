@@ -98,13 +98,26 @@ NOTE_STR = (
 )
 
 FOOTER_RE = re.compile(
-    r"\(Total for Question (\d+) (?:is|=)\s*(\d+) marks?\)")
+    r"\(Total for Question (\d+)\s+(?:is|=)\s*(\d+) [Mm]arks?\)")
 # Task-46 instrumentation: the (?:is|=) connector's hard space became
 # \s* — the 2015-06/4PH0-2PR q5 footer prints the fused spelling
 # '(Total for Question 5 =12 marks)' (print spacing fuses '=' and '12'
 # into one token), which the hard space missed (marks 48 != printed 60).
 # The tolerance only admits the fused spelling; every healthy sibling
 # prints '= 12' and matches identically (gold A/B byte-identical).
+# Task-46 addendum-30 Wave H generalization (third instance of the
+# marks-token class, same lineage): the 2015-06/4PH0-1PR footers print
+# q1 '(Total for Question 1 = 4 Marks)' — capital-M 'Marks' against the
+# lowercase-only 'marks?' — and q7/q10 print a DOUBLE space between the
+# question number and the connector ('Question 7  = 13 marks') against
+# the hard space on the number side. Generalization: number->connector
+# hard space -> \s+, and 'marks?' -> '[Mm]arks?'. On every footer the
+# frozen regex already matched, the widened pattern captures identically
+# (the widening only adds flexibility where a single literal space or
+# lowercase 'marks' was required); the patched-lib inertness battery
+# (golds x3 + probe digests + shipped-rows-verbatim + msInert x2)
+# re-proves byte-identity on all previously-shipped dirs before any
+# Wave H placement.
 # math-lane footer form: '(Total 4 marks)' — no question number; the line
 # closes the currently-open question positionally (first footer line below
 # the question's marker). fullmatch on the stripped line text so body-text
