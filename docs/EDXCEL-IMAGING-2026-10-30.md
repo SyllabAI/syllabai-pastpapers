@@ -3362,3 +3362,152 @@ frozen-route probe on 22 representative dirs, and the Wave I proposal
   docs rewrite.
 
 Base `e8f48491`.
+
+## Wave I executed: the 11-lane frozen-route render + the 4x* modulars
+(Task 46 addendum 32, 2026-11-30)
+
+Operator directive: *"Ratify"* (2026-11-30, gateway trace `1a22cd5012af15b9`) — ratifies the addendum-31 Wave I proposal
+(`913db133`, base `e8f48491`). Sandbox recycle #6 on session open (local
+main stale at `ab92cee`, worktree gutted, sparse lost): the recovery
+playbook ran first — fetch, pure-ff `update-ref` to `913db133`,
+sparse-lean re-arm from the recorded 4 patterns, `reset --hard` under
+sparse, status 0. Preflight green (HEAD==origin==`913db133`; lib blob
+`ecfa03d3d5` == the `a10c6d2a` FOOTER_RE-tolerance lib at HEAD/worktree/
+stage; queue integrity 365+28 dirs; probe inputs blob-identical, 43
+files; reference rows qp 27 (`2016-01/4PH0-1P`) / ms 22
+(`2016-01/4PH0-2P`)).
+
+Route of record (frozen, probe conventions): `render_session` both
+existing sides, `ref_check='text'`, `body_extent_mode='widest-family'`,
+`qp_text_source='pdf'`, `qp_scan='off'`, `qp_marker_mode='task44'`;
+provenance head = the lib commit at execution = `a10c6d2ac0` (no lib
+change in Waves I-a/I-c). MS-side fact of record (addendum-31 probe):
+v3 MS question entries carry no `marks` key, so the frozen marks gate
+(footer sum == printed total) runs on the QP side; MS side gates =
+chain complete 1..M + schema + naming. Per-dir gates at execution:
+determinism x2 whole-tree byte-exact, marker chains complete 1..N both
+sides, the addendum-16 10-gate QA (census, INDEX==tree, full rehash +
+dims, naming/page-field, chain, page order, schema parity vs the HEAD
+reference rows, provenance vs manifest==blob==source_pdf, isolation,
+HEAD prestate), and the frozen marks gate — **any dir failing the
+marks gate refused and queued, never shipped with wrong totals**
+(addendum-31 wording). Refusal classes recorded: `text` (ref_check
+TrimError, healthy text layer), `scanned` (ref_check + <200 text
+chars), `chain-empty` (addendum-23 lineage), `run-max` (DP run gate),
+`choice-marks` (green render, QP footer sum != printed total — the
+section-choice papers), `printed-none` (no unique printed total on the
+QP cover), `no-qp` (ms-only-source dir, gate unratable), `other`
+(stderr recorded).
+
+Printed-total extraction: strict cover regex `total mark[s]? for this
+(paper|unit) is N` + 2 fallbacks (`a total of N marks`, `total...N
+marks`), exactly-one-unique-value on QP pages 1-2. Mid-Wave-I-c finding:
+the modular covers print *"The total mark for this **unit** is 100."* —
+the first regex was widened `paper` -> `(paper|unit)` (gate INPUT
+extraction only; the ratified gate semantics unchanged); the 7
+`4xmaf-4xmah` dirs re-classified from `printed-none` to **green 100==
+100** on re-run. Contrast: the `4ET1` covers carry no printed total on
+pages 1-2 at all (checked p1-3 on 2023-06/4ET1-01) — those dirs stay
+`printed-none` (structurally the addendum-31 choice class: footer sums
+480/660/640 = full question-total sums against 2-of-N answer rules).
+
+### Probe A/B (the 22 addendum-31 probe dirs, re-rendered at execution)
+
+The probe trees carry the docs tip `e8f48491cf` as src.repo; execution
+rows carry the lib commit `a10c6d2ac0`. Recorded A/B for all 22: PNG
+bytes **byte-identical** vs the surviving `lane11_stage` probe trees,
+INDEX rows equal modulo `src.repo` (the Wave-H-class normalization).
+A/B enforced as a hard gate inside per-dir Phase A (drift = Fail).
+
+### Wave I-a — the 11 lanes (365 dirs)
+
+| lane | dirs | placed | queued (classes) | PNGs | commit |
+|---|---|---|---|---|---|
+| 4AC1 | 41 | 39 | choice-marks 1, text 1 | +1454 | 5faecfb695 |
+| 4BS1 | 40 | 38 | text 2 | +1696 | 44329e964c |
+| 4CM1 | 36 | 27 | choice-marks 1, text 8 | +1129 | 0694d13d34 |
+| 4CP0 | 38 | 14 | no-qp 2, other 3, run-max 1, text 18 | +610 | 741127f621 |
+| 4EC1 | 44 | 42 | text 2 | +1953 | ec58e7059b |
+| 4EA1 | 26 | 0 | choice-marks 25, run-max 1 | +0 | no commit (0 placed) |
+| 4ET1 | 24 | 0 | printed-none 21, run-max 2, text 1 | +0 | no commit (0 placed) |
+| 4GE1 | 24 | 0 | choice-marks 24 | +0 | no commit (0 placed) |
+| 4HB0 | 26 | 20 | chain-empty 1, other 1, run-max 1, scanned 1, text 2 | +763 | f4ea96f247 |
+| 4HB1 | 39 | 31 | run-max 7, text 1 | +1180 | 4a37fa4373 |
+| 4IT1 | 27 | 16 | chain-empty 10, text 1 | +770 | a3f71db1b5 |
+| **total** | **365** | **227** | | **+9555** | |
+
+8 family images commits, **227/365 dirs placed, +9,555 PNGs**; 138
+dirs queued. All 4 choice-structured or otherwise blocked lanes
+(`4ea1`, `4et1`, `4ge1` fully; `4cp0` mostly) queued rather than
+shipping wrong totals — the ratified refusal rule working as designed.
+
+### Wave I-c — the 4x* modular lanes (28 dirs, 2025-06)
+
+| lane | dirs | placed | queued (classes) | PNGs | commit |
+|---|---|---|---|---|---|
+| 4XBI1 | 2 | 2 | - | +98 | b30a795de9 |
+| 4XCH1 | 2 | 2 | - | +86 | d7a0e6515c |
+| 4XMAF-4XMAH | 8 | 7 | run-max 1 | +446 | 3fe2de6548 |
+| 4XPH1 | 4 | 2 | run-max 2 | +52 | 5bec4657d8 |
+| 4XSD1 | 12 | 8 | other 1, run-max 3 | +274 | ac3b62afa9 |
+| **total** | **28** | **21** | | **+956** | |
+
+5 family images commits, **21/28 dirs placed, +956 PNGs**; 7 dirs
+queued (6 `run-max` MS-DP sightings, 1 `other` under-render guard).
+
+### Execution notes
+
+- Executor `scripts/task46_31_waveI_exec.py` (recycle-resumable: per-dir
+  report entries, per-dir `placed` flags, `--limit` chunking); stage at
+  `waveI_stage/` OUTSIDE the repo (inputs hash-object-verified vs HEAD,
+  renders p1/p2/p3, report.json). Final verification
+  `scripts/task46_31_final_verify.py`: ALL GREEN — 13 family commits,
+  containment (adds only under the family images dirs, 0 mods/dels),
+  per-dir INDEX==tree at each commit tree, PNG counts vs report,
+  HEAD==origin/main.
+- 4bs1 first Phase-B run was killed at the operator sandbox wall
+  (10-min command cap; the `timeout | tail` pipeline masked the exit
+  code, `commit` then correctly refused on the empty staged set — 0
+  mutations in the gap, verified). Re-run resumed per-dir and closed
+  clean; the placed-flag resume machinery was added for this.
+- Every placed dir: render3 byte-exact vs render1, INDEX bytes
+  verbatim, full placed QA (rehash + dims, naming, chain, page order,
+  schema parity, provenance, whole-dir INDEX==tree); isolation gates
+  (staged adds only, numstat +N/-0 per INDEX) before each commit.
+- Visual cover ratification sample (4SC0 convention): 4HB0-01 2011-06
+  q1 crop inspected — clean trim-v3 output (number white-out, furniture
+  strip, ink-bbox).
+
+### The Wave I-b queue (NOT executed this session)
+
+**145 dirs queued** (138 I-a + 7 I-c): `chain-empty` 11, `choice-marks` 51, `no-qp` 2, `other` 5, `printed-none` 21, `run-max` 18, `scanned` 1, `text` 36.
+The I-b scope of record = the choice-class dirs (72 total: 51
+`choice-marks` with parsed printed totals + 21 `printed-none`, almost
+all `4ET1`, whose covers carry no printed total at all) — requires the
+ratified I-b machinery: the choice-section marks-gate lib commit (parse
+section choice instructions, group footer events by section, gate on
+selectable-subset sum == printed + per-question marks exact) gated on
+its own pre-commit inertness battery (4MA1 gold A/B x3, shipped v3 rows
+byte-verbatim across stamps, task44 refusal unchanged, prior probe
+projections reproduced), then re-render of the queued dirs. The
+non-choice queued dirs (73: `text` 36, `run-max` 18, `chain-empty` 11,
+`scanned` 1, `no-qp` 2, `other` 5) stay on their recorded classes
+(instrumentation routes / source gaps / operator rulings per the
+addendum-23/29 lineage). Full queued dir list:
+
+- **4ac1**: 2021-03/4AC1-021 (text); 2022-06/4AC1-01 (choice-marks)
+- **4bs1**: 2021-11/4BS1-011 (text); 2021-11/4BS1-021 (text)
+- **4cm1**: 2019-06/4CM1-02 (text); 2021-06/4CM1-02 (text); 2021-06/4CM1-021 (text); 2021-11/4CM1-01 (choice-marks); 2021-11/4CM1-02 (text); 2021-11/4CM1-021 (text); 2022-06/4CM1-01 (text); 2022-06/4CM1-02R (text); 2023-11/4CM1-01R (text)
+- **4cp0**: 2019-06/4CP0-02 (run-max); 2020-11/4CP0-2A (text); 2020-11/4CP0-2B (other); 2020-11/4CP0-2C (other); 2021-06/4CP0-012 (text); 2021-06/4CP0-02C (text); 2021-06/4CP0-2A (text); 2021-06/4CP0-2B (text); 2021-06/4CP0-2C (text); 2022-06/4CP0-01C (text); 2022-06/4CP0-02A (text); 2022-06/4CP0-2A (text); 2022-06/4CP0-2B (other); 2022-06/4CP0-2C (text); 2023-06/4CP0-02A (text); 2023-06/4CP0-02B (text); 2023-06/4CP0-02C (text); 2023-06/4CP0-2A (text); 2023-06/4CP0-2B (no-qp); 2023-06/4CP0-2C (no-qp); 2025-06/4CP0-02 (text); 2026-06/4CP0-02A (text); 2026-06/4CP0-02B (text); 2026-06/4CP0-02C (text)
+- **4ec1**: 2019-06/4EC1-021 (text); 2021-11/4EC1-011 (text)
+- **4ea1**: 2022-06/4EA1-01 (choice-marks); 2022-06/4EA1-01R (choice-marks); 2022-06/4EA1-02 (choice-marks); 2022-06/4EA1-02R (choice-marks); 2023-01/4EA1-01 (choice-marks); 2023-01/4EA1-01R (choice-marks); 2023-01/4EA1-02 (choice-marks); 2023-01/4EA1-02R (choice-marks); 2023-06/4EA1-01 (choice-marks); 2023-06/4EA1-01R (choice-marks); 2023-06/4EA1-02 (choice-marks); 2023-06/4EA1-02R (choice-marks); 2023-11/4EA1-01 (choice-marks); 2023-11/4EA1-02 (choice-marks); 2024-06/4EA1-01 (choice-marks); 2024-06/4EA1-01R (choice-marks); 2024-06/4EA1-02 (choice-marks); 2024-06/4EA1-02R (choice-marks); 2025-06/4EA1-01 (choice-marks); 2025-06/4EA1-01R (run-max); 2025-06/4EA1-02 (choice-marks); 2025-06/4EA1-02R (choice-marks); 2026-06/4EA1-01 (choice-marks); 2026-06/4EA1-01R (choice-marks); 2026-06/4EA1-02 (choice-marks); 2026-06/4EA1-02R (choice-marks)
+- **4et1**: 2023-01/4ET1-01 (run-max); 2023-01/4ET1-01R (run-max); 2023-01/4ET1-02 (printed-none); 2023-01/4ET1-02R (text); 2023-06/4ET1-01 (printed-none); 2023-06/4ET1-01R (printed-none); 2023-06/4ET1-02 (printed-none); 2023-06/4ET1-02R (printed-none); 2023-11/4ET1-01 (printed-none); 2023-11/4ET1-02 (printed-none); 2024-06/4ET1-01 (printed-none); 2024-06/4ET1-01R (printed-none); 2024-06/4ET1-02 (printed-none); 2024-06/4ET1-02R (printed-none); 2024-11/4ET1-01 (printed-none); 2024-11/4ET1-02 (printed-none); 2025-06/4ET1-01 (printed-none); 2025-06/4ET1-01R (printed-none); 2025-06/4ET1-02 (printed-none); 2025-06/4ET1-02R (printed-none); 2026-06/4ET1-01 (printed-none); 2026-06/4ET1-01R (printed-none); 2026-06/4ET1-02 (printed-none); 2026-06/4ET1-02R (printed-none)
+- **4ge1**: 2022-06/4GE1-01 (choice-marks); 2022-06/4GE1-01R (choice-marks); 2022-06/4GE1-02 (choice-marks); 2022-06/4GE1-02R (choice-marks); 2023-06/4GE1-01 (choice-marks); 2023-06/4GE1-01R (choice-marks); 2023-06/4GE1-02 (choice-marks); 2023-06/4GE1-02R (choice-marks); 2023-11/4GE1-01 (choice-marks); 2023-11/4GE1-02 (choice-marks); 2024-06/4GE1-01 (choice-marks); 2024-06/4GE1-01R (choice-marks); 2024-06/4GE1-02 (choice-marks); 2024-06/4GE1-02R (choice-marks); 2024-11/4GE1-01 (choice-marks); 2024-11/4GE1-02 (choice-marks); 2025-06/4GE1-01 (choice-marks); 2025-06/4GE1-01R (choice-marks); 2025-06/4GE1-02 (choice-marks); 2025-06/4GE1-02R (choice-marks); 2026-06/4GE1-01 (choice-marks); 2026-06/4GE1-01R (choice-marks); 2026-06/4GE1-02 (choice-marks); 2026-06/4GE1-02R (choice-marks)
+- **4hb0**: 2011-06/4HB0-02 (chain-empty); 2012-06/4HB0-01 (text); 2012-06/4HB0-02 (text); 2015-06/4HB0-02 (run-max); 2017-06/4HB0-01 (other); 2019-01/4HB0-02 (scanned)
+- **4hb1**: 2019-06/4HB1-02 (run-max); 2020-06/4HB1-01R (run-max); 2020-06/4HB1-02 (run-max); 2021-11/4HB1-02 (run-max); 2021-11/4HB1-021 (text); 2022-01/4HB1-01 (run-max); 2024-10/4HB1-01 (run-max); 2025-06/4HB1-02 (run-max)
+- **4it1**: 2019-06/4IT1-02 (chain-empty); 2020-06/4IT1-02 (chain-empty); 2021-06/4IT1-011 (text); 2021-06/4IT1-02 (chain-empty); 2021-11/4IT1-02 (chain-empty); 2022-06/4IT1-02 (chain-empty); 2023-06/4IT1-02 (chain-empty); 2023-11/4IT1-02 (chain-empty); 2024-06/4IT1-02 (chain-empty); 2025-06/4IT1-02 (chain-empty); 2025-11/4IT1-02 (chain-empty)
+- **4xmaf-4xmah**: 2025-06/4WM2H-01 (run-max)
+- **4xph1**: 2025-06/4WPH1-1P (run-max); 2025-06/4WPH1-1PR (run-max)
+- **4xsd1**: 2025-06/4WSD4-1C (other); 2025-06/4WSD5-1P (run-max); 2025-06/4WSD5-1PR (run-max); 2025-06/4WSD6-1P (run-max)
+
+Base `ec58e7059b` (post-Wave-I tip, 13 corpus commits on `e8f48491`).
