@@ -98,7 +98,7 @@ NOTE_STR = (
 )
 
 FOOTER_RE = re.compile(
-    r"\(Total for Question (\d+)\s+(?:is|=)\s*(\d+) [Mm]arks?\)")
+    r"\(?\s*Total for Question (\d+)\s*(?:is|=)\s*(\d+) [Mm]arks?\)")
 # Task-46 instrumentation: the (?:is|=) connector's hard space became
 # \s* — the 2015-06/4PH0-2PR q5 footer prints the fused spelling
 # '(Total for Question 5 =12 marks)' (print spacing fuses '=' and '12'
@@ -118,6 +118,22 @@ FOOTER_RE = re.compile(
 # (golds x3 + probe digests + shipped-rows-verbatim + msInert x2)
 # re-proves byte-identity on all previously-shipped dirs before any
 # Wave H placement.
+# Task-46 addendum-33 Wave I-b generalization (FOURTH instance of the
+# marks-token class, same lineage): the 2022-06/4AC1-01 q17 footer prints
+# '(Total for Question 17= 15 marks)' — ZERO spaces between the question
+# number and the connector against the addendum-30 1+ — and the
+# 2021-11/4CM1-01 q2 footer LOSES its opening paren in print ('Total for
+# Question 2 = 20 marks)'). Generalization: number->connector \s+ -> \s*,
+# and the leading '(' -> \(?. On every footer the frozen regex already
+# matched, the widened pattern captures identically (\s* absorbs the same
+# single space; \(? matches the paren that was already required and adds
+# nothing where it printed); the patched-lib inertness battery (4MA1 gold
+# A/B x3 + shipped v3 rows byte-verbatim across the trim-v3 stamp classes
+# + task44 refusal unchanged) re-proves byte-identity on all
+# previously-shipped dirs before any Wave I-b placement. The choice lanes'
+# SECTION-TOTAL furniture ('TOTAL FOR SECTION A = 40 MARKS') cannot match:
+# the literal 'Total for Question' stays case-sensitive and those lines
+# carry no question number.
 # math-lane footer form: '(Total 4 marks)' — no question number; the line
 # closes the currently-open question positionally (first footer line below
 # the question's marker). fullmatch on the stripped line text so body-text
@@ -741,6 +757,253 @@ def qp_footer_structure(doc):
     if foot_runs and all(r == list(range(1, len(r) + 1)) for r in foot_runs):
         return [max(r) for r in foot_runs]
     return None
+
+
+# ------------------------------------------ choice-section marks gate -----
+# Task-46 Wave I-b (addendum-31 ratified scope, addendum-33 execution): the
+# choice-structured lanes (4EA1/4ET1/4GE1) print per-section answer rules
+# ('Answer ALL questions in Section A and ONE question from Section B',
+# 'Answer ONE question from each section', 'In Section A, answer two
+# questions from Questions 1, 2 and 3', 'Answer the question in this
+# section', contents-page 'Answer TWO questions:' masters), so the footer
+# sum legitimately exceeds the printed candidate total — the frozen
+# sum==printed gate refuses every such dir by design (Wave I queued them,
+# 51 choice-marks + 21 printed-none). The gate below parses the printed
+# instructions, groups the footer events by section and gates on the
+# SELECTABLE-SUBSET sum == printed (+ per-question exactness: full footer
+# coverage of the chain, uniform option marks inside a choice group, no
+# question in two sections, consecutive section letters, master count
+# honored when the contents page prints one). On covers that print no
+# total at all (the 4ET1 booklet class, checked pages 1-3), the gate
+# verifies the full structure and records the derived selectable sum as
+# the expected value. Non-choice dirs never call it — the default render
+# path is untouched (battery-proven inert).
+
+def _qp_lines(pv):
+    """[(y0, text)] lines exactly as qp_footers sees them (OCR-aware: the
+    attachment's lines are served verbatim when registered)."""
+    att = _OCR_TEXT.get(pv.xref)
+    if att is not None:
+        return list(att["lines"])
+    d = pv.get_text("dict")
+    out = []
+    for blk in d["blocks"]:
+        if blk["type"] != 0:
+            continue
+        for ln in blk["lines"]:
+            out.append((ln["bbox"][1],
+                        "".join(s["text"] for s in ln["spans"])))
+    out.sort(key=lambda t: t[0])
+    return out
+
+
+def qp_choice_footers(doc, lines=None):
+    """{q: (page, y0, marks)} — FIRST-wins per question.
+
+    The 4ET1/4EA1 answer part reprints question footer lines (marks
+    identical); the gate's section-span mapping must anchor on the
+    question-bearing footer, not the answer-part reprint. Marks are
+    position-independent (validated == the recorded Wave I extraction for
+    all 72 queued dirs)."""
+    if lines is None:
+        lines = [_qp_lines(page_view(doc[p])) for p in range(len(doc))]
+    out = {}
+    for p, lns in enumerate(lines):
+        for y0, txt in lns:
+            m = FOOTER_RE.search(txt)
+            if m:
+                q = int(m.group(1))
+                if q not in out:
+                    out[q] = (p, y0, int(m.group(2)))
+    return out
+
+
+_ANSWER_WORD = {'all questions': 'ALL', 'the question': 1,
+                'one question': 1, 'two questions': 2, 'three questions': 3}
+_ANSWER_CORE = re.compile(
+    r"\b(all\s+questions|the\s+question|one\s+question|"
+    r"two\s+questions|three\s+questions)\b", re.I)
+_SECTION_PREFIX_RE = re.compile(r"(?i)in\s+section\s+([a-d])\s*[,.]")
+_SECTION_IN_TAIL_RE = re.compile(r"(?i)\b(?:in|from)\s+section\s+([a-d])\b")
+_EACH_SECTION_RE = re.compile(r"(?i)\b(?:in|from)\s+each\s+section\b")
+_THIS_SECTION_RE = re.compile(r"(?i)\b(?:in|from)\s+this\s+section\b")
+_QLIST_RE = re.compile(
+    r"(?i)questions?\s+(\d{1,2}(?:\s*,\s*\d{1,2})*)(?:\s+and\s+(\d{1,2}))?")
+_SECTION_HDR_RE = re.compile(r"^SECTION\s+([A-D])\s*$")
+_MASTER_TOTAL_RE = re.compile(r"(?i)^answer\s+(one|two|three)\s+questions?\s*:\s*$")
+
+
+def _choice_parse(doc, lines):
+    """{letter: {'rule': 'ALL'|N, 'qlist': [..] or None}}, master_count,
+    first_hdr {letter: (page, y0)}, notes — from the printed instructions.
+    Clause segmentation: each answer-phrase core on a line is analyzed
+    independently (one line can carry two clauses)."""
+    all_lines = [(p, y0, t.strip()) for p, lns in enumerate(lines)
+                 for (y0, t) in lns]
+    sections, master_count, notes = {}, None, []
+
+    def add(letter, rule, qlist=None):
+        s = sections.setdefault(letter, {'rule': None, 'qlist': None})
+        if s['rule'] is not None and s['rule'] != rule:
+            notes.append(f"conflicting rules for Section {letter}: "
+                         f"{s['rule']} vs {rule}")
+        s['rule'] = rule
+        if qlist is not None:
+            if s['qlist'] is not None and s['qlist'] != qlist:
+                notes.append(f"conflicting qlists for Section {letter}")
+            s['qlist'] = qlist
+
+    first_hdr = {}
+    for (p, y0, t) in all_lines:
+        m = _SECTION_HDR_RE.match(t)
+        if m:
+            L = m.group(1).lower()
+            if L not in first_hdr:
+                first_hdr[L] = (p, y0)   # first occurrence: answer parts repeat
+
+    def header_context(p, y0):
+        best, besty = None, (-1, -1)
+        for L, (hp, hy) in first_hdr.items():
+            if (hp, hy) <= (p, y0) and (hp, hy) > besty:
+                best, besty = L, (hp, hy)
+        return best
+
+    for (p, y0, t) in all_lines:
+        mm = _MASTER_TOTAL_RE.match(t)
+        if mm:
+            master_count = {'one': 1, 'two': 2,
+                            'three': 3}[mm.group(1).lower()]
+            continue
+        prev_end = 0
+        for m in _ANSWER_CORE.finditer(t):
+            word = re.sub(r"\s+", " ", m.group(1).lower())
+            prev_end = m.end()
+            if word not in _ANSWER_WORD:
+                continue
+            rule = _ANSWER_WORD[word]
+            tail = t[m.end():m.end() + 80]
+            pre = t[max(0, prev_end - len(m.group(0)) - 40):m.start()]
+            letter, qlist = None, None
+            mp = _SECTION_PREFIX_RE.search(pre[-40:])
+            if mp:
+                letter = mp.group(1).lower()
+            mt = _SECTION_IN_TAIL_RE.search(tail)
+            if mt:
+                letter = mt.group(1).lower()
+            elif _EACH_SECTION_RE.search(tail):
+                for L in first_hdr:
+                    add(L, rule)          # 'from each section'
+                letter = None
+            elif _THIS_SECTION_RE.search(tail):
+                letter = header_context(p, y0)
+                if letter is None:
+                    notes.append(f"'this section' with no preceding header "
+                                 f"p{p + 1}: {t[:60]}")
+            mq = _QLIST_RE.search(tail)
+            if mq:
+                qs = [int(x) for x in
+                      mq.group(1).replace(' ', '').split(',')]
+                if mq.group(2):
+                    qs.append(int(mq.group(2)))
+                qlist = qs
+            if letter is not None:
+                add(letter, rule, qlist)
+    return sections, master_count, first_hdr, notes
+
+
+def qp_choice_gate(doc, printed=None, lines=None, footers=None):
+    """Wave I-b choice-section marks gate. Returns
+    (ok, detail, selectable, expected).
+
+    detail: {'sections': {letter: {'qs', 'marks', 'rule', 'sel'}},
+             'notes': [...], 'master_count': int|None}.
+    Refuses (ok=False) on: unparsed/unanchored instructions, non-uniform
+    option marks inside a choice group, footers outside any section, a
+    question in two sections, section-count != master count, and — when a
+    printed total exists — selectable != printed. With no printed total
+    (4ET1 booklet class) the structural checks define the verdict and the
+    derived selectable sum is the expected value."""
+    if lines is None:
+        lines = [_qp_lines(page_view(doc[p])) for p in range(len(doc))]
+    if footers is None:
+        footers = qp_choice_footers(doc, lines)
+    sections, master_count, first_hdr, notes = _choice_parse(doc, lines)
+    detail = {'sections': {}, 'notes': notes, 'master_count': master_count}
+    if notes:
+        return False, detail, None, None
+    if not sections:
+        detail['notes'].append('no answer-rule clauses parsed')
+        return False, detail, None, None
+    letters = sorted(sections)
+    if letters != [chr(ord('a') + i) for i in range(len(letters))]:
+        detail['notes'].append(f'non-consecutive section letters {letters}')
+        return False, detail, None, None
+
+    covered, selectable, per_section = {}, 0, {}
+    for L in letters:
+        s = sections[L]
+        if s['qlist'] is not None:
+            qs = sorted(s['qlist'])
+        else:
+            (hp, hy) = first_hdr.get(L, (None, None))
+            if hp is None:
+                detail['notes'].append(f'section {L.upper()} has no header')
+                return False, detail, None, None
+            later = [first_hdr[K] for K in first_hdr
+                     if K != L and first_hdr[K] > (hp, hy)]
+            bound = min(later) if later else (len(doc), 10 ** 9)
+            qs = sorted(q for q, (p, y0, _m) in footers.items()
+                        if (hp, hy) <= (p, y0) < bound)
+        marks = [footers[q][2] for q in qs]
+        rule = s['rule']
+        if rule == 'ALL':
+            sel = sum(marks)
+        else:
+            if not marks:
+                detail['notes'].append(f'section {L.upper()} has no footers')
+                return False, detail, None, None
+            if len(set(marks)) != 1:
+                detail['notes'].append(
+                    f'section {L.upper()} non-uniform option marks {marks}')
+                return False, detail, None, None
+            if rule == 1 and len(qs) == 1:
+                sel = marks[0]            # 'the question in this section'
+            else:
+                if len(qs) < rule:
+                    detail['notes'].append(
+                        f'section {L.upper()} has {len(qs)} questions < '
+                        f'answer-{rule}')
+                    return False, detail, None, None
+                sel = rule * marks[0]
+        for q in qs:
+            if q in covered:
+                detail['notes'].append(f'question {q} in two sections')
+                return False, detail, None, None
+            covered[q] = L
+        selectable += sel
+        per_section[L] = {'qs': qs, 'marks': marks, 'rule': rule, 'sel': sel}
+
+    detail['sections'] = per_section
+    missing = sorted(set(footers) - set(covered))
+    if missing:
+        detail['notes'].append(f'footers outside any section: {missing}')
+        return False, detail, None, None
+    if master_count is not None:
+        got = sum(per_section[L]['rule'] if per_section[L]['rule'] != 'ALL'
+                  else 10 ** 9 for L in letters)
+        if got != master_count:
+            detail['notes'].append(
+                f'master count {master_count} != section counts {got}')
+            return False, detail, None, None
+    if printed is not None:
+        if selectable != printed:
+            detail['notes'].append(
+                f'selectable {selectable} != printed {printed}')
+            return False, detail, None, None
+        expected = printed
+    else:
+        expected = selectable            # derived total (printed-none class)
+    return True, detail, selectable, expected
 
 
 def render_qp(doc, paper_meta, return_runs=False, body_extent_mode="modal",
