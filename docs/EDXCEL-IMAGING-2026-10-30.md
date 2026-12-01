@@ -3511,3 +3511,141 @@ addendum-23/29 lineage). Full queued dir list:
 - **4xsd1**: 2025-06/4WSD4-1C (other); 2025-06/4WSD5-1P (run-max); 2025-06/4WSD5-1PR (run-max); 2025-06/4WSD6-1P (run-max)
 
 Base `ec58e7059b` (post-Wave-I tip, 13 corpus commits on `e8f48491`).
+
+
+## Wave I-b executed: the choice-section marks gate + the 72-dir choice-class re-render
+(Task 46 addendum 33, 2026-12-01)
+
+Operator directive: *"Proceed"* (2026-12-01, gateway trace `1a231dbbb74e2325`) —
+proceeds with the remaining ratified work: the Wave I-b scope of record
+(addendum-31 ratified machinery, queued of record by addendum 32 after Waves
+I-a/I-c). Sandbox recycle #7 on session open (local main stale at `ab92cee`,
+worktree gutted, sparse lost): the recovery playbook ran first — fetch,
+pure-ff `update-ref` to `f766fe70`, sparse-lean re-arm from the recorded 4
+patterns, `reset --hard` under sparse, status 0. The surviving session
+artifacts (`waveI_stage/report.json` per-dir probe/execution stats,
+`scripts/task46_31_final_verify.py`, `task46_31_gen_addendum32.py`) carried
+the queue of record; the executor and battery were rebuilt against the
+recorded conventions (the 46-W/46-Y executors lived outside the repo and
+were lost to recycles).
+
+### The 72-dir queue split: 70 choice dirs + 2 footer-gap re-classes
+
+Rebuilding the queue from the Wave I report classes reproduced the addendum-32
+record exactly (72 = 51 `choice-marks` + 21 `printed-none`; 4ac1 1, 4cm1 1,
+4ea1 25, 4et1 21, 4ge1 24). Phase-0 validation of the choice-gate parser
+against the recorded per-dir footer sums/printed totals
+(`scripts/task46_31b_gate_probe.py`, staged inputs only, zero repo mutation)
+root-caused TWO of the 51 `choice-marks` dirs as NOT choice papers at all —
+the fourth instance of the recorded marks-token instrumentation class:
+
+- `2022-06/4AC1-01`: q17 prints `(Total for Question 17= 15 marks)` — ZERO
+  spaces between the question number and the connector (the addendum-30
+  widening allowed 1+). The widened regex recovers q17:15 and the footer sum
+  goes 85 -> 100 == printed 100 under the default gate.
+- `2021-11/4CM1-01`: q2 prints `Total for Question 2 = 20 marks)` — the
+  opening paren lost in print. Recovers q2:20, sum 60 -> 80 == printed 80.
+  The dir's `TOTAL FOR SECTION A/B/PAPER = ... MARKS` furniture lines cannot
+  match (case-sensitive `Total for Question` literal, no question number).
+
+Both re-classes place under the widened DEFAULT gate; the remaining 70 dirs
+are true choice-structured papers.
+
+### The Wave I-b lib commit (`af69f34c`)
+
+FOOTER_RE fourth-instance tolerance (number->connector `\s+` -> `\s*`,
+leading `(` -> `\(?`) + pure-addition choice machinery: `_qp_lines`
+(OCR-aware line service), `qp_choice_footers` (FIRST-wins per question —
+the 4ET1/4EA1 answer part reprints question footers, marks identical; the
+gate's section-span mapping must anchor on the question-bearing footer),
+`qp_choice_gate` (parse the printed per-section answer rules, group footer
+events by first-occurrence SECTION headers, gate on selectable-subset sum ==
+printed + per-question exactness: full footer coverage, uniform option marks
+per choice group, no question in two sections, consecutive letters, contents
+master count honored). Default render paths untouched.
+
+Pre-commit inertness battery ALL GREEN (`scripts/task46_31b_battery.py`,
+stage `waveI_stage/battery/`): B1 the 4MA1-1H 2020-06 gold A/B x3
+whole-tree byte-identical at BOTH routes; B2 A/B x1 on 12 dirs across the
+seven stamp classes (`06cec79867`/`9ee54268ba`/`a31b702241`/`f96c584a47`/
+`41097cc15a`/`ab92cee62a`/`a10c6d2ac0`) at both routes, fresh interpreter
+per render; STRICT shipped-verbatim on the current-lib stamps (2019-01/
+4HB0-01 + 2019-06/4AC1-01 Wave I rows; 2015-06/4PH0-1PR Wave H qp rows —
+byte-verbatim incl. every PNG digest); the older stamps carry pre-Wave-H
+geometry (WME01-01 2019-01 ms cont rows 42-43 shifted by the ratified
+addendum-30 widening; frozen shows the IDENTICAL diff — zero new divergence,
+recorded informational); B3 the task44 refusal unchanged (2025-11/4IT1-02
+chain-empty TrimError byte-identical). Lib-level gate validation 72/72
+(`task46_31b_lib_validate.py`). Battery route notes: WMA12-01 2019-06
+(Task-44 scanned ratified class) and 4SD0-1CR 2019-06 (frozen-route DP run
+gate) refuse as recorded — their stamp classes covered by siblings.
+
+### The parsed rule-set of record (72/72 green)
+
+| lane | dirs | parsed sections (rule) | gate |
+|---|---|---|---|
+| 4EA1 | 25 | a:ALL + b:1 x12 (printed 90); a:1 + b:1 x13 (printed 60) | selectable == printed |
+| 4GE1 | 24 | a:2 + b:1 x12 (62/70); a:2 + b:1 + c:1 x10 (72/105); a:1 + b:1 + c:1 x2 (72) | selectable == printed |
+| 4ET1 | 21 | a:1 + b:1 x11; a:1 + b:1 + c:1 x10 | printed-none: structure verified, derived 60/90 recorded |
+| 4AC1/4CM1 | 2 | (footer-gap re-classes) | widened default: 100 == 100, 80 == 80 |
+
+The 4ET1 booklet covers carry no printed total on pages 1-3 (re-confirmed);
+their master counts (`Answer THREE questions:` / `Answer TWO questions:`)
+and per-section clauses parse on the contents pages, the body SECTION
+headers carry the per-section rules, and the answer-part header repeats are
+excluded by first-occurrence anchoring.
+
+### Phase A (72/72 placed) and Phase B (5 family commits, +4,852 PNGs)
+
+Executor `scripts/task46_31b_waveIb_exec.py` (resume-safe per-dir report +
+placed flags + lane/limit chunking; stage `waveI_stage/ib_render/` OUTSIDE
+the repo): frozen route both sides (`ref_check='text'`,
+`body_extent_mode='widest-family'`, `qp_text_source='pdf'`, `qp_scan='off'`,
+`qp_marker_mode='task44'`), provenance head = the lib commit at execution =
+`af69f34cc1`. Per dir: det2 x2 whole-tree byte-exact, the addendum-16
+10-gate QA (schema parity vs the 2019-06/4AC1-01 Wave I reference rows,
+provenance manifest==blob==source_pdf, HEAD prestate zero-image), the marks
+gate, footer coverage == chain. ALL 72 GREEN — zero refusals, zero wrong
+totals. Phase B (`scripts/task46_31b_waveIb_phaseB.py`): render3 byte-exact
+per dir, INDEX.jsonl created new per dir (+N/-0), isolation gates (adds
+confined to the family images dirs), per-family commits + push +
+ls-remote verify:
+
+| lane | dirs | rows/PNGs | commit |
+|---|---|---|---|
+| 4AC1 (footer-gap re-class) | 1 | 61 | 739d11776e |
+| 4CM1 (footer-gap re-class) | 1 | 38 | 4c7b061464 |
+| 4EA1 | 25 | 798 | c8492e843f |
+| 4ET1 | 21 | 1909 | 757b209bc2 |
+| 4GE1 | 24 | 2046 | aaaef5f2ab |
+
+`scripts/task46_31b_final_verify.py` ALL GREEN on the pushed state: HEAD ==
+origin == `aaaef5f2ab` (post-addendum-33 lands on top), lib commit touches
+exactly the lib file, 5 family commits confined (+N/-0 adds only), per-dir
+INDEX==tree at each commit tree, provenance `@af69f34c`, ledger/manifests
+untouched. Final corpus census impact (computed from the surviving Wave I per-dir
+sides record — 11 qp-only + 237 both-side dirs placed in I-a/I-c; I-b adds
+72 qp / 71 ms with the single qp-only dir 2023-06/4EA1-01): pearson qp
+imaged 1,949/3,173, ms imaged 1,915/3,132.
+
+Execution lessons of record: the Phase-B render3 step must pin the
+provenance head to the LIB commit (`af69f34cc1`) — images commits move HEAD
+and the first 4CM1 render3 attempt diffed on `src.repo` only (caught by the
+render3 == render1 byte gate, 0 mutations); the sparse-restore after each
+family commit keeps the worktree lean; the surviving-stage-tree lesson
+(46-W) extended: the Wave-I probe stage trees were lost to recycles, so the
+battery's shipped-verbatim reference is the HEAD INDEX rows filtered to the
+rows' own stamp (`src.repo == <stamp>`), which is the commit-free standard
+that reproduces `task46_31_stamp_census2` semantics.
+
+### Remaining queue after Wave I-b
+
+The non-choice queued dirs stay on their recorded classes (73: `text` 36,
+`run-max` 18, `chain-empty` 11, `scanned` 1, `no-qp` 2, `other` 5 —
+instrumentation routes / source gaps / operator rulings per the
+addendum-23/29 lineage). Flagged, not proposed: the WPH/WBI11-16 v2 ->
+trim-v3 redo (250 dirs), the legacy W*01-06 science partial tails, the CIE
+unimaged backlog, the GCE-2008 science and old-W* non-science lanes, the
+Task-42-R docs rewrite.
+
+Base `aaaef5f2ab` (post-Wave-I-b tip, 6 corpus commits on `f766fe70`).
