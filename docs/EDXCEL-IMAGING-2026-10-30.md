@@ -3649,3 +3649,157 @@ unimaged backlog, the GCE-2008 science and old-W* non-science lanes, the
 Task-42-R docs rewrite.
 
 Base `aaaef5f2ab` (post-Wave-I-b tip, 6 corpus commits on `f766fe70`).
+
+## Wave J probe: the 73-dir non-choice queue classified on recorded routes (Task 46 addendum 34, 2026-12-03)
+
+Operator directive: *"Proceed"* (2026-12-03, gateway trace `1a237970b21b7d05`) —
+proceeds with the remaining queue of record (addendum-33 "Remaining queue after
+Wave I-b": the 73 non-choice queued dirs on their recorded classes — `text` 36,
+`run-max` 18, `chain-empty` 11, `scanned` 1, `no-qp` 2, `other` 5). Sandbox
+recycle #8 on session open (local main stale at `ab92cee`, worktree gutted,
+sparse lost): the recovery playbook ran first — fetch, pure-ff `update-ref` to
+`cfa7b216`, sparse re-arm (lean patterns + the 73 queued dir extensions),
+`reset --hard` under sparse, status 0; preflight green (HEAD == origin ==
+`cfa7b216`; lib blob `d0dd1a2a55` == the `af69f34c` Wave I-b lib at
+HEAD/worktree). The task46 harness scripts were lost to recycles (the
+recorded lesson); the Wave J probe harness was rebuilt against the committed
+lib only — `scripts/waveJ_worker.py` (fresh-interpreter render subprocess,
+YAML manifest load, per-render summary: rows per kind, chain 1..N, per-question
+footer marks, INDEX sha), `scripts/waveJ_probe.py` (resume-safe orchestrator,
+report keyed `<dir>::<route>`), `scripts/waveJ_runmax_forensics.py` (read-only
+DP/footer dumps), `scripts/waveJ_anatomy.py` (word-level anatomy) — committed
+with this addendum so the tooling survives future recycles.
+
+Queue integrity: the addendum-31/33 queued dir list re-parsed from this
+document reproduces 145 queued = 72 choice (executed I-b) + 73 non-choice
+exactly (class histogram verbatim). All 73 dirs resolved to tree paths under
+`past-papers/pearson-edexcel/international-gcse/<subject>/<syllabus>/`; PDF
+availability per sides record (qp 55/73, ms 60/73; the 2 `no-qp` dirs carry
+ms.pdf only). 148 probe renders across three route iterations, fresh
+interpreter per render, stage trees OUTSIDE the repo, zero repo mutation.
+Probe base HEAD `cfa7b2164b`.
+
+### Route matrix (probe of record)
+
+| class | dirs | route probed | green | residual |
+|---|---|---|---|---|
+| text | 36 | `ref_check='ratified'` (Task-44 route) | **29** | 7 (second causes, below) |
+| run-max | 18 | `ms_marker_mode='legacy24'` (addendum-23 route) | **11** | 7 (below) |
+| other | 5 | `ref_check='ratified'` + `ms_marker_mode='legacy24'` | **1** (`2025-06/4WSD4-1C`) | 4 (below) |
+| scanned | 1 | `qp_text_source='ocr'`, `qp_scan='raster'`, `ref_check='ratified'` (the recorded disposition path) | **1** | 0 |
+| chain-empty | 11 | `qp_marker_mode='legacy24'` ± ms legacy24 | 0 | 11 (model-inapplicable, below) |
+| no-qp | 2 | — (source gap) | 0 | 2 |
+
+**42/73 dirs render green on recorded routes** — chains complete 1..N on every
+rendered side, per-question footer marks recorded (4HB1/4HB0 90/60, 4AC1-021
+50, 4CP0 80, 4WSD4/5/6 60, 4EC1/4BS1/4CM1 80, 4IT1-011 100, 4ET1-02R chain
+1..22). The scanned dir (2019-01/4HB0-02) renders green both sides on the OCR
+route in 62s (chain 1..6 both sides, marks 60). Legacy24 is mode-gated —
+default paths untouched (the Wave I-b battery already proved default-route
+inertness for the recorded modes).
+
+### Wave J proposal (awaiting operator ratify)
+
+- **J-a — text class, 29 dirs** on `ref_check='ratified'` (the Task-44
+  operator-ratified identification route; these QP/MS covers carry split-ref
+  wording or no literal reference text): 4ac1 2021-03/4AC1-021; 4bs1
+  2021-11/4BS1-011, 2021-11/4BS1-021; 4cm1 2019-06/4CM1-02, 2021-06/4CM1-02,
+  2021-06/4CM1-021, 2021-11/4CM1-02, 2021-11/4CM1-021, 2022-06/4CM1-01,
+  2022-06/4CM1-02R, 2023-11/4CM1-01R; 4cp0 2021-06/4CP0-012, 2021-06/4CP0-02C,
+  2021-06/4CP0-2A, 2021-06/4CP0-2B, 2021-06/4CP0-2C, 2022-06/4CP0-01C,
+  2023-06/4CP0-02A, 2023-06/4CP0-02B, 2023-06/4CP0-02C, 2023-06/4CP0-2A,
+  2026-06/4CP0-02A, 2026-06/4CP0-02B, 2026-06/4CP0-02C; 4ec1 2019-06/4EC1-021,
+  2021-11/4EC1-011; 4et1 2023-01/4ET1-02R; 4hb1 2021-11/4HB1-021; 4it1
+  2021-06/4IT1-011.
+- **J-b — run-max MS sub-class, 11 dirs** on `ms_marker_mode='legacy24'`
+  (QP frozen): 4hb1 2019-06/4HB1-02, 2020-06/4HB1-01R, 2020-06/4HB1-02,
+  2021-11/4HB1-02, 2022-01/4HB1-01, 2024-10/4HB1-01, 2025-06/4HB1-02;
+  4xph1 2025-06/4WPH1-1PR; 4xsd1 2025-06/4WSD5-1P, 2025-06/4WSD5-1PR,
+  2025-06/4WSD6-1P. Root cause (word anatomy): the missing question labels
+  print 14.1-14.2pt LEFT of the page anchor (e.g. 2019-06/4HB1-02 MS q3 '3'
+  at x0=76.5 vs anchor 90.7 — window low side 76.7, missed by 0.2pt) —
+  exactly the legacy24 class the addendum-23 route generalizes.
+- **J-c — combined recorded routes, 1 dir**: 2025-06/4WSD4-1C on
+  `ref_check='ratified'` + `ms_marker_mode='legacy24'` (both causes: cover
+  text + MS label gap).
+- **J-d — scanned class, 1 dir**: 2019-01/4HB0-02 on the recorded
+  `ocr_raster`+`ratified` route (2019-06/WMA12-01 precedent, Task-44).
+- Execution per the Wave I-b conventions: frozen route otherwise
+  (`body_extent_mode='widest-family'`, `qp_text_source='pdf'` except J-d,
+  `qp_scan='off'` except J-d, marker modes as above), provenance head = the
+  lib commit at execution, per-dir det2 + the addendum-16 10-gate QA + marks
+  gate + footer coverage == chain, per-family images commits + a docs
+  addendum 35 record. Census projection: pearson qp 1,949 -> 1,980/3,173,
+  ms 1,915 -> 1,945/3,132.
+
+### Residue: 31 dirs with recorded root-causes (Wave K candidates, NOT proposed here)
+
+Per-family word-level forensics recorded (dumps in the session stage,
+`scripts/waveJ_anatomy.py` reproducible against the committed lib):
+
+- **4CP0 MS candidate pollution (9 dirs: 2019-06/4CP0-02 run-max;
+  2020-11/4CP0-2A/2B/2C; 2022-06/4CP0-02A/2A/2B/2C; 2025-06/4CP0-02)**.
+  Three sub-classes of non-label digit admission: (a) 2020-11 template —
+  the page-number footer prints INSIDE the label window ('N 16' pair at
+  x0=56.6/75.0, y=794.2; hosted pages admit the bare page number as a
+  label; the DP chains q1 + page numbers into `[1,4,5,...]` — verified
+  admission on p4-p8 of 2020-11/4CP0-2A); (b) 2025-06 template — same
+  admission at variable footer y=547.7 ('N 18' pair); (c) 2022-06 template —
+  duplicate numbered answer-grid rows (p7-p11 labels 1,2,3,5,6 at the label
+  x) poison the run; 2019-06 template — mark-column values admitted
+  (p12-p26 marks 1/2/3/5 at x=57.3) + q3 label missing. Candidate Wave K
+  instrumentation: footer-pair/baseline-digit exclusion in `ms_markers`
+  (page-number pairs 'N 16'/'N 18' share their baseline with a second
+  digit inside the window) + grid-row handling. Needs its own battery.
+- **4IT1 task-structured QP (10 dirs: 2019-06..2025-11/4IT1-02)** — the
+  marker-chain model is INAPPLICABLE: these practical papers have no gutter
+  question numbers at all (20-page anatomy: 'Task A1'/'Task A2a'/'Task B1'
+  bold headers in the body column, SECTION A/B dividers, inline '(2)' marks;
+  the only gutter digits are page numbers below the frame, correctly
+  rejected by the y-zone). "QP marker chain empty" is correct behavior;
+  rendering requires a NEW task-header-anchored QP route (Task A*/B* block
+  model) — new instrumentation + battery.
+- **2011-06/4HB0-02 (chain-empty)** — old-template inline numbering
+  ('2 Read the passage...' body numbers; no gutter chain). Same
+  model-inapplicable family; body-number anchoring candidate.
+- **2012-06/4HB0-01/02 (text residuals)** — question numbers print
+  Regular-weight at x0=84-94 (zone high side 54.9; the only in-zone Bold
+  digits are answer-line '9's) — non-gutter label geometry; body-anchored
+  route candidate (same family as the 4ET1 Section-A label below).
+- **2023-01/4ET1-01/01R (run-max)** — section-restart booklet: Section A q1
+  label prints at x0=94 (outside the frame-relative zone), Section B
+  restarts 1..13 in-gutter; the DP finds the 1..13 chain first and the run
+  gate zips it against expected[0]=1 (`run max 13 != expected 1`). Two
+  coupled fixes: document-order run decomposition + zone-outer Section A
+  label handling.
+- **2015-06/4HB0-02 (run-max)** — the DP chain is complete 1..6, but q6's
+  footer prints '(Total Question 6 = 6 marks)' — the word 'for' missing —
+  so the footer-derived expected structure undercounts ([5] vs chain 1..6).
+  Fifth instance of the marks-token/footer-text tolerance class (after the
+  fused '17= 15', the missing paren, and the addendum-30 widenings); a
+  FOOTER_RE 'for'-optional widening recovers q6:6 (sum 60 == printed 60).
+- **2017-06/4HB0-01 (other)** — chain complete 1..10; q7's total line
+  prints 'Total 12' WITHOUT the word 'marks', so `ms_total_rows` (which
+  requires total+marks) finds no bottom border for the q7 block and the
+  under-render guard refuses. Sixth marks-token instance; a 'Total N' with
+  marks-column number tolerance candidate.
+- **2025-06/4WPH1-1P (run-max)** — q2's gutter digit prints Regular-weight
+  (x0=42.5, size 12, MyriadPro-Regular) and the Bold gate rejects it
+  mid-chain (q1/q3/q4 Bold pass). The scan route waives Bold for pure-scan
+  QPs; this digital QP has a vector frame, so a separate bold-waiver
+  instrumentation is the candidate.
+- **2025-06/4EA1-01R (run-max)** — q5's label (x0=70.5) fails the
+  leftmost-on-line rule (another word prints left of it on the baseline);
+  chain breaks at 4. Leftmost-rule tolerance candidate; needs per-line
+  forensics to design safely.
+- **2025-06/4WM2H-01 (run-max)** — SOURCE DEFECT: the MS's q19 row is
+  absent from the PDF text layer entirely (no '19' label word on any page;
+  verified p19 carries only q18 continuation + 'Total 4 marks'; p20 jumps
+  to '20'; the QP has q19 on p18). Not fixable by detection tolerance —
+  source-gap closure route (official-MS replacement, addendum-7/28 lineage)
+  is the disposition path.
+- **no-qp 2023-06/4CP0-2B/2C** — the dirs hold ms.pdf only; the question
+  papers were never ingested. Source-gap closure (QP fetch per the
+  addendum-28 machinery) is the disposition path.
+
+Base `cfa7b216` (post-addendum-33 tip).
