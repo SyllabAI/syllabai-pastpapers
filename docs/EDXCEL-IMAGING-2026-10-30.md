@@ -3803,3 +3803,85 @@ Per-family word-level forensics recorded (dumps in the session stage,
   addendum-28 machinery) is the disposition path.
 
 Base `cfa7b216` (post-addendum-33 tip).
+## Wave J executed: J-a/J-b/J-c/J-d placed (Task 46 addendum 35, 2026-12-03)
+
+Operator directive: *"Ratify"* (2026-12-03, gateway trace
+`1a237e9a83b12d2d`) — executes the addendum-34 Wave J proposal in full:
+J-a (29 text-class dirs on `ref_check='ratified'`), J-b (11 run-max dirs on
+`ms_marker_mode='legacy24'`), J-c (2025-06/4WSD4-1C on the combined
+recorded routes), J-d (2019-01/4HB0-02 on the scanned `ocr_raster` route).
+Session open found the recycle had rolled the topical-repo clones'
+`.git` snapshots back (the Oct-24 ODB era) while the lane-of-record clone
+`syllabai-pastpapers` survived intact at `e0b2a611` with `origin/main`
+ls-remote-verified equal — no recovery beyond verification; the Wave I-b
+executor scripts were again lost to the recycle (the recorded lesson), so
+the Phase-A/Phase-B executors were rebuilt as `scripts/waveJ_exec.py` /
+`scripts/waveJ_phaseB.py` against the committed lib and the surviving
+`waveJ_stage` probe state (probe_report.json projections of record).
+
+### Phase A — 42/42 placed, zero refusals
+
+Per dir: two fresh-interpreter renders (`det2`) on the recorded route into
+OUTSIDE-repo stage trees, whole-`images/`-tree byte compare (the stage
+dir's `_args.json`/`_result.json` are not corpus and are excluded — their
+bytes embed the differing `out` path by design), then the addendum-16
+10-gate QA: ok+route, det2 byte-exact, sides == files record == projection,
+chains contiguous 1..max per side and equal to the addendum-34 projection,
+marks gate (qp footer marks sum == the addendum-34 printed totals with
+per-question coverage == chain; ms-only dirs must carry no qp marks;
+4ET1-02R = the cover-paper class, chain-only 1..22), INDEX==tree,
+rehash+dims per row, naming/page-field, schema parity vs the shipped
+2019-06/4AC1-01 Wave I reference rows, provenance `syllabai-pastpapers@af69f34c` on
+every row + manifest==blob==source_pdf re-verified, HEAD prestate
+zero-image. Provenance head = the lib commit at execution `af69f34c`
+(no lib change this wave: the lib blob @ `e0b2a611` == the `af69f34c`
+Wave I-b lib, preflight verified). Group accounting: J-a 29,
+J-b 11, J-c 1, J-d 1.
+
+### Phase B — per-family images commits, pushed
+
+Per lane: a third fresh-interpreter render per dir byte-compared against
+the recorded Phase-A tree (render3 == render1), sparse-extend
+(lean base + the lane dirs), worktree materialization, adds-only staging
+confined to the lane dirs (`INDEX.jsonl` per dir + PNGs, zero
+modifies/deletes), commit + push + ls-remote verification, lean sparse
+restored, status clean.
+
+| lane | dirs | routes | PNGs = rows | commit |
+|---|---|---|---|---|
+| 4AC1 | 1 | J-a | 9 | facc084c46 |
+| 4BS1 | 2 | J-a | 38 | b08ac55fa5 |
+| 4CM1 | 8 | J-a | 181 | 15e6c8572f |
+| 4CP0 | 13 | J-a | 454 | 5435ae5080 |
+| 4EC1 | 2 | J-a | 38 | a6bc12f2e6 |
+| 4ET1 | 1 | J-a | 87 | 879f70eb78 |
+| 4HB0 | 1 | J-d | 29 | e804546989 |
+| 4HB1 | 8 | J-a+J-b | 293 | 48dc898276 |
+| 4IT1 | 1 | J-a | 21 | d34d3174e1 |
+| 4XPH1 | 1 | J-b | 54 | 8fe9ecf916 |
+| 4XSD1 | 4 | J-b+J-c | 147 | c7351ea730 |
+
+Totals: 42 dirs, 1351 PNGs = 1351 INDEX rows across 11
+family commits; HEAD == origin == `5435ae5080`
+ls-remote-verified per commit.
+
+### Census impact (computed from the per-dir sides record)
+
+Question-paper sides placed: 31; mark-scheme sides placed: 30.
+Pearson full-paper census: qp 1949 -> 1980/3173,
+ms 1915 -> 1945/3132 —
+matching the addendum-34 projection exactly (31 qp / 30 ms sides
+over 42 dirs; the 11 ms-only and 12 qp-only lane dirs complete their
+other side, 19 both-side dirs land whole).
+
+### Remaining queue
+
+The 31 residue dirs of the 73 keep their addendum-34 taxonomy unchanged
+(Wave K candidates: 4CP0 footer-pair/grid pollution x9, 4IT1
+task-structured model-inapplicable x10, the 2011/2012/2015/2017 4HB0
+marks-token and body-anchor classes, 2023-01/4ET1-01/01R
+section-restart, 2025-06/4WPH1-1P Regular-weight gutter, 2025-06/4EA1-01R
+leftmost, 2025-06/4WM2H-01 MS q19 source defect, no-qp x2 source gaps) —
+each recorded with its word-level root cause; none proposed here.
+
+Base `5435ae5080` (post-addendum-34 tip).
