@@ -1462,7 +1462,19 @@ def ms_markers(pv, fallback_anchor=None, mode="task44"):
     the 'N 18' page-footer pair INSIDE the label window (page number size
     9.0 at x0=56.6, total-count '18' at 75.0/80.2) while real labels
     print 11.04 (OpenSans) / 10.02 (OpenSans-Regular 2022-06);
-    ms_markers had no size gate. Everything else unchanged."""
+    ms_markers had no size gate. Everything else unchanged.
+    COMPOUND forms (Wave K lib amendment, addendum-36 execution record):
+    the probe's composite patch routes apply two instrumentations to one
+    render (the addendum-36 table's 'K1a+K1c' dirs) — the stage-side
+    wrapper semantics apply the size floor for ANY ms_markers mode. The
+    lib encodes this natively: compound mode strings split on '+' into a
+    mode SET — 'sizefloor10' membership enables the post-filter,
+    'headerrow' membership the header-row acceptance/window — so
+    ms_marker_mode='qsort+sizefloor10' runs the qsort run model with the
+    size floor active, exactly the probe's composite semantics
+    (2020-11/4CP0-2A/2B/2C). Single-mode behavior is bit-for-bit
+    unchanged (a plain mode string yields a singleton set)."""
+    _modes = set(mode.split("+"))
     if mode == "legacy24":
         words = _compose_vertical_digit_stacks(words_of(pv))
     else:
@@ -1500,7 +1512,7 @@ def ms_markers(pv, fallback_anchor=None, mode="task44"):
         # -14 -> -24 (legacy continued-table first-row labels sit 14.1-21.3pt
         # left of the anchor; measured 2013-2018 4PH0 MS).
         lo = max(10.0, anchor - (24.0 if mode == "legacy24" else 14.0))
-        hi = anchor + (47.0 if mode == "headerrow" else 45.0)
+        hi = anchor + (47.0 if "headerrow" in _modes else 45.0)
         xhi = anchor + 130.0
         for w in words:
             x0, y0, x1, y1, t = w[0], w[1], w[2], w[3], w[4]
@@ -1515,7 +1527,7 @@ def ms_markers(pv, fallback_anchor=None, mode="task44"):
             if m:
                 q = int(m.group(1))
             elif hosts and (_leftmost_on_line(words, w)
-                            or (mode == "headerrow"
+                            or ("headerrow" in _modes
                                 and _on_header_baseline(qwords, w))):
                 m2 = RE_MS_LABEL_DOT.match(tn)
                 if not m2:
@@ -1526,7 +1538,7 @@ def ms_markers(pv, fallback_anchor=None, mode="task44"):
             if q == 0 or q > 60:
                 continue
             out.append((q, y0, x0, x1))
-    if mode == "sizefloor10":
+    if "sizefloor10" in _modes:
         # Wave K K1a: covering-span size floor 10.0 (the 2020-11 + 2025-06
         # page-footer pair prints 9.0 inside the label window; real labels
         # 11.04/10.02). Words without a covering span keep the default
@@ -1842,7 +1854,8 @@ def render_ms(doc, paper_meta, expected_runs=None, ms_marker_mode="task44"):
         cap = max(expected_runs)
         per_page = {p: [c for c in v if c[0] <= cap]
                     for p, v in per_page.items()}
-    if ms_marker_mode == "qsort":
+    ms_modes = ms_marker_mode.split("+")
+    if "qsort" in ms_modes:
         # Wave K K1c: the 2020-11/2022-06 4CP0 MS layouts are NON-MONOTONIC
         # in document order (algorithm tables first: 1(a,b,d), 3, 5;
         # code-example tables later: 1(c), 2, 4, 6), so the
@@ -1869,7 +1882,7 @@ def render_ms(doc, paper_meta, expected_runs=None, ms_marker_mode="task44"):
         all_marks = [sel[_q] for _q in _qs]
         runs = [all_marks]
         first_marker_page = min(_c[0] for _c in all_marks)
-    elif ms_marker_mode == "booklet":
+    elif "booklet" in ms_modes:
         # Wave K K5 (MS side): the booklet MS repeats the section
         # structure (Section A's q1 table, then Section B restarts 1..13)
         # — doc-order decomposition with restart-at-1; the booklet MS may
