@@ -46,7 +46,10 @@ DOCS = "docs/EDXCEL-IMAGING-2026-10-30.md"
 
 QUEUE = {r["dir"]: r for r in json.load(open(f"{ROOT}/waveJ_stage/queue_k.json"))}
 PROBE = json.load(open(f"{ROOT}/waveJ_stage/k_probe/report.json"))
-PA = json.load(open(f"{ROOT}/waveJ_stage/k_render/phaseA_report.json"))
+PA = {k.replace("_", "/", 1): v
+      for k, v in json.load(
+          open(f"{ROOT}/waveJ_stage/k_render/phaseA_report.json")).items()}
+assert len(PA) == 16, len(PA)
 ROUTE = {d: v["route"] for d, v in PA.items()}
 
 MAN = {}
@@ -121,8 +124,10 @@ for d, pav in PA.items():
     files_idx = {r["file"] for r in rows}
     tree = g("git", "ls-tree", "-r", "--name-only",
              f"HEAD:{full}/images").split()
-    files_tree = {t.split("images/", 1)[1] for t in tree
-                  if t.endswith(".png")}
+    # ls-tree of HEAD:<dir>/images lists paths relative to that tree
+    # ("INDEX.jsonl", "qp/qp_p01.png", ...) — same convention as the
+    # INDEX rows' "file" field
+    files_tree = {t for t in tree if t.endswith(".png")}
     ok_tree = files_idx == files_tree
     ok_stamp = all(r["src"]["repo"] == STAMP for r in rows)
     ok_chain, ok_marks = True, True
