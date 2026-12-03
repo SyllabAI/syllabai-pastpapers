@@ -35,6 +35,20 @@ materials:
     source_url: null
     collected_by: operator (download date not recorded)
     note: official Pearson Edexcel document obtained via PMT; PMT watermark may be present in the file
+- type: que
+  path: qp.pdf
+  sha256: 871ccbfc74b15b0fe47797dea79f660eab961b7d9db5989afdb0dc2aaf98f447
+  size_bytes: 663665
+  original_filename: 4cp0-2a-que-20230608.pdf
+  source:
+    source_type: publisher
+    archive: Pearson qualifications site (qualifications.pearson.com)
+    source_url: https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Computer-science/2017/Exam-materials/4cp0-2a-que-20230608.pdf
+    collected_by: SyllabAI agent (2026-12-03 Task-46 Wave K-b source-gap disposition)
+    note: 'official Pearson Edexcel question paper downloaded fresh from the publisher exam-materials listing (sha triple-verified: fresh DAM fetch == in-repo 2023-06/4CP0-2A record == placed copy). The
+      June 2023 4CP0 Paper 2 was published as ONE question paper (cover ''4CP0/02'', P72938A) shared by the 2A/2B/2C variant windows: the variant mark schemes (4CP0/2B rms 130378d9..., 4CP0/2C) mark the
+      same six-question 80-mark structure (q1 debit/credit table, same Figure-1 values, q6 20-mark levels task) — the shared-QP disposition per the 2021-06/4CP0-2C and 2022-06/4CP0-2C precedents (generic
+      Paper-2 QP backing the variant dirs). Imaging of the newly-placed QP sides is explicitly out of scope of K-b (addendum-28 convention).'
 identification:
   methods:
   - pdf_text
