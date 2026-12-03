@@ -98,7 +98,7 @@ NOTE_STR = (
 )
 
 FOOTER_RE = re.compile(
-    r"\(?\s*Total for Question (\d+)\s*(?:is|=)\s*(\d+) [Mm]arks?\)")
+    r"\(?\s*Total (?:for )?Question (\d+)\s*(?:is|=)\s*(\d+) [Mm]arks?\)")
 # Task-46 instrumentation: the (?:is|=) connector's hard space became
 # \s* — the 2015-06/4PH0-2PR q5 footer prints the fused spelling
 # '(Total for Question 5 =12 marks)' (print spacing fuses '=' and '12'
@@ -134,6 +134,18 @@ FOOTER_RE = re.compile(
 # SECTION-TOTAL furniture ('TOTAL FOR SECTION A = 40 MARKS') cannot match:
 # the literal 'Total for Question' stays case-sensitive and those lines
 # carry no question number.
+# Task-46 addendum-36 Wave K generalization (FIFTH instance of the
+# marks-token class, same lineage: 19 fused -> 24 connector -> 30
+# \s+/[Mm]arks? -> 33 \s*,/\(? -> 36 for-optional): the 2015-06/4HB0-02 q6
+# footer prints '(Total Question 6 = 6 marks)' — the word 'for' is missing
+# in print. Generalization: 'for ' -> (?:for )? (pure-prefix widening; the
+# cover-furniture lines stay unmatched — they carry no 'Question N is|= M
+# marks' tail, and the SECTION-TOTAL furniture has no 'Question' after
+# 'FOR'). On every footer the frozen regex already matched, the widened
+# pattern captures identically; the patched-lib inertness battery (gold
+# A/B x3 + shipped-rows A/B across the trim-v3 stamp classes + task44
+# refusal unchanged) re-proves byte-identity on all previously-shipped
+# dirs before any Wave K placement.
 # math-lane footer form: '(Total 4 marks)' — no question number; the line
 # closes the currently-open question positionally (first footer line below
 # the question's marker). fullmatch on the stripped line text so body-text
@@ -144,7 +156,12 @@ ANON_FOOTER_RE = re.compile(r"\(Total (\d+) marks?\)")
 QP_MARKER_RE = re.compile(r"(\*?\d{1,2})[.:]{0,2}")
 # science MS labels: one or more part groups REQUIRED ('1(a)(i)', '2(a)',
 # '13(a)', '1a', '*14') — bare digits are NOT question labels
-RE_MS_LABEL_SCI = re.compile(r"^\*?(\d{1,3})(?:\([a-z0-9ivx]+\)|[a-z])+$")
+RE_MS_LABEL_SCI = re.compile(r"^\*?[Qq]?(\d{1,3})(?:\([a-z0-9ivx]+\)|[a-z])+$")
+# Task-46 addendum-36 Wave K generalization (pure-prefix widening): the
+# 2019-06/4CP0-02 template mixes bare part labels ('2(a)', '4(a)') with
+# Q-prefixed ones ('Q2(c)(i)', 'Q3(b)'); the optional [Qq] prefix admits
+# the mixed spelling. Part groups stay REQUIRED, so bare 'Q3' cannot
+# match; every label the frozen regex matched still matches identically.
 # math boxed-table forms: '1.', '1.(a)', '5. (a)', '8 (a)', bare '10'
 RE_MS_LABEL_DOT = re.compile(
     r"^\*?(\d{1,2})[\s.]*((?:\([a-z0-9ivx]+\)|[a-z])(?:[\s.]*(?:\([a-z0-9ivx]+\)|[a-z]))*)?[\s.*]*$")
@@ -548,6 +565,14 @@ def qp_sweep_bounds(pv, scan_mode=False):
     return top, bot
 
 
+# Task-46 Wave K instrumentation zone params (mode-gated, addendum 36
+# ratified; default 'task44' routes unchanged): 'booklet' widens the
+# gutter zone high side +20 -> +65 and the x1 cap +36 -> +70; 'legacy24'
+# keeps its recorded +24.
+_QP_ZONE_HI = {"legacy24": 24.0, "booklet": 65.0}
+_QP_X1_CAP = {"booklet": 70.0}
+
+
 def qp_markers(pv, scan_mode=False, mode="task44"):
     """Candidate question-number markers: [(q, y0, y1, x0, x1, font)] gutter.
 
@@ -584,26 +609,60 @@ def qp_markers(pv, scan_mode=False, mode="task44"):
     chain). Every other gate unchanged (the zone already excludes the
     bottom page-number digits at x0 97.8 / y 912.6); the widening only
     admits candidates in 12.6<size<=13.5, none in any gold dir.
-    Both modes: default 'task44' behavior bit-for-bit unchanged."""
+    mode='boldwaive' (Task-46 Wave K instrumentation route, addendum 36
+    ratified): the Bold requirement is waived for DIGITAL QPs — the
+    vector frame must be present (a frameless page falls through to the
+    verbatim task44 route) and scan_mode stays False; the 2025-06/
+    4WPH1-1P q2 gutter digit prints Regular-weight (MyriadPro-Regular,
+    x0=42.5, size 12) inside the frame zone; zone/size/regex/DP gates
+    unchanged.
+    mode='oldtemplate' (Task-46 Wave K instrumentation route, addendum 36
+    ratified): frameless legacy templates (2011-era P38752A, no vector
+    frame, non-A4 height) widen the frameless fallback window x1 90 ->
+    200 — the 2011-06/4HB0-02 gutter digits print at x0=165.8
+    (MyriadPro-Bold size 12); frame PRESENT => verbatim task44; the
+    y-zone 17..797 already excludes the old template's page numbers
+    (y=972.4) and the Bold gate rejects the Regular-weight passage
+    sub-numbers at the same column.
+    mode='booklet' (Task-46 Wave K instrumentation route, addendum 36
+    ratified): section-restart booklets widen the gutter zone high side
+    +20 -> +65 and the x1 cap +36 -> +70 — 2023-01/4ET1-01/01R Section
+    A's q1 label prints at frame.x0+59 (Bold 12) outside the task44
+    zone; Section B restarts 1..13 in-gutter and the render_qp 'booklet'
+    run decomposition handles the two runs.
+    All modes: default 'task44' behavior bit-for-bit unchanged."""
     spans = spans_of(pv)
+    if mode == "boldwaive":
+        # Wave K K8: the boldwaive route requires the vector frame
+        # (digital QPs only); frameless pages fall through to verbatim
+        # task44.
+        try:
+            qp_frame_rect(pv)
+        except TrimError:
+            return qp_markers(pv, scan_mode=scan_mode, mode="task44")
     try:
         fr, _fw = qp_frame_rect(pv)
-        zx0, zx1 = fr.x0 - 14.0, fr.x0 + (24.0 if mode == "legacy24" else 20.0)
-        xx1 = fr.x0 + 36.0
+        zx0, zx1 = fr.x0 - 14.0, fr.x0 + _QP_ZONE_HI.get(mode, 20.0)
+        xx1 = fr.x0 + _QP_X1_CAP.get(mode, 36.0)
         zy0, zy1 = fr.y0 - 2.0, fr.y1 + 2.0
     except TrimError:
         fr = None
-        if scan_mode:
-            try:
-                fr, _fw = scan_frame_rect(pv)
-            except TrimError:
-                fr = None
-        if fr is not None:
-            zx0, zx1 = fr.x0 - 14.0, fr.x0 + (24.0 if mode == "legacy24" else 20.0)
-            xx1 = fr.x0 + 36.0
-            zy0, zy1 = fr.y0 - 2.0, fr.y1 + 2.0
+        if mode == "oldtemplate":
+            # Wave K K3: frameless legacy template fallback window 200
+            # (frame PRESENT => verbatim task44 above).
+            zx0, zx1, xx1, zy0, zy1 = 0.0, 200.0, 200.0, 17.0, 797.0
         else:
-            zx0, zx1, xx1, zy0, zy1 = 0.0, 90.0, 90.0, 17.0, 797.0
+            if scan_mode:
+                try:
+                    fr, _fw = scan_frame_rect(pv)
+                except TrimError:
+                    fr = None
+            if fr is not None:
+                zx0, zx1 = fr.x0 - 14.0, fr.x0 + _QP_ZONE_HI.get(mode, 20.0)
+                xx1 = fr.x0 + _QP_X1_CAP.get(mode, 36.0)
+                zy0, zy1 = fr.y0 - 2.0, fr.y1 + 2.0
+            else:
+                zx0, zx1, xx1, zy0, zy1 = 0.0, 90.0, 90.0, 17.0, 797.0
     out = []
     for w in words_of(pv):
         x0, y0, x1, y1, t = w[0], w[1], w[2], w[3], w[4]
@@ -624,7 +683,8 @@ def qp_markers(pv, scan_mode=False, mode="task44"):
         if not (10.5 <= cover["size"] <=
                 (13.5 if mode == "size13" else 12.6)):
             continue
-        if "Bold" not in cover["font"] and not scan_mode:
+        if ("Bold" not in cover["font"] and not scan_mode
+                and mode != "boldwaive"):
             continue
         out.append((int(core.group(1).lstrip("*")), y0, y1, x0, x1, cover["font"]))
     return out
@@ -1030,8 +1090,42 @@ def render_qp(doc, paper_meta, return_runs=False, body_extent_mode="modal",
     # expected QP run structure from the printed footers; used only when
     # every footer run validates as exactly 1..n
     expected_qp = qp_footer_structure(doc)
-    runs = _dp_runs(per_page, qp_dp_chain, "QP", expected_runs=expected_qp)
-    all_marks = [c for run in runs for c in run]
+    if qp_marker_mode == "booklet":
+        # Wave K K5 (QP side): Section A's single task, then Section B
+        # restarts 1..13 in-gutter — docruns replaces the global-DP chain:
+        # greedy document-order accumulation closing a run at the next '1'
+        # (each run still validated 1..n contiguously; run count + per-run
+        # max checked against the QP footer structure when known).
+        _doc = []
+        for _p in sorted(per_page):
+            for _c in sorted(per_page[_p], key=lambda z: z[1]):
+                _doc.append((_p, _c[1], _c[2], _c[0], _c[3], _c[4]))
+        _runs_c = []
+        _cur = []
+        for _c in _doc:
+            if _cur and _c[3] == 1:
+                _runs_c.append(_cur)
+                _cur = []
+            _cur.append(_c)
+        if _cur:
+            _runs_c.append(_cur)
+        for _r in _runs_c:
+            _qs = [c[3] for c in _r]
+            if _qs != list(range(1, len(_qs) + 1)):
+                raise TrimError(f"QP booklet run not 1..N: {_qs[:12]}")
+        if expected_qp is not None and len(_runs_c) > len(expected_qp):
+            raise TrimError(f"QP booklet: {len(_runs_c)} runs vs "
+                            f"{len(expected_qp)} expected")
+        for _r, _want in zip(_runs_c, expected_qp or []):
+            _got = max(c[3] for c in _r)
+            if _got != _want:
+                raise TrimError(f"QP booklet: run max {_got} != "
+                                f"expected {_want}")
+        runs = _runs_c
+        all_marks = [c for run in runs for c in run]
+    else:
+        runs = _dp_runs(per_page, qp_dp_chain, "QP", expected_runs=expected_qp)
+        all_marks = [c for run in runs for c in run]
     if not all_marks:
         # Task-46 robustness: an empty DP chain used to crash with TypeError
         # at the p < first_marker_page comparison below (2018-01/4PH0-2P,
@@ -1353,7 +1447,22 @@ def ms_markers(pv, fallback_anchor=None, mode="task44"):
     (2013-2018 4PH0 MS families; measured in 6 dirs), so the ratified
     window misses it by 0.1-7.3pt; (b) vertical digit stacks compose
     (see _compose_vertical_digit_stacks). Both extensions stay behind the
-    unchanged leftmost-on-line + hosts + regex + DP 1..N gates."""
+    unchanged leftmost-on-line + hosts + regex + DP 1..N gates.
+    mode='headerrow' (Task-46 Wave K instrumentation route, addendum 36
+    ratified): the window high side widens +45 -> +47 and the bare-dot
+    branch also accepts a candidate whose baseline carries the capital
+    'Question' header word (same y0 within 2pt) — 2025-06/4EA1-01R q5's
+    label (x0=70.5) sits on the SAME baseline as the restarted table's
+    header word (x0=25.1): the header furniture killed the leftmost rule
+    and the window high side missed the label by 0.4pt (70.5 vs anchor+45
+    = 70.1). Everything else unchanged.
+    mode='sizefloor10' (Task-46 Wave K instrumentation route, addendum 36
+    ratified): a post-filter requires the covering span size >= 10.0 on
+    the emitted candidates — the 2020-11 + 2025-06 4CP0 templates print
+    the 'N 18' page-footer pair INSIDE the label window (page number size
+    9.0 at x0=56.6, total-count '18' at 75.0/80.2) while real labels
+    print 11.04 (OpenSans) / 10.02 (OpenSans-Regular 2022-06);
+    ms_markers had no size gate. Everything else unchanged."""
     if mode == "legacy24":
         words = _compose_vertical_digit_stacks(words_of(pv))
     else:
@@ -1390,8 +1499,8 @@ def ms_markers(pv, fallback_anchor=None, mode="task44"):
         # Task 46 marker-chain route: mode 'legacy24' widens the low side
         # -14 -> -24 (legacy continued-table first-row labels sit 14.1-21.3pt
         # left of the anchor; measured 2013-2018 4PH0 MS).
-        lo, hi = (max(10.0, anchor - (24.0 if mode == "legacy24" else 14.0)),
-                  anchor + 45.0)
+        lo = max(10.0, anchor - (24.0 if mode == "legacy24" else 14.0))
+        hi = anchor + (47.0 if mode == "headerrow" else 45.0)
         xhi = anchor + 130.0
         for w in words:
             x0, y0, x1, y1, t = w[0], w[1], w[2], w[3], w[4]
@@ -1405,7 +1514,9 @@ def ms_markers(pv, fallback_anchor=None, mode="task44"):
             m = RE_MS_LABEL_SCI.match(tn)
             if m:
                 q = int(m.group(1))
-            elif hosts and _leftmost_on_line(words, w):
+            elif hosts and (_leftmost_on_line(words, w)
+                            or (mode == "headerrow"
+                                and _on_header_baseline(qwords, w))):
                 m2 = RE_MS_LABEL_DOT.match(tn)
                 if not m2:
                     continue
@@ -1415,7 +1526,33 @@ def ms_markers(pv, fallback_anchor=None, mode="task44"):
             if q == 0 or q > 60:
                 continue
             out.append((q, y0, x0, x1))
+    if mode == "sizefloor10":
+        # Wave K K1a: covering-span size floor 10.0 (the 2020-11 + 2025-06
+        # page-footer pair prints 9.0 inside the label window; real labels
+        # 11.04/10.02). Words without a covering span keep the default
+        # admission (the filter only drops a MEASURED sub-10.0 span).
+        spans = spans_of(pv)
+        keep = []
+        for (q, y0, x0, x1) in out:
+            cx, cy = (x0 + x1) / 2.0, y0 + 4.0
+            size = None
+            for sp in spans:
+                bx0, by0, bx1, by1 = sp["bbox"]
+                if (bx0 - 0.5 <= cx <= bx1 + 0.5
+                        and by0 - 0.5 <= cy <= by1 + 0.5):
+                    size = sp["size"]
+                    break
+            if size is not None and size < 10.0:
+                continue
+            keep.append((q, y0, x0, x1))
+        out = keep
     return out
+
+
+def _on_header_baseline(qwords, w):
+    """Task-46 Wave K headerrow helper: the word shares its baseline with a
+    capital 'Question' header word (same y0 within 2pt)."""
+    return any(abs(qw[1] - w[1]) < 2.0 for qw in qwords)
 
 
 def _ms_hosts_table(pv):
@@ -1705,9 +1842,86 @@ def render_ms(doc, paper_meta, expected_runs=None, ms_marker_mode="task44"):
         cap = max(expected_runs)
         per_page = {p: [c for c in v if c[0] <= cap]
                     for p, v in per_page.items()}
-    runs = _dp_runs(per_page, ms_dp_chain, "MS", expected_runs=expected_runs)
-    all_marks = [c for run in runs for c in run]
-    first_marker_page = all_marks[0][0]
+    if ms_marker_mode == "qsort":
+        # Wave K K1c: the 2020-11/2022-06 4CP0 MS layouts are NON-MONOTONIC
+        # in document order (algorithm tables first: 1(a,b,d), 3, 5;
+        # code-example tables later: 1(c), 2, 4, 6), so the
+        # strictly-increasing document-order 1..N run is structurally
+        # impossible. Select each question's FIRST-occurrence marker, the
+        # q set must be exactly 1..N (== max(expected) when expected runs
+        # are known), drive the render from the selected markers in
+        # document order (marker_by_page / open_at_page are
+        # document-ordered by construction; first marker page = min over
+        # the selection, so pre-first content pages keep their rows).
+        sel = {}
+        for _p in sorted(per_page):
+            for _c in per_page[_p]:
+                if _c[0] not in sel:
+                    # store in the DP chain-tuple format (page, y0, q, x0)
+                    sel[_c[0]] = (_p, _c[1], _c[0], _c[2])
+        _qs = sorted(sel)
+        _want = max(expected_runs) if expected_runs else None
+        if _qs != list(range(1, len(_qs) + 1)) or (
+                _want is not None and _qs[-1] != _want):
+            raise TrimError(
+                f"MS qsort: question set {_qs[:12]} != 1..N"
+                + (f" (expected max {_want})" if _want else ""))
+        all_marks = [sel[_q] for _q in _qs]
+        runs = [all_marks]
+        first_marker_page = min(_c[0] for _c in all_marks)
+    elif ms_marker_mode == "booklet":
+        # Wave K K5 (MS side): the booklet MS repeats the section
+        # structure (Section A's q1 table, then Section B restarts 1..13)
+        # — doc-order decomposition with restart-at-1; the booklet MS may
+        # renumber GLOBALLY (2023-01/4ET1-01 MS: one continuous 1..13 run
+        # covering both sections — single-run acceptance with the run
+        # count/N recorded for the QA marks gate); multi-run layouts
+        # match the expected structure as a multiset ordered by run max
+        # (the MS may print the sections in a different order than the
+        # QP footers list them).
+        _doc = []
+        for _p in sorted(per_page):
+            for _c in sorted(per_page[_p], key=lambda z: z[1]):
+                _doc.append((_p, _c[1], _c[0], _c[2]))
+        _runs_c = []
+        _cur = []
+        for _c in _doc:
+            if _cur and _c[2] == 1:
+                _runs_c.append(_cur)
+                _cur = []
+            _cur.append(_c)
+        if _cur:
+            _runs_c.append(_cur)
+        for _r in _runs_c:
+            _qs = [c[2] for c in _r]
+            if _qs != list(range(1, len(_qs) + 1)):
+                raise TrimError(f"MS booklet run not 1..N: {_qs[:12]}")
+        if expected_runs is not None:
+            _gotmax = [max(c[2] for c in r) for r in _runs_c]
+            if len(_runs_c) == 1 and len(_runs_c[0]) > 1:
+                # booklet MS renumbers globally: one continuous 1..N run
+                runs = _runs_c
+            else:
+                if len(_runs_c) != len(expected_runs):
+                    raise TrimError(f"MS booklet: {len(_runs_c)} runs vs "
+                                    f"{len(expected_runs)} expected")
+                if _gotmax != sorted(expected_runs):
+                    raise TrimError(f"MS booklet: run maxima {_gotmax} != "
+                                    f"expected {sorted(expected_runs)}")
+                _bymax = {}
+                for r, m in zip(sorted(_runs_c,
+                                       key=lambda r: max(c[2] for c in r)),
+                                sorted(expected_runs)):
+                    _bymax[m] = r
+                runs = [_bymax[w] for w in expected_runs]
+        else:
+            runs = sorted(_runs_c, key=lambda r: max(c[2] for c in r))
+        all_marks = [c for run in runs for c in run]
+        first_marker_page = min(c[0] for c in all_marks)
+    else:
+        runs = _dp_runs(per_page, ms_dp_chain, "MS", expected_runs=expected_runs)
+        all_marks = [c for run in runs for c in run]
+        first_marker_page = all_marks[0][0]
     marker_by_page = {}
     for (pno, y0, q, _x0) in all_marks:
         marker_by_page.setdefault(pno, []).append((q, y0))
@@ -1853,7 +2067,18 @@ def render_ms(doc, paper_meta, expected_runs=None, ms_marker_mode="task44"):
             # (the LAST total row inside the block span — an earlier total
             # row inside the span belongs to the previous question, gold
             # q24_p20 keeps it inside the crop); fallback: last content row
-            own_totals = [r for r in range(ri, nri) if r in total_rows]
+            # Task-46 addendum-36 Wave K instrumentation (K7, single
+            # line): a question's own total row is searched strictly BELOW
+            # the marker row. Inert on healthy dirs BY CONSTRUCTION — a
+            # healthy total row always sits strictly below its marker row;
+            # the equality case (2017-06/4HB0-01 q7: the table header
+            # merges with the answer + total band, the header's 'Marks'
+            # word marks the merged band as the q7 total row, stop_ri==ri)
+            # rendered an empty block under the frozen range and refused
+            # by the under-render guard. When no total row exists below,
+            # the existing last-inked fallback bottoms the block at the
+            # band's bottom border (line excluded).
+            own_totals = [r for r in range(ri + 1, nri) if r in total_rows]
             stop_ri = own_totals[-1] if own_totals else None
             last_inked_ri = None
             for r in range(ri, nri):
