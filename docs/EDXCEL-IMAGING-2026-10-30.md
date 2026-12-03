@@ -4060,3 +4060,121 @@ else-branch all byte-identical to frozen).
   geometry needs its own forensics session).
 
 Base `9f1bf9ac3` (post-addendum-35 tip).
+
+## Wave K executed: K-a 16 dirs placed on the K lib (Task 46 addendum 37, 2026-12-03)
+
+Operator directive: *"Ratify"* (2026-12-03, gateway trace
+`1a23d0c28b379b45`) — the addendum-36 K-a proposal EXECUTED: the Wave K
+lib commit (`bd4224af`) + the compound-mode lib amendment (`b016e603`),
+Phase A 16/16 dirs ALL GATES GREEN (586 renders == the addendum-36
+projection), 5 family images commits (+586 renders + 16 INDEX.jsonl =
+602 files), provenance `@b016e603a0` on every row; docs addendum 37 (this
+section). HEAD==origin verified at each push.
+
+Session open: recycle #10 — local main stale at `ab92cee` with the
+worktree GUTTED (55,277 tracked files staged as deleted) and sparse lost.
+The recovery playbook ran first: fetch (origin/main had moved to
+`444a09da` = the addendum-36 tip), sparse re-arm (lean base `/*`, `!/*/`,
+`/docs/`, `/scripts/`), pure-ff `reset --hard origin/main`, status 0.
+Preflight green: HEAD==origin==`444a09da`; lib blob `d0dd1a2a55` == the
+`af69f34c` Wave I-b lib at HEAD/worktree (no lib change since Wave I-b);
+the Wave K probe stage trees (`waveJ_stage/k_probe/`, `k_forensics/`,
+`k_goldab/`, `queue_k.json`) survived the recycle under `waveJ_stage/`.
+
+**Lib commit `bd4224af`** — the 9 probe instrumentations land natively
+behind the mode gates (transplanted verbatim from the committed
+`scripts/wavek_patches.py` probe implementations by
+`scripts/task46_36_lib_patch.py`, 15 exact-anchor edits, each asserted
+count==1 on the `d0dd1a2a55` blob): FOOTER_RE 'for' optional (K6, fifth
+marks-token instance); RE_MS_LABEL_SCI optional `[Qq]` prefix with part
+groups still REQUIRED (K1b); render_ms own-total-row strictly-below-marker
+(K7, default-path single-line, inert on healthy dirs BY CONSTRUCTION);
+qp_markers modes `boldwaive`/`oldtemplate`/`booklet` (K8/K3/K5);
+ms_markers modes `headerrow`/`sizefloor10` (K9/K1a) +
+`_on_header_baseline`; render_ms `qsort`/`booklet` run models (K1c/K5-ms);
+render_qp `booklet` docruns (K5-qp). Pre-commit Wave I-b battery suite ALL
+GREEN (`scripts/task46_36_battery.py`; frozen = repo lib `d0dd1a2a55`,
+patched = stage `waveJ_stage/lib_k/scripts`, fresh interpreter per render,
+2-way parallel):
+- **B1 gold A/B x3** whole-images-tree byte-identical both variants:
+  2020-06/4MA1-1H (`9f49cf49e8d72145` x3) + 2023-06/4CP0-02A
+  (`7ccfb431988f9dce` x3, the Wave K probe gold on its ratified ref).
+- **B2 shipped A/B x1 on 12 dirs** across the trim-v3 stamp classes
+  (@a10c6d2ac0 Wave I-a x4, @af69f34cc1 Wave I-b/J x5, @41097cc15a math
+  gold, repo-2-era 4PH0-1PR, 2 frozen-route refusals): 10 tree
+  byte-identical + 2 refusal-identical.
+- **B2 STRICT shipped-verbatim 5/5** on the current-lib `@af69f34c`
+  stamps: rows byte-equal vs the HEAD INDEX + PNG blob rehash-equal —
+  2022-06/4EA1-01 (35 rows), 2023-06/4CP0-02A (37), 2025-06/4EA1-01 (39)
+  on the default route; 2021-06/4CM1-021 (20) + 2022-06/4CM1-02R (30) on
+  their recorded Wave J `ratified+msleg24` route.
+- **B3 refusal classes error-identical** frozen vs patched: 2025-11/
+  4IT1-02 task44 chain-empty (the Wave I-b B3 refusal of record),
+  2012-06/4HB0-01 (K4 text), 2025-06/4WM2H-01 (K10 run-max). The Wave L
+  classes (K2 x10, K4 x2) and the K10/K11 source gaps carry NO
+  instrumentation and refuse as recorded.
+
+**Phase A first pass — the composite-patch semantics gap caught and
+fixed BEFORE any placement** (zero repo mutation): the G3 probe-equality
+gate diverged on 2020-11/4CP0-2B/2C (exec rows 35/37 vs the probe of
+record 23/24; 2020-11/4CP0-2A masked it by selection order). Root cause:
+the probe's COMPOSITE `K1a+K1c` route applies the K1a covering-span size
+floor for ANY ms_markers mode (stage-side wrapper semantics), while the
+`bd4224af` native integration gated the filter to `sizefloor10`-only —
+without it the 2020-11 templates' 9.0pt page-footer pair enters the qsort
+first-occurrence selection. **Lib amendment `b016e603`**: compound marker
+modes — ms_marker_mode strings split on '+' into a mode SET
+(`'sizefloor10' in _modes` filter membership, `'headerrow' in _modes`
+window/acceptance membership; render_ms qsort/booklet branches on
+membership), so `qsort+sizefloor10` = the probe's composite route exactly;
+single-mode behavior bit-for-bit unchanged. Amendment battery ALL GREEN
+(frozen = the `bd4224af` lib): B1 gold A/B x3 (`7ae02dbf11cbfacd` /
+`d2b8a787625befa5`), B2 x12, verbatim 5/5, B3 x3.
+
+**Phase A on `b016e603`** (`scripts/task46_36_wavek_exec.py`; stage
+`waveJ_stage/k_render/` outside the repo; det2 x2 fresh-interpreter
+renders per dir): **16/16 dirs ALL GATES GREEN** — G1 no refusal, G2 det2
+byte-exact trees, G3 probe-tree equality modulo the provenance stamp +
+per-file PNG digest equality, G4 schema parity vs the 2019-06/4AC1-01
+Wave I reference row keys, G5 stamp `syllabai-pastpapers@b016e603a0` on
+EVERY row + src.path + source_pdf sha == the repo blob, G6 prestate
+zero-image, G7 INDEX==tree, G8 projections == the addendum-36 record
+(rows/kinds/page/cont/chain/marks_sum/pngs per side), G9 chain complete
+1..max, G10 marks-vs-printed where the probe recorded totals. 586 renders
+total == the addendum-36 projection (per-dir: 47+33+23+24+19+32+23+36+34
+4CP0, 13+29+55 4HB0, 64+65 4ET1, 49 4XPH1, 40 4EA1).
+
+**Phase B** (`scripts/task46_36_wavek_phaseB.py`): per dir render3
+fresh-interpreter byte-exact vs render1 (provenance head PINNED to the
+lib commit `b016e603` per the Wave I-b lesson), adds-only staging
+CONFINED to the family dirs (name-status all-A asserted, worktree clean
+outside), commit + push + ls-remote per family: **267f7058 images(4CP0)
+(9 dirs), 8e95d246 images(4HB0) (3), 23fde4c5 images(4ET1) (2),
+f7b48aba images(4XPH1) (1), bd6b1d5e images(4EA1) (1) = 16 dirs, +586
+renders + 16 INDEX.jsonl = 602 files**. Commit-message count convention
+note: the 4CP0 commit message says "280 question renders" — the count
+includes the 9 INDEX.jsonl files (271 renders + 9 INDEX = 280 staged
+paths); the recorded render count of 271 stands; no history rewrite
+(append-only push discipline).
+
+Census COMPUTED from the per-dir sides (11 qp / 15 ms over the 16 dirs):
+**pearson qp 1,980 -> 1,991/3,173, ms 1,945 -> 1,960/3,132** — == the
+addendum-36 projection exactly.
+
+REMAINING (of record): **K-b — the 3 source-gap dispositions**
+(`2025-06/4WM2H-01` official-MS replacement per the addendum-7/28
+lineage; `2023-06/4CP0-2B/2C` QP fetch per the addendum-28 machinery —
+acquisition wave next) + **Wave L flagged NOT proposed** (K2
+task-header-anchored route x10 — new task-block INDEX semantics; K4
+body-anchored route x2 — mixed Bold/Regular geometry) + the
+flagged-not-proposed backlog (WPH/WBI11-16 v2->trim-v3 redo 250 dirs,
+legacy W*01-06 tails, CIE backlog, GCE-2008 science, old-W* non-science
+lanes, Task-42-R docs rewrite). Persisted recycle-reusable tools
+(scripts/, committed with this addendum): `task46_36_lib_patch.py`,
+`task46_36_lib_patch2.py`, `task46_36_worker.py`,
+`task46_36_battery.py`, `task46_36_wavek_exec.py`,
+`task46_36_wavek_phaseB.py`, `task46_36_final_verify.py`; stage trees
+`waveJ_stage/{lib_k,lib_v1,battery_k,k_render}/`.
+
+Base `b016e603` (the Wave K lib amendment tip); final verify
+`scripts/task46_36_final_verify.py` ALL GREEN on the pushed state.
