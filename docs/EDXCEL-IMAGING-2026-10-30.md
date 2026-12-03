@@ -3885,3 +3885,178 @@ leftmost, 2025-06/4WM2H-01 MS q19 source defect, no-qp x2 source gaps) —
 each recorded with its word-level root cause; none proposed here.
 
 Base `5435ae5080` (post-addendum-34 tip).
+## Wave K probe: the 31-dir residue classified on candidate instrumentations (Task 46 addendum 36, 2026-12-03)
+
+Operator directive: *"Proceed"* (2026-12-03, gateway trace
+`1a237e9a83b12d2d` lineage; this session's gateway trace `1a239faa2f057991`)
+— proceeds with the addendum-34/35 residue of record: the 31 Wave K
+candidate dirs with their word-level root causes.
+
+Session open: recycle #9 — local main stale at `ab92cee` (446 commits behind
+origin) with the worktree GUTTED (55,277 tracked files staged as deleted;
+only `.git` survived) and the waveJ_stage top-level probe JSONs
+(`queue73_resolved.json`, `probe_report.json`) lost to the recycle. The
+recovery playbook ran first: fetch (origin/main `9f1bf9ac3` = the
+post-addendum-35 tip), sparse re-arm (docs + scripts), pure-ff
+`reset --hard origin/main`, status 0; preflight green (HEAD == origin ==
+`9f1bf9ac3b`; lib blob `d0dd1a2a55` == the `af69f34c` Wave I-b lib at
+HEAD/worktree — no lib change since Wave I-b, matching the addendum-34
+record).
+
+Queue of record rebuilt: the 31 residue dirs re-resolved from the
+addendum-34 taxonomy to tree paths (`scripts/wavek_resolve.py`;
+`waveJ_stage/queue_k.json` outside the repo) — sides record qp+ms 23 /
+ms-only 7 / qp-only 1 (`2011-06/4HB0-02`); the 2 no-qp K11 dirs carry
+ms.pdf only. Sparse extended by the 23 involved session dirs; 0 missing
+files materialized.
+
+Baseline (frozen routes; K4 also on the addendum-34 v2 route
+`ratified_qpleg24`; K1 also on `ratified_msleg24`): **all 29 renderable
+dirs reproduce their addendum-34 recorded refusals verbatim** (2012-06/
+4HB0-01/02 ref-mismatch then `QP marker run not 1..N: [9]` / `[8]`;
+2023-01/4ET1-01/01R `QP: run max 13 != expected 1`; 2015-06/4HB0-02
+`QP: run max 6 != expected 5`; 2017-06/4HB0-01 `MS q7: chain marker
+rendered no rows (under-render guard)`; 2020-11/4CP0-2B/2C
+`MS marker run not 1..N: [1, 4, 5, ...]`; 2011-06/4HB0-02 `QP marker chain
+empty`; 2025-06/4WPH1-1P `QP: run max 1 != expected 8`; 2025-06/4EA1-01R
+`MS: run max 4 != expected 7`; 2025-06/4WM2H-01 `MS: run max 18 != expected
+27`; 4IT1-02 x10 `QP marker chain empty`).
+
+Word-level forensics (`scripts/wavek_forensics.py`, `wavek_taskroutes.py`
++ the waveJ anatomy tooling against the committed lib; dumps in
+`waveJ_stage/k_forensics/`) — the root causes sharpened:
+
+- **K6** — q6's footer prints `(Total Question 6 = 6 marks)` (p14 y=454.3):
+  the word 'for' is missing; the `(?:for )?` widening catches it, the two
+  cover-furniture lines stay unmatched.
+- **K7** — the q7 page carries the table header (`Question number | Answer
+  | Accept | Reject | Marks`) but MISSES the inner border under it, so
+  header + answer + `Total 12` merge into ONE border band; the header's
+  'Marks' word (x0=718.6, y=62.5) marks the merged band as the q7 total
+  row; `own_totals` includes the marker's own row (stop_ri == ri == 0) and
+  the block crop degenerates empty -> the under-render guard.
+- **K8** — the QP side is the Regular-weight gutter class (q2, digital QP);
+  the MS side additionally carries the legacy24 class (labels 1.8-2.8pt
+  left of the window low side, pages 5/11/12) — both recorded routes
+  combined.
+- **K9** — q5's label (x0=70.5) sits on the SAME baseline as the restarted
+  table's capital 'Question' header word (x0=25.1): header furniture kills
+  the leftmost rule AND the window high side misses by 0.4pt (70.5 vs
+  anchor+45 = 70.1).
+- **K1** — THREE sub-mechanisms (sharpening the addendum-34 hypothesis):
+  (a) the 2020-11 + 2025-06 templates print the `N 18` page-footer pair
+  INSIDE the label window (page number size 9.0 at x0=56.6; total-count
+  '18' at 75.0/80.2) while the real labels print 11.04 — ms_markers has NO
+  size gate; (b) `2019-06/4CP0-02` mixes bare part labels (`2(a)`, `4(a)`)
+  with Q-prefixed ones (`Q2(c)(i)`, `Q3(b)`) — RE_MS_LABEL_SCI rejects the
+  'Q' prefix, q3's only labels are missing, and the DP chains `[1,2,4,5]`
+  (tie-break prefers the latest end; the trailing-stray trim then reports
+  run max 2 vs expected 5); (c) the 2020-11/2022-06 MS layouts are
+  NON-MONOTONIC in document order (algorithm tables first: 1(a,b,d), 3, 5;
+  code-example tables later: 1(c), 2, 4, 6) — the strictly-increasing
+  document-order 1..N run is structurally impossible.
+- **K3** — the 2011-era P38752A template has NO vector frame and a non-A4
+  page height; the frameless fallback window (x1 <= 90) misses the label
+  column at x0=165.8 (MyriadPro-Bold size 12); the y-zone (17..797)
+  already excludes the page numbers (y=972.4) and the Bold gate rejects
+  the Regular-weight passage sub-numbers at the same column.
+- **K5** — Section A's q1 label prints at x0=94 (frame.x0+59, Bold 12)
+  outside the gutter zone; Section B restarts 1..13 in-gutter; the MS
+  renumbers GLOBALLY (one continuous 1..13 run — Section A's task carries
+  no separate MS table).
+- **K2** — model-inapplicable confirmed by scan: all 10 sessions carry
+  bold 'Task'+code headers (A1..A3 / B1..B5 with sub-parts) and SECTION
+  dividers with inline '(N)' marks; no gutter numbers exist to chain.
+- **K4** — mixed geometry (Bold gutter digits at x0=42.4 on some pages;
+  Regular labels/values interleaved x0 84-135) — the body-anchored route
+  design needs its own forensics session.
+- **K10** — re-verified: no '19' in the label column on any page (the only
+  standalone '19' words are body values at x0 148-428) — the MS q19 row is
+  absent from the source text layer.
+
+Candidate instrumentations (`scripts/wavek_patches.py` — stage-side
+monkey-patches, opt-in per render, default paths untouched;
+`scripts/wavek_worker.py` + `wavek_probe.py` fresh-interpreter orchestrator,
+resume-safe, stage trees OUTSIDE the repo; harness committed with this
+addendum for recycle-survival):
+
+- **K6** — FOOTER_RE: 'for' made optional (pure-prefix widening).
+- **K7** — render_ms exec-patch: a question's own total row is searched
+  strictly BELOW the marker row (`range(ri + 1, nri)`) — inert on healthy
+  dirs BY CONSTRUCTION (stop_ri == ri renders empty and refuses today);
+  the last-inked fallback bottoms the block at the band border.
+- **K8** — qp_markers `boldwaive`: the Bold requirement waived for digital
+  QPs (vector frame present, scan_mode False); zone/size/regex/DP
+  unchanged.
+- **K9** — ms_markers `headerrow`: a candidate whose baseline carries the
+  capital 'Question' header word skips the leftmost rule and gets window
+  hi anchor+47; everything else unchanged.
+- **K1a** — ms_markers size floor >= 10.0 on the candidate's covering span
+  (real labels 11.04 / 10.02; the footer pair 9.0).
+- **K1b** — RE_MS_LABEL_SCI: optional `[Qq]` prefix (part groups still
+  REQUIRED, so bare 'Q3' cannot match).
+- **K1c** — render_ms exec-patch `qsort`: first-occurrence-per-q selection,
+  the q set must be exactly 1..N (== max(expected) when the QP side
+  exists), document-order rendering, first marker page = min over the
+  selection; else-branch verbatim.
+- **K3** — qp_markers `oldtemplate`: when the frame is absent, the
+  frameless fallback window widens to x1 <= 200 (frame present => verbatim
+  task44).
+- **K5** — qp+ms `booklet`: QP zone +65 / x1 cap +70 and doc-order run
+  decomposition with restart-at-1 (per-run 1..n + expected prefix/max
+  validation); MS doc-order decomposition with the multiset run-max match
+  and the single-continuous-run acceptance for the globally-renumbered
+  booklet MS.
+
+Probe results (`waveJ_stage/k_probe/report.json`; 49 renders across the
+baseline + candidate iterations, fresh interpreter per render, zero repo
+mutation): **16/20 detection-class dirs render green on the candidate
+routes** — chains complete on every side, qp footer marks recorded:
+
+| dir | route | chains | qp marks | rows |
+|---|---|---|---|---|
+| 2019-06/4CP0-02 | k1b_qprefix | qp 1..5, ms 1..5 | 80 | 47 |
+| 2020-11/4CP0-2A | k1ac_qsort + ratified | qp 1..6, ms 1..6 | 80 | 33 |
+| 2020-11/4CP0-2B | k1ac_qsort | ms 1..6 | — | 23 |
+| 2020-11/4CP0-2C | k1ac_qsort | ms 1..6 | — | 24 |
+| 2022-06/4CP0-02A | k1c_qsort + ratified | ms 1..6 | — | 19 |
+| 2022-06/4CP0-2A | k1c_qsort + ratified | qp 1..6, ms 1..6 | 80 | 32 |
+| 2022-06/4CP0-2B | k1c_qsort | ms 1..6 | — | 23 |
+| 2022-06/4CP0-2C | k1c_qsort + ratified | qp 1..6, ms 1..6 | 80 | 36 |
+| 2025-06/4CP0-02 | k1a_sizefloor + ratified | ms 1..6 | — | 34 |
+| 2011-06/4HB0-02 | k3_oldtemplate | qp 1..6 | 60 | 13 |
+| 2023-01/4ET1-01 | k5_booklet | qp [1]+[1..13], ms 1..13 | 480 | 64 |
+| 2023-01/4ET1-01R | k5_booklet | qp [1]+[1..13], ms 1..13 | 480 | 65 |
+| 2015-06/4HB0-02 | k6_for_optional | qp 1..6, ms 1..6 | 60 | 29 |
+| 2017-06/4HB0-01 | k7_own_total_row | qp 1..10, ms 1..10 | 120 | 55 |
+| 2025-06/4WPH1-1P | k8_boldwaive_msleg24 | qp 1..8, ms 1..8 | 90 | 49 |
+| 2025-06/4EA1-01R | k9_header_row | qp 1..7, ms 1..7 | 135 | 40 |
+
+K2 x10 and K4 x2 refuse by design (model-inapplicable / body-anchored
+route needed — Wave L); K10 + K11 are source gaps. Gold A/B inertness spot
+checks (`scripts/wavek_goldab.py`; the same gold rendered frozen vs
+patched, whole-tree byte compare — the 2023-06/4CP0-02A gold on its
+recorded ratified route): **7/7 PASS** (K6, K7, K1b, K1a, K8, K9, K1c
+else-branch all byte-identical to frozen).
+
+### Wave K proposal (awaiting operator ratify)
+
+- **K-a — 16 dirs on 9 instrumentations** (the table above). Execution per
+  the Wave I-b/J conventions: the instrumentations land first as a LIB
+  commit behind the mode gates with the pre-commit inertness battery (the
+  Wave I-b battery suite: gold A/B x3, shipped-rows-verbatim on the
+  current-lib stamps, task44 refusal unchanged), then det2 x2 +
+  addendum-16 10-gate QA + marks gate, per-family images commits
+  (adds-only staging, provenance = the lib commit at execution) + docs
+  addendum 37. Census projection: pearson qp 1,980 -> 1,991/3,173,
+  ms 1,945 -> 1,960/3,132 (11 qp / 15 ms sides over the 16 dirs).
+- **K-b — source-gap dispositions (3 dirs)**: `2025-06/4WM2H-01`
+  official-MS replacement (addendum-7/28 lineage);
+  `2023-06/4CP0-2B/2C` QP fetch (addendum-28 machinery) — acquisition
+  wave after K-a.
+- **Wave L (flagged, NOT proposed)**: the K2 task-header-anchored route
+  (10 dirs — new task-block INDEX semantics, needs its own design +
+  battery) and the K4 body-anchored route (2 dirs — mixed Bold/Regular
+  geometry needs its own forensics session).
+
+Base `9f1bf9ac3` (post-addendum-35 tip).
