@@ -4178,3 +4178,78 @@ lanes, Task-42-R docs rewrite). Persisted recycle-reusable tools
 
 Base `b016e603` (the Wave K lib amendment tip); final verify
 `scripts/task46_36_final_verify.py` ALL GREEN on the pushed state.
+
+## Wave K-b executed: 2 QP source-gaps closed + the 4WM2H-01 MS investigation recorded NEGATIVE (Task 46 addendum 38, 2026-12-03)
+
+Same ratified directive as addendum 37 (*"Ratify"*, gateway trace
+`1a23d0c28b379b45`): the K-b source-gap dispositions executed per the
+addendum-28 machinery (acquisition wave after K-a). Zero render/imaging
+changes (the addendum-28 convention: imaging the newly-placed sides is
+out of scope of the disposition wave).
+
+### 4CP0-2B/2C QP fetch — PLACED (corpus commit `1b153733`)
+
+The published June 2023 4CP0 Paper 2 question paper is ONE document
+shared by the 2A/2B/2C variant windows: the DAM file
+`4cp0-2a-que-20230608.pdf` (cover prints the generic `4CP0/02`,
+papercode P72938A, 24 pp, 663,665 B, sha `871ccbc7...`). Evidence:
+- **sha triple identity** (the addendum-28 standard): a FRESH
+  qualifications.pearson.com fetch == the in-repo 2023-06/4CP0-2A
+  wave-1 manifest record (`871ccbc7...`) == the placed copies.
+- **content parity against the variant MSs**: the 4CP0/2B MS
+  (`130378d9...`, the in-repo blob) and the 4CP0/2C MS mark the SAME
+  six-question 80-mark structure as the QP footers
+  (10/11/15/14/10/20): q1 is the debit/credit table with the SAME
+  Figure-1 values (10.23, 128.35) the MS guidance cites; q6 is the
+  same 20-mark levels-based task (A1..A9+). The PMT mirror
+  ("June 2023 QP - Paper 2", P72938A, 328,556 B) is the SAME document
+  recompressed (text similarity 0.995, same figures/totals).
+- **corpus precedent**: the 2021-06/4CP0-2C and 2022-06/4CP0-2C dirs
+  were normalized on exactly this pattern (the generic Paper-2 QP
+  backing the variant dirs — ledger rows 113/121).
+- DAM sweeps for variant-specific QUE files (hyphen + underscore
+  spellings, 2023-05-15..2023-11-01 dates) all miss (200 only for the
+  2a QUE); the variant QPs were never separately published.
+
+Placement: qp.pdf placed into both dirs (bytes == the DAM record);
+both manifests re-sourced with official publisher provenance
+(materials==2, YAML re-parse green, disk==manifest sha/size, the
+shared-QP disposition note recorded verbatim);
+`docs/ledger/file-gap-sweep.csv` rows 124/125 re-statused
+planned -> normalized with the DAM URL. Gates: prestate
+manifest+ms-only x2, status confined to 5 paths, blob sha asserts.
+Persisted tool: `scripts/task46_36_kb_place.py`.
+
+### 4WM2H-01 official-MS replacement — INVESTIGATED, NEGATIVE
+
+The K10 gap of record ("MS q19 row absent from the source text layer")
+is a defect of the OFFICIAL Pearson artifact itself:
+- the in-repo `ms.pdf` IS the official DAM file
+  `4wm2h-01-rms-20250821.pdf` — byte-identical to a fresh fetch
+  (sha `53c10288...`), so no better copy of the SAME artifact exists;
+- the official export's text layer carries the scheme tables for
+  q1..q18 and q20..q24 (29 pp) while pages 26-27 carry 13+9 embedded
+  images — the q19 row is IMAGE-RENDERED in the official PDF;
+- no alternate official artifact exists: the DAM rms/ms date sweep
+  (20250605/06, 20250821/22/25, 20250901, 20251101, `4wm2h01-*`
+  spelling) all miss (302/404), and no mirror carries a different
+  export batch (PMT modular-folder probes 404; SME CDN 403).
+Disposition: **no replacement possible** — the dir stays queued for an
+MS-side OCR route probe (the Wave J J-d ocr_raster precedent extended
+to the MS side — a render-route instrumentation, NOT a source
+acquisition; flagged for the Wave-L-class process, not proposed here).
+
+### Census effect
+
+mathematics-2018/4cp0 source gaps: 2023-06 4CP0/2B + 4CP0/2C QP gaps
+closed (qp+ms complete in both dirs). The pearson side-records now:
+the 4cp0 lane's 2023-06 02A/02B/02C duplicate-naming dirs keep their
+own dispositions (out of K-b scope). REMAINING of record after K-b:
+Wave L flagged NOT proposed (K2 task-header route x10, K4 body-anchor
+route x2, K10 4WM2H-01 MS-side OCR route) + the flagged-not-proposed
+backlog (WPH/WBI11-16 v2->trim-v3 redo 250 dirs, legacy W*01-06 tails,
+CIE backlog, GCE-2008 science, old-W* non-science lanes, Task-42-R
+docs rewrite) + the newly-placed 4CP0-2B/2C QP sides need their own
+route probes before imaging (per the addendum-28/29 convention).
+
+Base `1b153733` (the K-b corpus commit).
