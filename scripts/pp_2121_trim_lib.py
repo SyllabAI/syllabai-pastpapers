@@ -572,6 +572,165 @@ def qp_sweep_bounds(pv, scan_mode=False):
 _QP_ZONE_HI = {"legacy24": 24.0, "booklet": 65.0}
 _QP_X1_CAP = {"booklet": 70.0}
 
+# Task-46 Wave L instrumentation state (mode-gated, addendum 39 ratified;
+# default 'task44' routes unchanged): the taskheader QP marker collector
+# accumulates the first-occurrence doc-order task chain across render_qp's
+# per-page calls; render_qp resets it per render (the probe's
+# fresh-interpreter equivalent).
+_TH_STATE = {"qp_seen": []}
+
+
+def _qp_markers_taskheader(pv):
+    """Wave L K2 (addendum 39 ratified): word-paired bold 'Task A1/B1'
+    header markers for the 4IT1-02 task-structured practicals — the
+    gutter-number machinery has nothing to chain there (chain-empty x10).
+    QP route: 'Task' word at x0 <= 60 paired with an adjacent [A-B]<n>
+    code word (same baseline within 3pt, right-adjacent, split-span safe
+    via the covering span's Bold gate, size >= 10.5); chain =
+    first-occurrence doc-order numbering (repeats map back to their
+    first chain number; the DP strictly-increasing chain selects the
+    first occurrences). Verbatim from the probe reference
+    (scripts/waveL_patches.py K2, addendum 39)."""
+    spans = spans_of(pv)
+    words = words_of(pv)
+    out = []
+    for i, w in enumerate(words):
+        if w[4].strip().lower() != "task" or w[0] > 60.0:
+            continue
+        cy = (w[1] + w[3]) / 2.0
+        code = None
+        for w2 in words[i + 1:]:
+            c2y = (w2[1] + w2[3]) / 2.0
+            if abs(c2y - cy) > 3.0:
+                continue
+            if w2[0] < w[2] - 0.5:
+                continue
+            m = re.fullmatch(r"([A-B])(\d{1,2})", w2[4].strip())
+            if m:
+                code = f"{m.group(1)}{m.group(2)}"
+                break
+        if code is None:
+            continue
+        cx = (w[0] + w[2]) / 2.0
+        cov = None
+        for sp in spans:
+            bx0, by0, bx1, by1 = sp["bbox"]
+            if (bx0 - 0.5 <= cx <= bx1 + 0.5
+                    and by0 - 0.5 <= cy <= by1 + 0.5):
+                cov = sp
+                break
+        if cov is None or "Bold" not in cov["font"]:
+            continue
+        if cov["size"] < 10.5:
+            continue
+        if code in _TH_STATE["qp_seen"]:
+            chain = _TH_STATE["qp_seen"].index(code) + 1
+        else:
+            _TH_STATE["qp_seen"].append(code)
+            chain = len(_TH_STATE["qp_seen"])
+        out.append((chain, w[1], w[3], w[0], w[2], cov["font"]))
+    return out
+
+
+def _plan_taskheader_ms(doc):
+    """Wave L K2 (addendum 39 ratified): total-row-driven MS task-block
+    map (ground truth): blocks identified by their 'Total (marks) for
+    Task X' rows (labels can MISPRINT — 2021-11 p6 header prints
+    'B1 Presentation' on the A2 block; total rows match the QP footers),
+    block starts = the first label-column task-code word after the
+    previous total row (cross-references inside answer text sit BEFORE
+    the block's own total row and are skipped by construction).
+    Suffix-split totals (2023-06 B3a + B3b) roll up to the prefix.
+    Verbatim from the probe reference (scripts/waveL_patches.py K2)."""
+    n = len(doc)
+    RE_TOT = re.compile(
+        r"Total(?:\s+marks?)?\s+for\s+task\s+([A-B])(\d{1,2})([a-z]*)\b",
+        re.I)
+    RE_LAB = re.compile(r"\*?([A-B])(\d{1,2})(?:[a-z]+)?$")
+    totals = []   # (doc_pos, prefix, page_idx, y, marks)
+    labels = []   # (doc_pos, page_idx, y0, x0, x1, prefix)
+    for p in range(n):
+        pv = page_view(doc[p])
+        ws = words_of(pv)
+        lines = {}
+        for w in ws:
+            y = round((w[1] + w[3]) / 2.0, 1)
+            lines.setdefault(y, []).append(w)
+        for y in sorted(lines):
+            lws = sorted(lines[y], key=lambda w: w[0])
+            txt = " ".join(w[4].strip() for w in lws)
+            m = RE_TOT.search(txt)
+            if m:
+                nums = [w for w in lws
+                        if re.match(r"^\d{1,3}$", w[4].strip())]
+                marks = int(nums[-1][4]) if nums else None
+                totals.append((y, f"{m.group(1)}{m.group(2)}",
+                               p, y, marks))
+        for w in ws:
+            t = w[4].strip()
+            m = RE_LAB.match(t)
+            if m and w[0] < 130:
+                labels.append((w[1], p, w[1], w[0], w[2],
+                               f"{m.group(1)}{m.group(2)}"))
+    # roll up suffix splits (B3a + B3b -> B3), keep doc order
+    rolled = []
+    for (y, prefix, p, yy, marks) in sorted(totals,
+                                            key=lambda t: (t[2], t[0])):
+        if rolled and rolled[-1][1] == prefix:
+            rolled[-1][4] = (rolled[-1][4] or 0) + (marks or 0)
+            continue
+        rolled.append([y, prefix, p, yy, marks])
+    # block starts: first label candidate strictly after the previous
+    # total's doc position (y-order within the doc flow)
+    plan = {}
+    prev = None   # (page, y) of the previous total row
+    used = set()
+    for bi, (_, prefix, tp, ty, marks) in enumerate(rolled):
+        start = None
+        for (ly, lp, ly0, lx0, lx1, lprefix) in sorted(
+                labels, key=lambda t: (t[1], t[0])):
+            if (lp, ly0) in used:
+                continue
+            if prev is not None and (lp, ly0) <= prev:
+                continue
+            start = (lp, ly0, lx0, lx1)
+            break
+        if start is None:
+            start = (tp, ty, None, None)
+        used.add((start[0], start[1]))
+        plan.setdefault(start[0], []).append(
+            (bi + 1, start[1], start[2] or 40.0,
+             (start[3] or 60.0)))
+        prev = (tp, ty)
+    return plan
+
+
+def _render_ms_taskheader(doc, paper_meta):
+    """Wave L K2 (addendum 39 ratified): serve the total-row-driven block
+    plan to the frozen render_ms machinery through a planned ms_markers.
+    expected_runs=None — the QP-derived cap would filter the 2024-06 7th
+    MS block (the QP prints no Task B2 HEADER while its MS keeps 7
+    blocks); the plan's chain is self-validating doc-order 1..N and the
+    per-task QP-footer/MS-total reconciliation is the probe-harness
+    cross-check of record. Verbatim mechanics from the probe reference
+    (scripts/waveL_patches.py K2 render_ms_taskheader)."""
+    plan = _plan_taskheader_ms(doc)
+    xref_map = {doc[p].xref: p for p in range(len(doc))}
+
+    def ms_markers_planned(pv, fallback_anchor=None, mode="task44"):
+        pno = xref_map.get(pv.xref)
+        if pno is None or pno not in plan:
+            return []
+        return [tuple(m) for m in plan[pno]]
+
+    _saved = globals()["ms_markers"]
+    globals()["ms_markers"] = ms_markers_planned
+    try:
+        return render_ms(doc, paper_meta, expected_runs=None,
+                         ms_marker_mode="task44")
+    finally:
+        globals()["ms_markers"] = _saved
+
 
 def qp_markers(pv, scan_mode=False, mode="task44"):
     """Candidate question-number markers: [(q, y0, y1, x0, x1, font)] gutter.
@@ -630,8 +789,23 @@ def qp_markers(pv, scan_mode=False, mode="task44"):
     A's q1 label prints at frame.x0+59 (Bold 12) outside the task44
     zone; Section B restarts 1..13 in-gutter and the render_qp 'booklet'
     run decomposition handles the two runs.
+    mode='taskheader' (Task-46 Wave L instrumentation route, addendum 39
+    ratified): word-paired bold 'Task A1/B1' header markers for the
+    4IT1-02 task-structured practicals — the gutter-number machinery has
+    nothing to chain there (addendum-36 K2, chain-empty x10). 'Task'
+    word at x0 <= 60 paired with an adjacent [A-B]<n> code word (same
+    baseline within 3pt, right-adjacent, split-span safe via the covering
+    span's Bold gate, size >= 10.5); chain = first-occurrence doc-order
+    numbering (render_qp resets the collector per render; repeats map
+    back to their first chain number and the DP strictly-increasing
+    chain selects the first occurrences). See _qp_markers_taskheader.
     All modes: default 'task44' behavior bit-for-bit unchanged."""
     spans = spans_of(pv)
+    if mode == "taskheader":
+        # Wave L K2: the word-paired bold Task+code header markers (see
+        # _qp_markers_taskheader); the gutter-zone body below never sees
+        # this mode.
+        return _qp_markers_taskheader(pv)
     if mode == "boldwaive":
         # Wave K K8: the boldwaive route requires the vector frame
         # (digital QPs only); frameless pages fall through to verbatim
@@ -1078,11 +1252,21 @@ def render_qp(doc, paper_meta, return_runs=False, body_extent_mode="modal",
     qp_marker_mode passes through to qp_markers ('task44' default;
     'legacy24' = zone high side +20->+24, 'size13' = size-window cap
     12.6->13.5 — Task-46 QP instrumentation routes, mode-gated, default
-    behavior bit-for-bit unchanged)."""
+    behavior bit-for-bit unchanged). mode='taskheader' (Task-46 Wave L
+    instrumentation route, addendum 39 ratified) adds the word-paired
+    bold Task+code header markers for the 4IT1-02 task-structured
+    practicals — see _qp_markers_taskheader; the doc-order first-
+    occurrence chain state resets per render (Wave L K2)."""
     rows, files = [], {}
     n_pages = len(doc)
 
     # ---- markers per page + DP chain
+    if qp_marker_mode == "taskheader":
+        # Wave L K2: reset the first-occurrence doc-order task chain —
+        # the taskheader collector accumulates across this loop's page
+        # order (fresh per render; the probe's fresh-interpreter
+        # equivalent).
+        _TH_STATE["qp_seen"] = []
     per_page = {p: qp_markers(page_view(doc[p]), scan_mode,
                               mode=qp_marker_mode)
                 for p in range(n_pages)}
@@ -1820,6 +2004,14 @@ def ms_total_rows(pv, borders):
 
 
 def render_ms(doc, paper_meta, expected_runs=None, ms_marker_mode="task44"):
+    if ms_marker_mode == "taskheader":
+        # Wave L K2 (addendum 39 ratified): the 4IT1-02 task-structured
+        # MS blocks come from the total-row-driven plan (ground truth —
+        # the total rows survive the 2021-11 mislabeled header, the
+        # 2023-06 B3a+B3b split, the 2019-06 'Total mark(s) for'
+        # variants); expected_runs=None — the QP-derived cap would
+        # filter the 2024-06 7th MS block. See _render_ms_taskheader.
+        return _render_ms_taskheader(doc, paper_meta)
     rows, files = [], {}
     files_meta = []
     n_pages = len(doc)
