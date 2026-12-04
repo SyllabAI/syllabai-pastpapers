@@ -4253,3 +4253,172 @@ docs rewrite) + the newly-placed 4CP0-2B/2C QP sides need their own
 route probes before imaging (per the addendum-28/29 convention).
 
 Base `1b153733` (the K-b corpus commit).
+
+## Wave L probe: the K2 task-header route, the K10 MS OCR route, the K11b ratified-route renders classified (Task 46 addendum 39, 2026-12-04)
+
+Operator directive: *"Proceed with wave L"* (2026-12-04, gateway trace
+`1a2404db3fd127b5`, session `web-0f4fd8ca`) — proceeds with the Wave L
+scope of record from addenda 36-38: the K2 task-header x10, the K4
+body-anchor x2, the K10 4WM2H-01 MS-side OCR route, and route probes for
+the newly-placed 2023-06/4CP0-2B/2C sides.
+
+Session open: recycle #11 — local main stale at `ab92cee`, worktree gutted
+(55,277 tracked paths staged as deleted), sparse lost; `waveJ_stage`
+survivors reduced to `battery_k/`, `k_render/`, `kb_sources/` (the Wave-K
+probe trees and `sparse_base.txt` recycled away; the rebuild-from-record
+discipline applied, as in Waves J/K). Recovery playbook: fetch (origin/main
+`839584c7` = the addendum-38 tip), sparse re-arm, pure-ff `update-ref` +
+reset, status 0. Preflight green: HEAD == origin == `839584c7`; lib blob
+`27c403c941cf` @HEAD == the `b016e603` Wave-K amendment blob (no lib change
+since).
+
+Environment lesson of record (recycle-reusable): extending sparse by the
+13 session dirs materializes the siblings' `images/` PNG blobs too — a
+partial-clone serial blob-fetch the `read-tree -mu`/`reset --hard` path
+cannot finish inside the tool-call wall (three kills, stale
+`.git/index.lock` each time; index flags pass alone reached 184,035
+entries at 100% before the wall). The working alternative: keep the sparse
+lean, `git cat-file blob` the 45 needed qp/ms/manifest blobs (all local —
+verified by one `--batch-check` pass, zero missing) into the stage, and
+point the worker at the stage paths (`repo_dir`/`head_sha` stay metadata;
+`render_session` opens the PDFs from the given paths only).
+
+Queue of record resolved 15/15 to tree paths (`waveL_resolve.py`;
+`waveL_stage/queue_l.json`): K2 x10 = `4it1` 2019-06..2025-11 `/4IT1-02`
+(qp+ms, no images), K4 x2 = 2012-06/4HB0-01/02, K10 = 2025-06/4WM2H-01,
+K11b x2 = 2023-06/4CP0-2B/2C (qp+ms after the K-b placement, no images).
+
+### Baseline (frozen routes): 17 renders, every refusal of record verbatim
+
+- K2 x10 frozen: `QP marker chain empty: no gutter markers admitted ...`
+  (all ten, 0.9-1.7s each).
+- K4 x2 frozen: `page-1/2 text does not carry the paper reference`
+  (the CID-garbled 2012 cover text layer); `ratified_qpleg24`:
+  `QP marker run not 1..N: [9]` / `[8]` — the recorded geometry.
+- K10 frozen: `MS: run max 18 != expected 27` (16.4s full render).
+- K11b x2 frozen: `page-1/2 text does not carry the paper reference` —
+  the recorded 4CP0 digital-cover encoding class (the text ref_check).
+
+### K11b (2023-06/4CP0-2B/2C) — ratified route GREEN x2, execution-immediate
+
+`ref_check='ratified'` (the 02A sibling's route): both dirs render BOTH
+sides — 53 rows each (4 page + 49 crops), chains qp 1..6 + ms 1..6, qp
+footer marks 80 (10/11/15/14/10/20 — the recorded Paper-2 structure), ms
+side marks-free like the 02A sibling. The qp blob is the K-b placement:
+sha256 `871ccbfc74b15b0f...` — NOTE: the addendum-38 prose prints
+`871ccbc7...`, a transcription typo (the manifest of record and both
+placed copies carry `871ccbfc...`; blob == manifest render-asserted;
+docs-only observation, no blob-plane action).
+
+### K2 forensics — the 4IT1-02 task-structured template, all 10 sessions
+
+QP: bold MyriadPro-Bold 12.0 `Task A1/B1` headers at x0=42.5 (body-content
+bold 'Task' spans at x>=190 excluded by column), per-task footers
+`(Total for Task X = N marks)` + SECTION/PAPER total lines. MS: table
+schemes with a `Task`/`TASK` header column and `[A-B]d+` codes; four
+template variants mapped word-level:
+
+- 2019-06 (oldest): `TASK` caps header, blocks start at SUB-PART labels
+  (`A1a`), totals print `Total mark(s) for Task X` variants (singular/
+  plural) — 7/7 totals after widening.
+- 2021-11: **the official MS mislabels one table header** — the A2 block
+  (content = the QP's Task A2 presentation scheme, total row
+  `Total for Task A2 | 17` == the QP footer A2=17) carries the header
+  `B1 Presentation`. Identification correction by total-row evidence;
+  the real B1 sits later with a lowercase-t `Total for task B1`.
+- 2023-06: B3's total splits across sub-part rows (`B3a` 2 + `B3b` 4).
+- 2023-11: Task B2's footer prints ALL-CAPS `(TOTAL FOR TASK B2 = 4
+  MARKS)` (a case-variant of the marks-token lineage, now task-level).
+- 2024-06: the QP prints NO `Task B2` HEADER (headers A1,A2,A3,B1,B3,B4)
+  while its own footers still print all 7 task totals incl B2=4 — QP-side
+  header typeset skip; the MS keeps 7 blocks.
+- 2025-11: B1's answer text references "Task B4" at the ANSWER column
+  (x=97.6 = anchor+40) — the first taskheader MS pass chained it as a
+  block start (run max 6); the label window tightened to anchor+20.
+
+Route (stage patches `waveL_patches.py` K2): QP markers = word-paired
+`Task`+code bold headers (x0<60, split-span safe, first-occurrence
+doc-order chain); MS markers = **total-row-driven block plan** — blocks
+identified by their `Total (marks?) for Task X` rows (ground truth that
+survives the 2021-11 misprint and the 2023-06 split), block start = the
+first label-column code word after the previous total row (cross-references
+sit BEFORE the block's own total row and are skipped by construction),
+served to the frozen machinery through a `render_ms` wrapper
+(`ms_marker_mode='taskheader'`; `expected_runs=None` — the QP-derived cap
+would filter the 2024-06 7th MS block; the plan's chain is
+self-validating doc-order 1..N).
+
+Probe: **10/10 dirs GREEN on `k2_taskheader`** (qp+ms; 38-50 rows/dir,
+447 K2 rows total, chains qp=ms 1..7 except 2024-06 qp 1..6/ms
+1..7 — the recorded header-skip class). det2 fresh-interpreter re-render
+BYTE-IDENTICAL (2025-11, 39 files). Visual check (raster Read): the q01
+crop carries the full task block A1..A1b with marks brackets and the task
+footer at the bottom — the recorded route convention. Marks evidence:
+case-insensitive QP footer parse == MS total rows PER TASK in ALL 10
+sessions (each side sums to the printed 100; `k2_qp_footers_ci.json` +
+`k2_ms_totals_widened.json`). Gold inertness: 2020-06/4MA1-1H rendered
+frozen vs K2-patched vs K10-patched — whole-images-tree BYTE-IDENTICAL
+(`26b2c6402685c873`, 59 rows) — mode gates hold.
+
+### K10 forensics — the 2025-06/4WM2H-01 q19 defect, corrected
+
+The addendum-38 image claim re-attributed: p19 (q19's row) carries NO
+images and NO '19' — the label CELL IS EMPTY in the official export's
+text layer while the row content (scheme table, M1/M2/A1 rows, marks 4)
+is present as text; the pp26-27 "13+9 embedded images" are q26's
+equation-glyph fragments (`26(a)`/`26(b)` labels present). The MS text
+labels span 1..18 + 20..27; the expected 27 == the QP side max.
+
+Route (`K10` patch, `ms_marker_mode='msocr'`): a `render_ms` wrapper
+derives the missing labels as the ascending numbers absent from the
+text-layer label set (here [19]), locates the carrier rows (label-less
+`Question`-headed table pages between labeled pages), and injects a
+synthetic label word at the label-column position (modal offset vs the
+page's own `Question` anchor, first content row below the header) via
+`lib.attach_ocr_text` — the frozen markers/borders/block machinery then
+runs unchanged on the merged word map.
+
+Probe: **GREEN** — 88 rows (6 page + 82 crops), chains qp 1..27 + ms
+1..27, qp footer marks 100. det2 BYTE-IDENTICAL (89 files). Visual check:
+the `ms_q19_p19` crop carries the full q19 scheme rows (label column
+empty as in the source — the synthetic label exists in the word map only,
+never as ink). Gold inertness: see the K2 A/B above.
+
+### K4 — forensics evidence recorded, route still flagged (NOT proposed)
+
+2012-06/4HB0-01/02: the QP is a CID-garbled-text digital PDF (frozen
+ref_check refuses; the ratified route reaches the geometry) with a vector
+frame (x0=34.9) and question numbers printing at MIXED columns page by
+page — Bold gutter digits at x0=42.4 on some pages (p14/p15), Regular
+labels at x0=85.7 (p5) and x0=111.7 (p8/p13/p21) — exactly the
+addendum-36 "mixed Bold/Regular geometry" record, now quantified. The
+body-anchored route design needs its own forensics session (Wave M
+candidate); nothing proposed here.
+
+### Wave L proposal (awaiting operator ratify)
+
+- **L-a — K2, 10 dirs on the `taskheader` route** (the table above).
+  Execution per the Wave I-b/J/K conventions: the route lands first as a
+  LIB commit behind the mode gates (`qp_markers` mode `taskheader` +
+  `render_ms` taskheader wrapper) with the pre-commit inertness battery
+  (gold A/B x3, shipped-rows-verbatim on the current-lib stamps, task44
+  refusal classes unchanged), then det2 x2 + the addendum-16 10-gate QA
+  (the marks gate = the per-task QP-footer/MS-total reconciliation of
+  record; schema parity extended by the task-code evidence fields recorded
+  per dir) + per-family images commits + docs addendum.
+- **L-b — K10, 2025-06/4WM2H-01 on the `msocr` route** (the label
+  synthesis as a mode-gated lib commit; the synthetic-label provenance
+  recorded in the INDEX rows at execution).
+- **L-c — K11b, 2023-06/4CP0-2B/2C on the ratified route**
+  (execution-immediate; frozen-equivalent otherwise).
+- **L-d — K4, 2 dirs: FLAGGED, NOT proposed** (own forensics session).
+
+Census projection (13 dirs, both sides): pearson qp 1,991 -> 2,004/3,173,
+ms 1,960 -> 1,973/3,132; 641 renders + 13 INDEX.jsonl.
+
+Persisted recycle-reusable tools (committed with this addendum):
+`scripts/waveL_resolve.py`, `scripts/waveL_worker.py`,
+`scripts/waveL_patches.py`, `scripts/waveL_probe.py`; stage trees
+`waveL_stage/{blobs,goldblobs,l_probe,queue_l.json}` (outside the repo).
+
+Base `839584c7` (the addendum-38 tip).
