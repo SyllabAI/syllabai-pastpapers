@@ -52,7 +52,14 @@ ROUTE = {**{f"{s}/4IT1-02": "k2_taskheader" for s in
          "2023-06/4CP0-2C": "ratified"}
 
 FAMILIES = json.load(open(f"{ROOT}/waveL_stage/l_render/families.json"))
-# {family: {"commit": sha8, "dirs": [...], "files": n, "renders": n}}
+# {family: {"commit": sha8, "dirs": n, "files": n, "renders": n}}
+FAMILY_DIRS = {
+    "4it1": [f"{s}/4IT1-02" for s in
+             ("2019-06", "2020-06", "2021-06", "2021-11", "2022-06",
+              "2023-06", "2023-11", "2024-06", "2025-06", "2025-11")],
+    "4wm2h": ["2025-06/4WM2H-01"],
+    "4cp0": ["2023-06/4CP0-2B", "2023-06/4CP0-2C"],
+}
 
 QUEUE = {r["dir"]: r for r in json.load(open(f"{ROOT}/waveL_stage/queue_l.json"))}
 PROBE = json.load(open(f"{ROOT}/waveL_stage/l_probe/report.json"))
@@ -60,8 +67,9 @@ PA = {}
 for lane in ("l_a", "l_b", "l_c"):
     for k, v in json.load(
             open(f"{ROOT}/waveL_stage/l_render/{lane}/phaseA_report.json")).items():
-        assert k not in PA, f"duplicate phaseA key {k}"
-        PA[k] = v
+        dk = k.replace("_", "/", 1)   # safe: session/code carry no '_'
+        assert dk not in PA, f"duplicate phaseA key {dk}"
+        PA[dk] = v
 assert len(PA) == 13, len(PA)
 
 DOCS = "docs/EDXCEL-IMAGING-2026-10-30.md"
@@ -104,13 +112,14 @@ fam_shas = {}
 for fam, rec in FAMILIES.items():
     sha = rec["commit"]
     fam_shas[sha] = fam
+    dirs = FAMILY_DIRS[fam]
     full_sha = g("git", "rev-parse", sha).strip()
     stats = g("git", "show", "--name-status", "--format=",
               full_sha).strip().splitlines()
     ok_all_add = all(l.split("\t")[0] == "A" for l in stats)
     lane_dir_prefixes = [
-        f"past-papers/pearson-edexcel/international-gcse/{QUEUE[d]['full'].split('/international-gcse/')[1].rsplit('/', 2)[0]}/past-papers/{d}/images/"
-        for d in rec["dirs"]]
+        f"past-papers/pearson-edexcel/international-gcse/{QUEUE[d]['full'].split('/international-gcse/')[1].rsplit('/', 2)[0]}/{d}/images/"
+        for d in dirs]
     ok_confined = all(
         any(l.split("\t")[-1].startswith(p) for p in lane_dir_prefixes)
         for l in stats)
@@ -120,7 +129,7 @@ for fam, rec in FAMILIES.items():
     check(f"{sha} file count {len(stats)} == {rec['files']}",
           len(stats) == rec["files"])
     parent = g("git", "rev-parse", f"{full_sha}^").strip()
-    for d in rec["dirs"]:
+    for d in dirs:
         full = QUEUE[d]["full"]
         pre = subprocess.run(
             ["git", "cat-file", "-e", f"{parent}:{full}/images/INDEX.jsonl"],
@@ -202,7 +211,7 @@ print("V6 ledger/manifests untouched; docs append-only")
 dirty = g("git", "diff", "--name-only", BASE, "HEAD").splitlines()
 fam_prefixes = tuple(
     f"past-papers/pearson-edexcel/international-gcse/"
-    f"{QUEUE[d]['full'].split('/international-gcse/')[1].rsplit('/', 2)[0]}/past-papers/"
+    f"{QUEUE[d]['full'].split('/international-gcse/')[1].rsplit('/', 2)[0]}/"
     for d in DIR_LANE)
 allowed_other = lambda p: (p == DOCS or p.startswith("scripts/"))
 bad = [p for p in dirty
