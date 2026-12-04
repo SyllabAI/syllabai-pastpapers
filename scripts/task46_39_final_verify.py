@@ -95,7 +95,10 @@ head = g("git", "rev-parse", "HEAD").strip()
 remote = g("git", "ls-remote", "origin", "main").split()[0]
 check("HEAD==origin", head == remote, f"{head[:8]} vs {remote[:8]}")
 log = g("git", "log", "--format=%H", f"{BASE}..HEAD").split()
-check(f"chain linear {BASE}..HEAD", log[0] == head and len(log) == 6,
+# 6 execution commits + the tools-sync commit (the Wave K convention: the
+# verify-of-record ALL GREEN ran at the addendum tip; the synced verify
+# copy re-verifies the final chain incl. the sync commit)
+check(f"chain linear {BASE}..HEAD", log[0] == head and len(log) in (6, 7),
       f"{len(log)} commits: {[h[:8] for h in log]}")
 
 print("V2 lib commits confined")
