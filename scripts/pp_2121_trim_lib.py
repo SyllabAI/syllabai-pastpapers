@@ -2003,6 +2003,115 @@ def ms_total_rows(pv, borders):
     return rows
 
 
+def _plan_msocr(doc, expected_max):
+    """Wave L K10 (addendum 39 ratified): find label-less content rows and
+    plan synthetic labels. Missing numbers = the ascending set difference
+    vs the QP-derived expected max; carrier pages = label-less
+    'Question'-headed table pages between labeled pages; the synthetic
+    label sits at the label-column position (modal offset vs the page's
+    own Question anchor across labeled pages, first content row below the
+    header per the page's top borders). Verbatim from the probe reference
+    (scripts/waveL_patches.py K10 _plan_msocr)."""
+    plan = {}
+    n = len(doc)
+    labeled = set()
+    page_rows = {}
+    for p in range(n):
+        pv = page_view(doc[p])
+        ws = words_of(pv)
+        qw = [w for w in ws
+              if w[4].strip() == "Question" and 20 <= w[0] < 260]
+        lab = [w for w in ws
+               if re.match(r"^\d{1,2}", w[4].strip())
+               and w[0] < 120 and w[4].strip().split("(")[0].isdigit()]
+        # labels: standalone digits (or digit(...) forms) at the
+        # label column
+        labs = []
+        for w in ws:
+            t = w[4].strip()
+            m = re.match(r"^(\d{1,2})(?:\([a-zivx0-9]+\))?$", t)
+            if m and w[0] < 120:
+                labs.append((p, int(m.group(1)), w[0], w[1]))
+        page_rows[p] = (qw, labs, ws)
+        for (_, q, _x, _y) in labs:
+            labeled.add(q)
+    if expected_max is None:
+        return plan
+    missing = [q for q in range(1, expected_max + 1)
+               if q not in labeled]
+    if not missing:
+        return plan
+    # carrier pages: no labels at all, has a Question header word,
+    # sits between labeled pages
+    carriers = []
+    for p in range(n):
+        qw, labs, ws = page_rows[p]
+        if labs or not qw:
+            continue
+        prev_lab = next(((pp, qq) for pp in range(p - 1, -1, -1)
+                         for qq in [page_rows[pp][1]] if qq), None)
+        if prev_lab is None:
+            continue
+        carriers.append(p)
+    for q, p in zip(missing, carriers):
+        pv = page_view(doc[p])
+        ws = words_of(pv)
+        b = ms_borders(pv)
+        qw = page_rows[p][0]
+        qy = min(w[1] for w in qw)
+        anchor = min(qw, key=lambda w: w[0])[0]
+        # label x: modal label x0 across labeled pages (offset vs
+        # their own Question words), applied to this page's anchor
+        offs = []
+        for pp in range(n):
+            _qw, labs_, _ws = page_rows[pp]
+            if not labs_:
+                continue
+            _qwp = page_rows[pp][0]
+            if not _qwp:
+                continue
+            ax = min(w[0] for w in _qwp)
+            lx = min(l[2] for l in labs_ if l[0] == pp)
+            offs.append(lx - ax)
+        off = sorted(offs)[len(offs) // 2] if offs else 0.0
+        lx = anchor + off
+        # label y: top of the first content row below the header
+        # row (the row whose top border sits below qy + 6)
+        ys = [bb[0] for bb in b]
+        import bisect
+        i = bisect.bisect_right(ys, qy + 6.0)
+        ly = ys[i] + 2.0 if i < len(ys) else qy + 20.0
+        plan[p] = [(lx, ly, lx + 12.0, ly + 11.0, str(q))]
+    return plan
+
+
+def _render_ms_msocr(doc, paper_meta, expected_runs):
+    """Wave L K10 (addendum 39 ratified): synthesize the missing MS label
+    words (label cells EMPTY in the official export's text layer — the
+    2025-06/4WM2H-01 q19 defect) so the frozen markers/borders/block
+    machinery chains 1..N unchanged. The synthetic label exists in the
+    word map only — never as ink (the rendered crops stay faithful to
+    the source). Markers run on the STANDARD task44 mode — the synthesis
+    did the work; the frozen gates judge the merged word map. Verbatim
+    mechanics from the probe reference (scripts/waveL_patches.py K10
+    render_ms_msocr)."""
+    plan = _plan_msocr(doc, max(expected_runs) if expected_runs
+                       else None)
+    if plan:
+        # replacement word maps: real text words + synthetic labels
+        pages = {}
+        for p, syn in plan.items():
+            real = [(w[0], w[1], w[2], w[3], w[4])
+                    for w in doc[p].get_text("words")]
+            pages[p] = {"words": real + syn, "lines": []}
+        attach_ocr_text(doc, pages)
+    try:
+        return render_ms(doc, paper_meta, expected_runs=expected_runs,
+                         ms_marker_mode="task44")
+    finally:
+        detach_ocr_text(doc)
+
+
 def render_ms(doc, paper_meta, expected_runs=None, ms_marker_mode="task44"):
     if ms_marker_mode == "taskheader":
         # Wave L K2 (addendum 39 ratified): the 4IT1-02 task-structured
@@ -2012,6 +2121,13 @@ def render_ms(doc, paper_meta, expected_runs=None, ms_marker_mode="task44"):
         # variants); expected_runs=None — the QP-derived cap would
         # filter the 2024-06 7th MS block. See _render_ms_taskheader.
         return _render_ms_taskheader(doc, paper_meta)
+    if ms_marker_mode == "msocr":
+        # Wave L K10 (addendum 39 ratified): the 2025-06/4WM2H-01 q19
+        # label cell is EMPTY in the official export's text layer — the
+        # synthetic label is injected via attach_ocr_text and the frozen
+        # markers/borders/block machinery runs unchanged on the merged
+        # word map. See _render_ms_msocr.
+        return _render_ms_msocr(doc, paper_meta, expected_runs)
     rows, files = [], {}
     files_meta = []
     n_pages = len(doc)
