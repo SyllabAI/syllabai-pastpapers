@@ -4761,3 +4761,160 @@ flagged-not-proposed backlog only (WPH/WBI11-16 v2->trim-v3 redo 250
 dirs, legacy W*01-06 tails, CIE backlog, GCE-2008 science, old-W*
 non-science lanes, Task-42-R docs rewrite) + the repo-2 SPM 640-image
 gap recount (Task-25 QA flag).
+
+
+## Wave N probe: the WPH/WBI11-16 residue re-classified — the "redo backlog" line discharged, 8-dir executable payload + 4 old-spec misfiles + 4 lib-work refusals (Task 46 addendum 43, 2026-12-12)
+
+Operator directive: *"Proceed with work"* (2026-12-12, gateway trace
+`1a265ee6e00680d9`) — the first directive after Wave M closed the pearson
+K-class scope (addendum 42). The remaining-of-record list headed with the
+"WPH/WBI11-16 v2->trim-v3 redo (250 dirs)" flagged line, so Wave N opened
+as its probe. The probe DISCHARGES that backlog line as a census artifact
+and replaces it with a much smaller, fully root-caused residue.
+
+### Census resolution — the 2026-10-31 redo executed in full; the stamp-census line was a misread
+
+Row-level format census of all 12 WPH/WBI families at origin/main
+(`scripts/task46_43_wn_census.py`, report `wave_n_stage/wn_census.json`):
+**278 INDEX dirs = 262 trim-v3 + 16 v2, zero mixed.** The 262 carry
+13,970 trim-v3 rows — byte-exact match to the addendum-preceding
+2026-10-31 redo record (262 dirs placed, 13,970 rows, 12 per-unit commits
+`3610ad7a9`..`38824fed5`, all verified ancestors of origin/main). The 16
+v2 dirs are exactly the recorded gate-refusal queue (wbi13 x2, wbi14,
+wbi15 x2, wbi16, wph12 x2, wph14 x2, wph15 x5, wph16; 525 v2 rows,
+ms-only on wbi14-2026-06/wph15-2019-06/wph16-2019-06). The addendum-31
+stamp census read the first row of every INDEX and keyed on
+`src.repo` — but the redo rendered while HEAD was `2f97e4621a`, so its
+trim-v3 rows legitimately carry that stamp; "stamp == v2 line" was
+inference, not format. The "250 dirs" count was also off (the true
+first-row-stamp bucket is 262 + 16 null-stamp v2 dirs whose rows predate
+the `src` schema). Every addendum from 32 to 42 inherited the false
+"never redone" line; the true residue was always the 16-dir refusal
+queue.
+
+### Re-gate at the current lib (HEAD `e6c2b4b5`, lib blob `d717a4cc0a26`, unchanged since the Wave-L lineage)
+
+The 16 refusal dirs were re-gated on the frozen standard route
+(`ref_check='text'`, `body_extent_mode='widest-family'`,
+`qp_text_source='pdf'`, `qp_scan='off'`, `qp_marker_mode='task44'`,
+sides qp+ms, fresh interpreter per dir; `task46_43_wn_materialize.py`
+staged the canonical PDFs+manifests+lib outside the repo, sha256-pinned
+vs the git blobs; `task46_43_wn_probe.py` + `task46_43_wn_worker.py`).
+**8/16 GREEN on the frozen route** — the lib evolution since 2026-10-31
+(taskheader/msocr modes, OCR + raster frame machinery, marker/footer
+gate fixes) already closes them, no lib change needed:
+
+| dir | rows | chains qp/ms | QP footer-mark sum |
+|---|---:|---|---:|
+| wbi13 2020-10 WBI13-01 | 32 | 1..3 / 1..3 | 50 |
+| wbi13 2023-06 WBI13-01 | 37 | 1..3 / 1..3 | 50 |
+| wbi15 2025-06 WBI15-01 | 73 | 1..8 / 1..8 | 81 |
+| wph12 2025-10 WPH12-01A | 72 | 1..18 / 1..18 | 80 |
+| wph14 2025-10 WPH14-01A | 69 | 1..17 / 1..17 | 90 |
+| wph15 2025-10 WPH15-01 | 58 | 1..21 / 1..21 | 90 |
+| wph15 2025-10 WPH15-01A | 78 | 1..21 / 1..21 | 90 |
+| wph15 2026-01 WPH15-01 | 61 | 1..20 / 1..20 | 90 |
+
+OCR route (`ref_check='ratified'`, `qp_text_source='ocr'`,
+`qp_scan='raster'`) on the three no-text-layer QPs:
+wph15-2019-06 GREEN (62 rows, chains 1..18/1..18, sum 78) — but see the
+misfile class below; wbi14-2026-06 and wph16-2019-06 refuse on the QP
+marker run (root causes below).
+
+### The misfile class — 4 of the 2019-06 refusal dirs carry old-spec papers (new discovery)
+
+Cover-printed identity, first independent read since intake (QP text
+layer for wbi16/wph14; MS text layer for all four; scanned QP covers
+unreadable at psm-6, identities corroborated on the MS side):
+
+- `wbi16 2019-06 WBI16-01`: QP + MS print **WBI06/01** ("Practical
+  Biology and Investigative Skills", Summer 2019) — old-spec unit 6.
+- `wph14 2019-06 WPH14-01`: QP + MS print **WPH04/01** ("Physics on the
+  Move", June 2019) — old-spec unit 4.
+- `wph15 2019-06 WPH15-01`: MS prints **WPH05/01** ("Physics from
+  Creation to Collapse", June 2019) — old-spec unit 5; the QP is a pure
+  scan (chars=0) whose OCR-route render therefore carries NO literal
+  identity check — the GREEN above is a render success on a
+  misidentified paper and is EXCLUDED from the executable payload.
+- `wph16 2019-06 WPH16-01`: MS prints **WPH06/01** ("Experimental
+  Physics", June 2019) — old-spec unit 6; QP OCR confirms a 4-question
+  old-spec experimental paper (q4 "absorption of radiation by lead" on
+  p13, footers 13+9+7 marks).
+
+All four PDFs byte-differ from the old-spec lanes' own 2019-06 copies
+(wph04/wph05/wph06/wbi06 2019-06 dirs exist; wph04/wph05 already
+trim-v3-imaged at `@2f97e4621a`-lineage stamps... actually repo-2-era
+v2 lineage, wph06/wbi06 zero-image). June 2019 ran BOTH specs (first
+new-spec A2 sitting + final old-spec sitting), so the true new-spec
+WPH14/15/16-01 + WBI16-01 2019-06 papers should exist and be fetchable
+(the Wave K-b 4CP0-2B/2C QP-fetch precedent). The redo record's "3
+scanned QPs with no text layer" is corrected: only wbi14-2026-06 is a
+true scan with true identity; wph15/wph16 2019-06 are misfiles whose
+QPs happen to be scans; wbi16/wph14 2019-06 have full QP text layers
+and failed only the literal ref check — which was doing its job.
+
+### The 5 genuine refusal root causes (evidence: `task46_43_wn_forensics{,2,3}.py`, `wave_n_stage/forensics*.json`)
+
+- **wph15 2021-01 WPH15-01** ("QP: run max 2 != expected 20"): q3's
+  number sits in a single REGULAR-font span with its sentence
+  (`'3 The penetration of matter by radiation...'`,
+  TimesNewRomanPSMT) — the only non-bold question number in the paper;
+  the Bold gate rejects it and the chain breaks 1,2,[3],4..20. Footer
+  structure [20] complete. One-off font quirk; fix surface = a gated
+  Regular-digit fallback that completes a 1..N DP chain.
+- **wbi15 2026-06 WBI15-01A** ("QP marker run not 1..N: [8]"): both
+  sections' gutter runs are complete 1..8 (p2-p19, p27-47 — the 2026 01A
+  section-restart variant) and footers are anonymous (structure None),
+  but the QP DP refuses on duplicate body-bold candidates sharing
+  question labels (up to 6 per page at x up to 557) plus the p2 marker
+  x-drift (x0=72.1 vs the 48-59 gutter elsewhere). The MS-side
+  same-q-repeat absorption does not exist on the QP DP path. Fix
+  surface = QP duplicate/stray absorption + gutter-drift tolerance.
+- **wph12 2022-01 WPH12-01** ("MS: run max 8 != expected 18"): the MS
+  p5 continuation page lacks the capital `Question` header; the label
+  anchor fallback misses the true label column (words `9` at (47.9,
+  55.9) and `10` at (47.9, 132.3) EXIST in the text layer) while
+  absorbing body `11`s; chain [1..8]+[11..18] vs expected 18 (numbered
+  QP footers). Fix surface = continuation-page label-anchor window.
+- **wbi14 2026-06 WBI14-01** (true scan, true identity): OCR route
+  closes footers 1..8 (p5..p34) and markers 2..8; q1's number OCRs as
+  `|} 1)` with ink fraction below the boldness proxy threshold —
+  "no valid 1..N marker run but candidates remain". Fix surface = OCR
+  marker bold-threshold relaxation (gated), or manual slicing.
+- **wph16 2019-06 WPH16-01**: superseded by the misfile class (its
+  marker/footer mismatch — markers 2,3,4 vs footers [3] — is the
+  old-spec paper's own geometry under a wrong identity).
+
+### Wave N proposal (awaiting operator ratify)
+
+- **N-a (executable payload, no lib change)**: the 8 frozen-route GREEN
+  dirs above, 5 families (wbi13 x2, wbi15, wph12, wph14, wph15 x3).
+  Phase A: re-render both sides at HEAD into fresh stage trees (fresh
+  interpreters, det2 x2), assert row-for-row equality vs the probe
+  staging modulo `src.repo` head, the 10-gate QA at HEAD (schema parity
+  vs the Wave-L 4IT1-02 reference keyset, provenance stamp/path/sha,
+  prestate = the recorded v2 trees (replace semantics, NOT append-only
+  — the math-2018 redo pattern), INDEX==tree, projections vs the probe
+  summaries, chains qp/ms 1..N, three-way marks reconciliation QP OCR
+  footers == MS totals == placed `q.marks`), Phase B: five per-family
+  corrective commits replacing each dir's `images/` subtree (v2 blobs
+  unreferenced, main never rewritten), push + ls-remote confirm, docs
+  addendum-44 execution record + tools sync commit, final verify. The
+  wph15 family commit covers ONLY 2025-10/2026-01 — the 2019-06 dir
+  stays v2-imaged pending the misfile disposition.
+- **Not proposed for execution (flagged with root causes of record)**:
+  (a) the 4 old-spec misfiles — operator corpus decision: fetch the
+  true new-spec 2019-06 papers into the four dirs (K-b precedent) and/
+  or refile the old-spec copies into the zero-image wph06/wbi06 2019-06
+  lanes; the WCH trio (wch14/15/16 2019-06) predates this class and
+  stays pending; (b) wbi14-2026-06 — OCR q1-marker subclass;
+  (c) wph15-2021-01, wbi15-2026-01A, wph12-2022-01 — the three
+  lib-extension classes above (forensics wave or manual slicing).
+- Probe tools committed with this addendum for recycle-survival:
+  `scripts/task46_43_wn_{census,materialize,probe,forensics,forensics2,
+  forensics3}.py` + `scripts/task46_43_wn_worker.py`; stage trees
+  `wave_n_stage/` outside the repo (probe renders + reports).
+
+Base `e6c2b4b5` (the addendum-42 tip). Probe chain of record: format
+census -> re-gate matrix -> OCR-route matrix -> identity forensics ->
+per-class root causes -> this proposal.
