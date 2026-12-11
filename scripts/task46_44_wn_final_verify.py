@@ -90,13 +90,20 @@ def main():
     check("V1 HEAD==origin", head == remote, f"{head[:10]}")
     chain = git("log", "--format=%H",
                 f"{BASE_TIP}..{head}").split()
-    check("V1b chain linear (5 family + sync on base)",
-          len(chain) == 6
-          and [c[:10] for c in reversed(chain[1:-1])]
-          == [FAMILIES[i] + ":" + fam_shas[FAMILIES[i]][:10]
-              for i in range(5)]
-          and chain[-1] == head,
-          f"{[c[:10] for c in reversed(chain)]}")
+    # git log is newest-first: chain[-5:] == the 5 family commits oldest-
+    # first; anything between the sync tip and the newest family commit
+    # must be tools-only sync commits (the Wave K convention)
+    mid = chain[1:-5]
+    ok_mid = all(
+        set(git("diff", "--name-only", f"{c}^..{c}").split())
+        <= set(TOOLS) for c in mid)
+    check("V1b chain linear (5 family + sync on base, tools-only tail "
+          "allowed)",
+          len(chain) >= 6
+          and chain[0] == head
+          and chain[-5:] == [fam_shas[f] for f in FAMILIES]
+          and ok_mid,
+          f"{len(chain)} commits: {[c[:10] for c in reversed(chain)]}")
     lib = git("rev-parse", "HEAD:scripts/pp_2121_trim_lib.py").strip()
     check("V2 lib blob unchanged", lib == LIB_BLOB, lib[:12])
 
@@ -128,9 +135,25 @@ def main():
         check(f"V3 {fam} diff scope == replaced subtree",
               set(diff) == want, f"{len(diff)} paths")
 
-    sync_diff = git("diff", "--name-only", f"{head}^..{head}").split()
+    # the docs+tools sync commit = the newest commit touching DOCS; any
+    # newer commits must be tools-only syncs (Wave K convention)
+    docs_sync = None
+    for c in chain:
+        if DOCS in git("diff", "--name-only", f"{c}^..{c}").split():
+            docs_sync = c
+            break
+    check("V3b docs sync commit exists", docs_sync is not None,
+          f"{docs_sync[:10] if docs_sync else 'NONE'}")
+    sync_diff = git("diff", "--name-only",
+                    f"{docs_sync}^..{docs_sync}").split()
     check("V3b sync commit scope", set(sync_diff) == {DOCS, *TOOLS},
           f"{sorted(sync_diff)}")
+    post = chain[:chain.index(docs_sync)]
+    ok_post = all(
+        set(git("diff", "--name-only", f"{c}^..{c}").split())
+        <= set(TOOLS) for c in post)
+    check("V3b post-sync commits tools-only", ok_post,
+          f"{[c[:10] for c in post]}")
 
     for slug, (full, rows_want, chain_want, marks_want, _f) in \
             SPECS.items():
