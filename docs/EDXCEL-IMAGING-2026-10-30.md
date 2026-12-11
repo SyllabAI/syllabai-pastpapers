@@ -4543,3 +4543,164 @@ b016e603 Wave-K amendment blob, preflight re-asserted).
 Base `7ef3aadebc`^ = be315a53 (the addendum-39 tip); execution chain
 be315a53 -> 7ef3aadebc -> 5b662c05 -> 38681ae0d6 -> 09687638 -> 031ae13d ->
 this addendum.
+
+## Wave M probe: the K4 class re-identified — the existing broken-CMap OCR route, no lib change (Task 46 addendum 41, 2026-12-11)
+
+Operator directive: *"Proceed with Wave M"* (2026-12-11, gateway trace
+`1a265b6d10e25d79`, session `web-0f4fd8ca`) — opens the K4 forensics
+session of record (addenda 36/39/40: 2012-06/4HB0-01/02, the
+body-anchor design candidate).
+
+Session open: recycle #12 — local main stale, worktree gutted (55,277
+tracked paths staged as deleted), sparse-checkout config lost (patterns
+file gone; `core.sparseCheckout` unset). The recovery playbook ran:
+fetch (origin/main `2149c118` = the addendum-40 tip incl. the three
+tools-only verify syncs), sparse re-arm (root files + `scripts/` +
+`docs/` + the 2 session dirs), `read-tree` + `update-ref` pure-ff +
+`checkout -f` (1.6s, status 0). Preflight green: HEAD == origin ==
+`2149c118`; lib blob unchanged @HEAD (no lib commit since `38681ae0d6`).
+
+### Forensics — the garbled-layer proof and the true geometry
+
+The stage blobs were `git cat-file`-extracted to `wave_m_k4/pdfs/`
+(qp/ms/manifest x2, all sha-verified vs the manifests) and every tool
+ran against the stage paths (`render_session` opens the given paths
+only; no repo materialization — the Wave-L environment lesson applied
+unchanged).
+
+**The raw text layer is CID-garbled wholesale** (subset fonts
+`MyriadPro-Regular-OV-SPK` / `MyriadPro-Bold-OV-XPKXCA(-OV-SQK)` — the
+addendum-5 broken-CMap class). Demonstrations of record:
+
+- 4HB0-01 cover: raw text head `);5 >(5 | )$; >(5 | 5$; C+>5...`
+  (gibberish — the default `ref_check='text'` refusal); the 400dpi OCR
+  head reads "International GCSE Biology Human Unit: 4HBO Paper: 01 ...
+  Tuesday 8 May 2012 — Afternoon ... 4HB0/01" — the manifest identity
+  (`official_reference 4HB0/01`, `series.normalized 2012-06`)
+  corroborated from the printed cover.
+- 4HB0-01 p8: RAW carries four identical `9` words at x85.7,
+  y 257/277/297/317 (20pt spacing) — the OCR of the same page shows the
+  true glyphs `1 2 3 4` at x 106.6-107.3, y 258.3-318.4 (the printed
+  (a)-(d) sub-labels): wrong digits at wrong positions.
+- 4HB0-01 p15: RAW `5` at x42.4 y62.4 — OCR `7` at x43.0 y63.7 (the
+  raw layer is not even consistently wrong: some glyphs decode
+  identity, others don't — classic partial-identity broken CMap; this
+  is how the frozen DP chained a truncated `[9]`/`[8]` run).
+- 4HB0-02: RAW p4 `8`@42.4 → true `2`@43.0; RAW p6 `7`@42.4 → true
+  `3`@43.0.
+
+**The TRUE question labels sit in a single left column** (400dpi OCR,
+`ocr_doc_text` — the lib's broken-CMap producer): 4HB0-01 q1..q12 at
+pages 2/6/7/10/12/14/15/16/18/20/22/24, x0 42.4-43.7 (= frame.x0
+34.9 + 7.5..+8.8, inside the default zone cap +20), y 62.4-85.7 (each
+question's start page), ink 0.43-0.64 (>= `OCR_BOLD_INK` 0.30 ->
+`OCR-Bold`), OCR size 10.9-11.4 (inside 10.5-12.6). 4HB0-02 q1..q6 at
+pages 2/4/6/9/10/12, same column, ink 0.53-0.58. **Every default
+`task44` gate admits the true chain and rejects the noise**: the only
+other gutter-zone OCR digits are wrapped body lines (4HB0-01 p10 `30`
+= the "30 minutes" graph-axis sentence fragment at x43.0 y560.0,
+ink 0.35) and non-digit garbage (`TOUCA`, `Mth`) — the regex/DP gates
+exclude all of them (the `30` cannot join the strictly-increasing
+1..12 chain; the DP length argument discards it).
+
+**Re-classification of record (corrects addenda 36/39/40)**: K4 is NOT
+a mixed-geometry class needing a body-anchored marker route. The
+addendum-36/39 "Bold gutter digits at x0=42.4 / Regular labels at
+x0=85.7 / x0=111.7" record was measured on the GARBLED layer — those
+x0 84-135 "labels" are garbled body glyphs, not question numbers. The
+true geometry is a single standard gutter column fully inside the
+frozen gates. The K4 body-anchor flag DISSOLVES: the route is the
+existing `qp_text_source='ocr'` broken-CMap instrumentation
+(lib `c18c3509`, addendum-5 4PH0 wave) with **zero lib change**.
+
+The MS sides carry CLEAN text layers ("Mark Scheme (Results) Summer
+2012 International GCSE Human Biology (4HB0) Paper 01" renders
+verbatim; the `Question number | Answer | Notes | Marks` table headers
+extract) — the frozen default MS route works untouched.
+
+### Baseline + route matrix (probe of record)
+
+Baseline `frozen_text` (`ref_check='ratified'`, `qp_text_source='pdf'`)
+reproduces the recorded geometry refusals VERBATIM in both dirs:
+`QP marker run not 1..N: [9]` (4HB0-01) / `[8]` (4HB0-02) — the
+partially-identity garbled chains.
+
+Route matrix (fresh interpreter per dir x route, probe trees outside
+the repo at `wave_m_k4/probe/renders/`):
+
+| route | 4HB0-01 | 4HB0-02 |
+|---|---|---|
+| `frozen_text` | TrimError run not 1..N: [9] | TrimError run not 1..N: [8] |
+| `ocr_default` (ref_check='ratified', qp_text_source='ocr', defaults) | **GREEN 48 rows/48 PNGs, 53.8s** | **GREEN 28 rows/28 PNGs, 25.2s** |
+| `ocr_widest` (body_extent_mode='widest') | GREEN, byte-identical to modal | GREEN, byte-identical to modal |
+
+`modal` vs `widest`: INDEX + every PNG byte-identical in both dirs
+(sha-compared) — the gold-standard `modal` default is the extent of
+record; `widest` is inert here.
+
+### Phase A evidence (the `ocr_default` trees)
+
+- **Chains**: 4HB0-01 qp 1..12 + ms 1..12; 4HB0-02 qp 1..6 + ms 1..6
+  (both sides complete, no cont anomalies). Row splits: 4HB0-01 qp
+  24 = 1 page + 23 crops, ms 24 = 2 pages + 22 crops; 4HB0-02 qp
+  14 = 1 page + 13 crops, ms 14 = 2 pages + 12 crops. 76 PNGs + 2
+  INDEX.jsonl = 78 files projected.
+- **G10 marks reconciliation EXACT on both dirs** (computed twice:
+  from the OCR footer events and from the placed rows' `q.marks`):
+  4HB0-01 QP numbered footers {1:10, 2:10, 3:20, 4:14, 5:16, 6:4,
+  7:4, 8:6, 9:11, 10:8, 11:7, 12:10} == the MS `Total N marks`
+  sequence [10,10,20,14,16,4,4,6,11,8,7,10] — per-question exact,
+  both sides sum 120. 4HB0-02 {1:10, 2:10, 3:15, 4:7, 5:8, 6:10} ==
+  [10,10,15,7,8,10], both sum 60. The numbered-footer recovery under
+  OCR also validates the open-question/footer machinery on this
+  template (every footer lands on its question's final content page:
+  q1 p5, q2 p6, q3 p9, q4 p11, q5 p13, q6 p14, q7 p15, q8 p16, q9
+  p19, q10 p21, q11 p23, q12 p25).
+- **Blank-page dispositions**: 4HB0-01 pages 17/26/27/28 and 4HB0-02
+  pages 15/16 carry no crops — p17 is literally "BLANK PAGE"
+  (visual check; the raw layer cannot even say so — its words are
+  `,5` `$`), 26-28/15-16 are frame-only end-of-paper blanks
+  (ink_frac ~0.019 vs 0.0905 content). The recorded blank-page-drop
+  discipline applies.
+- **Visual spot checks**: qp_q01_p02 crop carries the full question
+  (instructions + (a) MCQ + (b) trachea-cell diagram + options +
+  marks) — trim-v3 ink-bounded, frame-stripped; ms_q01_p03 crop
+  carries the 1(a)..1(j) mark-table rows with the marks column; p16
+  content + `(Total for Question 8 = 6 marks)` footer confirmed.
+- **Schema parity vs shipped rows** (diffed against the Wave-L
+  2019-06/4IT1-02 INDEX): keysets identical except `q.marks`, which
+  is the second ATTESTED keyset (2020-06/4MA1-1H gold dir carries
+  `marks` on every QP crop row) — present here because the footers
+  are numbered. The static `source_pdf.note` boilerplate matches the
+  shipped text verbatim (the broken-CMap 2013-06/4PH0-1P placement
+  carries the same note).
+- **Identity/ref_check**: `ref_check='ratified'` stands on the
+  manifests' recorded operator ratification (2026-09-15, date_rule
+  class, `operator_ratification.status: ratified`) + the OCR cover
+  corroboration above (first independent read of these covers since
+  intake — the raw layer never carried the reference).
+
+### Wave M proposal (awaiting operator ratify)
+
+- **No lib commit** (the first zero-lib-change wave since L-c): the
+  route is `render_session(..., ref_check='ratified',
+  qp_text_source='ocr')` with every other parameter defaulted —
+  already in the lib blob @HEAD (`38681ae0d6` lineage, unchanged).
+- **Phase A**: re-render both dirs at HEAD into fresh stage trees
+  (fresh interpreters), assert row-for-row equality vs the probe
+  staging (modulo `src.repo` head) + the 10-gate QA at HEAD.
+- **Phase B**: single family commit `4hb0` — 2 dirs, 78 files
+  (76 PNGs + 2 INDEX.jsonl), append-only (+78/-0); then the docs
+  addendum-42 execution record + tools sync commit, pushed; final
+  verify.
+- Census projection: pearson qp 2,004 -> 2,006/3,173, ms 1,973 ->
+  1,975/3,132; the 4hb0 lane completes at 26/26 — the K4 pair is the
+  lane's entire remaining gap (24/26 imaged at the addendum-40 tip;
+  lane census vs origin tree, both computed for this addendum).
+- Probe tools committed with this addendum for recycle-survival:
+  `scripts/task46_41_k4_{forensics,worker,probe}.py` (stage trees
+  `wave_m_k4/` outside the repo, the established convention).
+
+Base `2149c118` (the addendum-40 tip). Probe chain of record:
+forensics (garbling proof + true geometry) -> baseline reproduction
+verbatim -> route matrix -> Phase A evidence -> this proposal.
