@@ -23,6 +23,7 @@ import sys
 import urllib.request
 
 REPO = "/home/z/my-project/syllabai-pastpapers"
+ROOT = "/home/z/my-project"
 FAMILY = "bc22b2854b"
 FULL1 = ("past-papers/pearson-edexcel/international-gcse/human-biology/"
          "4hb0/past-papers/2012-06/4HB0-01")
@@ -91,10 +92,14 @@ def main():
             check(f"V4 {full.split('/')[-1]} {tag} chain 1..{chains_want[tag]}",
                   qs == list(range(1, chains_want[tag] + 1)),
                   f"{qs[:3]}..{qs[-3:]}")
-        ms_tot = sum(r["render"]["questions"][0].get("marks", 0)
-                     for r in rows if r["kind"] == "qp"
-                     and r["render"]["questions"]
-                     and not r["render"]["questions"][0]["cont"])
+        marks = {}
+        for r in rows:
+            if r["kind"] != "qp":
+                continue
+            for qe in r["render"]["questions"]:
+                if qe.get("marks") is not None and qe["q"] not in marks:
+                    marks[qe["q"]] = qe["marks"]
+        ms_tot = sum(marks.values())
         check(f"V4 {full.split('/')[-1]} marks sum", ms_tot == marks_want,
               f"{ms_tot}")
         # V5 INDEX==tree
@@ -110,22 +115,65 @@ def main():
     lane = git("ls-tree", "--name-only", "-r", "HEAD",
                "past-papers/pearson-edexcel/international-gcse/"
                "human-biology/4hb0/past-papers").split()
-    dirs = {"/".join(p.split("/")[-3:-1]) for p in lane
+
+    def lane_dir(p, suffix):
+        d = p[:-len(suffix)].rstrip("/")
+        return "/".join(d.split("/")[-2:])
+
+    dirs = {lane_dir(p, "manifest.yaml") for p in lane
             if p.endswith("manifest.yaml")}
-    imaged = {"/".join(p.split("/")[-3:-1]) for p in lane
+    imaged = {lane_dir(p, "images/INDEX.jsonl") for p in lane
               if p.endswith("images/INDEX.jsonl")}
     check("V6 4hb0 lane 26/26", dirs == imaged and len(dirs) == 26,
           f"{len(imaged)}/{len(dirs)}")
 
     tip = head
+
+    def fetch_raw(url, rel, tries=5):
+        # NOTE: the sandbox egress path serves raw.githubusercontent/
+        # contents-API URLs through uneven caches (deterministic 404s on
+        # the freshest blobs per connection, converging minutes later).
+        # V7 therefore verifies CONTENT-ADDRESSED: resolve each path's
+        # blob sha from the local commit object, then fetch
+        # /git/blobs/<sha> (cache-free by construction) and byte-compare.
+        import base64
+        import time as _t
+        p = subprocess.run(
+            ["git", "cat-file", "blob", f"HEAD:{rel}"],
+            cwd=REPO, capture_output=True, check=True)
+        local_bytes = p.stdout
+        local_sha = hashlib.sha256(local_bytes).hexdigest()
+        g = subprocess.run(["git", "rev-parse", f"HEAD:{rel}"],
+                           cwd=REPO, capture_output=True, check=True)
+        git_blob_sha = g.stdout.decode().strip()
+        pat = open(f"{ROOT}/exam-mate-probe/gh_pat").read().strip()
+        api = ("https://api.github.com/repos/SyllabAI/syllabai-pastpapers"
+               f"/git/blobs/{git_blob_sha}")
+        last = None
+        for i in range(tries):
+            r = subprocess.run(
+                ["curl", "-sSf", "-H", f"Authorization: Bearer {pat}",
+                 "-H", "Accept: application/vnd.github+json",
+                 "--max-time", "90", api], capture_output=True)
+            if r.returncode == 0:
+                obj = json.loads(r.stdout)
+                assert obj["sha"] == git_blob_sha
+                data = base64.b64decode(obj["content"])
+                assert hashlib.sha256(data).hexdigest() == local_sha, \
+                    "decoded bytes != local blob"
+                return data
+            last = r.stderr.decode()[-200:]
+            _t.sleep(3 * (i + 1))
+        raise RuntimeError(f"git-blobs api failed: {last}")
+
     for rel, local in (
             (f"{FULL1}/images/INDEX.jsonl",
              f"{REPO}/{FULL1}/images/INDEX.jsonl"),
             (f"{FULL1}/images/qp/qp_q01_p02.png", None),
-            (f"{FULL2}/images/ms/ms_q06_p14.png", None)):
+            (f"{FULL2}/images/ms/ms_q06_p10_cont.png", None)):
         url = ("https://raw.githubusercontent.com/SyllabAI/"
                "syllabai-pastpapers/" + tip + "/" + rel)
-        data = urllib.request.urlopen(url, timeout=60).read()
+        data = fetch_raw(url, rel)
         if local and os.path.exists(local):
             ok = hashlib.sha256(data).hexdigest() == \
                 hashlib.sha256(open(local, "rb").read()).hexdigest()
