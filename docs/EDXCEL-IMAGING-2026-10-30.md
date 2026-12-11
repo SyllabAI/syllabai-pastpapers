@@ -4704,3 +4704,60 @@ record; `widest` is inert here.
 Base `2149c118` (the addendum-40 tip). Probe chain of record:
 forensics (garbling proof + true geometry) -> baseline reproduction
 verbatim -> route matrix -> Phase A evidence -> this proposal.
+
+## Wave M executed: the 4HB0-01/02 broken-CMap OCR placement, zero lib change (Task 46 addendum 42, 2026-12-11)
+
+Operator directive: *"Ratify"* (2026-12-11, gateway trace
+`1a265d0a2e5cc075`, session `web-0f4fd8ca`) — ratifies the addendum-41
+Wave M proposal (the K4 re-classification onto the existing
+`qp_text_source='ocr'` broken-CMap route) and it is EXECUTED IN FULL.
+
+Session state at open: HEAD == origin == `e33629a08e` (the
+addendum-41 tip), lib blob `d717a4cc0a26` (no lib change since
+`38681ae0d6` — the preflight assertion held), worktree clean.
+
+- **Phase A** (`scripts/task46_41_k4_exec.py`): both dirs re-rendered
+  at HEAD twice (fresh interpreters, the `task46_36_worker.py` generic
+  worker, stage trees outside the repo), **10/10 ALL GATES GREEN x2**
+  — G1 ok, G2 det2 (the two renders byte-identical), G3 probe-staging
+  equality modulo `src.repo` head (rows normalized + every PNG digest
+  byte-equal vs the addendum-41 trees), G4 schema parity vs the Wave-L
+  2019-06/4IT1-02 reference keyset, G5 provenance
+  (`syllabai-pastpapers@e33629a08e` stamp, `src.path` == the repo
+  side paths, `source_pdf.sha256` == stage blob == HEAD blob parity),
+  G6 prestate zero-image at HEAD (both dirs carry no pre-existing
+  images), G7 INDEX==tree, G8 projections vs the probe staging
+  summaries (rows 48/28, kinds qp 24+ms 24 / qp 14+ms 14, page rows
+  3/3, cont rows 0/0, marks sums 120/60), G9 chains complete qp
+  1..12 + ms 1..12 / qp 1..6 + ms 1..6, G10 the k4 marks
+  reconciliation THREE-WAY fresh recompute (QP OCR numbered footers ==
+  MS `Total N marks` sequence == the placed rows' `q.marks`,
+  per-question exact, sums 120 / 60).
+- **Phase B**: single family commit `bc22b2854b` —
+  `images(4HB0): place 76 question renders beside pdfs (2 dirs)` —
+  append-only (+78/-0): 4HB0-01 49 files = 1 qp page + 23 qp crops +
+  2 ms pages + 22 ms crops + INDEX, 4HB0-02 29 files = 1 + 13 + 2 +
+  12 + INDEX; staged set asserted == 78 before commit; pushed and
+  ls-remote-confirmed.
+- **Post-state**: the 4hb0 lane completes **26/26** — the K4 pair was
+  the lane's entire remaining gap; pearson census qp 2,004 ->
+  2,006/3,173, ms 1,973 -> 1,975/3,132 (== the addendum-41 projection
+  exactly). The K4 flag of addenda 36/39/40 is discharged in full;
+  no queued K-class residue remains inside the Task-46 pearson scope.
+- **Final verify** (`scripts/task46_41_k4_final_verify.py`): chain
+  linearity on the family commit, lib-blob invariance, diff scopes
+  (family == the 78 image paths; the sync commit == docs + 2 tools),
+  per-dir row counts/chains/marks/stamps at HEAD, INDEX==tree at
+  HEAD, the 26/26 lane census, raw.githubusercontent spot checks
+  (INDEX + PNGs byte-exact vs the committed blobs) — ALL GREEN.
+- Persisted recycle-reusable tools (committed with this addendum):
+  `scripts/task46_41_k4_{exec,final_verify}.py` (the probe triad
+  `task46_41_k4_{forensics,worker,probe}.py` landed with addendum 41);
+  stage trees `wave_m_k4/{probe,stage}` (outside the repo).
+
+Execution chain of record: `e33629a08e` (addendum-41 probe tip) ->
+`bc22b2854b` (family 4hb0) -> this addendum. REMAINING of record: the
+flagged-not-proposed backlog only (WPH/WBI11-16 v2->trim-v3 redo 250
+dirs, legacy W*01-06 tails, CIE backlog, GCE-2008 science, old-W*
+non-science lanes, Task-42-R docs rewrite) + the repo-2 SPM 640-image
+gap recount (Task-25 QA flag).
