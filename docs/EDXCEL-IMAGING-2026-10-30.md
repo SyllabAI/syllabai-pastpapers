@@ -4918,3 +4918,88 @@ and failed only the literal ref check — which was doing its job.
 Base `e6c2b4b5` (the addendum-42 tip). Probe chain of record: format
 census -> re-gate matrix -> OCR-route matrix -> identity forensics ->
 per-class root causes -> this proposal.
+
+
+## Wave N executed: the 8-dir frozen-route placement, zero lib change (Task 46 addendum 44, 2026-12-12)
+
+Operator directive: *"Ratify"* (2026-12-12, gateway trace
+`1a2664ada1b5e3d1`, session `web-0f4fd8ca`) — ratifies the addendum-43
+Wave N proposal N-a (the 8 frozen-route GREEN dirs, 5 families, replace
+semantics) and it is EXECUTED IN FULL.
+
+Session state at open: HEAD == origin == `37812141d7` (the
+addendum-43 tip), lib blob `d717a4cc0a26` (no lib change in the Wave-L
+lineage — the preflight assertion held), worktree clean under a
+sparse-checkout discipline; the `e6c2b4b5..37812141d7`
+diff verified docs+tools-only, so the corpus (and with it every
+addendum-43 census/re-gate record) carried over byte-for-byte.
+
+- **Phase A** (`scripts/task46_44_wn_exec.py`): the 8 dirs re-rendered
+  at HEAD twice (fresh interpreters, the `task46_36_worker.py` generic
+  worker, stage trees `wave_n_stage/exec/` outside the repo),
+  **10/10 ALL GATES GREEN x8** — G1 ok; G2 det2 (the two renders
+  byte-identical per dir); G3 probe-staging equality modulo `src.repo`
+  head (rows normalized + every PNG digest byte-equal vs the
+  addendum-43 `wave_n_stage/renders/frozen_text_*` trees); G4 schema
+  parity vs the Wave-L 2019-06/4IT1-02 reference keyset; G5 provenance
+  (`syllabai-pastpapers@37812141d7` stamp, `src.path` == the repo side paths,
+  `source_pdf.sha256` == stage blob == HEAD blob parity); G6 prestate
+  v2-tree (each dir carries its recorded v2 images/INDEX at HEAD —
+  replace semantics, NOT append-only); G7 INDEX==tree; G8 projections
+  vs the addendum-43 table (rows 32/37/73/72/69/58/78/61) AND vs the
+  recomputed probe-staging projections (rows per kind, page/cont rows,
+  PNG counts, marks per question); G9 chains complete qp+ms (wbi13
+  1..3 x2, wbi15 1..8, wph12-01A 1..18, wph14-01A 1..17, wph15
+  1..21/1..21/1..20); G10 marks reconciliation fresh recompute
+  per-question exact (QP text-layer numbered footers == the placed
+  rows' `q.marks`, sums 50/50/81/80/90/90/90/90) with ONE AMENDMENT OF
+  RECORD: the Wave-M template's MS channel (`Total N marks` text
+  totals) is STRUCTURALLY ABSENT in these IAL science MS documents —
+  the canonical `ms_total_rows` extractor finds 0 total rows across
+  every MS page of all 8 dirs and the MS rows carry no marks payload;
+  the proposal's MS-total clause was a Wave-M template carry-over that
+  the addendum-43 re-gate table (QP footer sums only, no MS-total
+  column) never substantiated. The gate asserts the absence fresh per
+  dir (fail-loud if any MS total channel appears) and the MS-side load
+  stays on G9 (chains 1..N). Recorded as a corpus fact, not a lib
+  extension.
+- **Phase B**: five per-family corrective commits (replace semantics —
+  the math-2018 redo pattern; superseded v2 blobs unreferenced, main
+  never rewritten), staged scope asserted == the expected D/A/M sets
+  per dir before each commit:
+  - `80efbd77d4` `images(wbi13): trim-v3 question renders replace v2 in 2 dir(s)(WBI13-01, WBI13-01)
+  - `5cd0994d2c` `images(wbi15): trim-v3 question renders replace v2 in 1 dir(s)(WBI15-01)
+  - `23374d93fc` `images(wph12): trim-v3 question renders replace v2 in 1 dir(s)(WPH12-01A)
+  - `eb59e56a23` `images(wph14): trim-v3 question renders replace v2 in 1 dir(s)(WPH14-01A)
+  - `0366cde9ec` `images(wph15): trim-v3 question renders replace v2 in 3 dir(s)(WPH15-01, WPH15-01A, WPH15-01)
+  pushed and ls-remote-confirmed.
+- **Post-state**: the 12 WPH/WBI families census 278 INDEX dirs =
+  270 trim-v3 +
+  8 v2, zero mixed (the recorded
+  16-dir refusal queue halves; the remaining 8 are exactly the
+  flagged-not-executed classes of addendum-43: 4 old-spec misfiles,
+  wbi14-2026-06 OCR q1 subclass, 3 lib-extension dirs). pearson census
+  qp 2,006 -> 2014/3,173, ms 1,975 ->
+  1983/3,132 (delta == the N-a payload: 8 dirs
+  both sides). The v2 residue inside the Task-46 pearson scope is now
+  exactly the flagged classes with root causes of record.
+- **Final verify** (`scripts/task46_44_wn_final_verify.py`): chain
+  linearity on the 5 family commits + the sync commit, lib-blob
+  invariance, per-family diff scopes == exactly the replaced images/
+  subtrees, per-dir counts/chains/marks/stamps at HEAD, INDEX==tree at
+  HEAD, the 12-family census resolution, raw.githubusercontent
+  content-addressed spot checks byte-exact — ALL GREEN.
+- Persisted recycle-reusable tools (committed with this addendum):
+  `scripts/task46_44_wn_{exec,final_verify}.py`; stage trees
+  `wave_n_stage/{exec,reports}` (outside the repo).
+
+Execution chain of record: `37812141d7` (addendum-43 tip) -> 5
+family commits -> this addendum. REMAINING of record: the addendum-43
+flagged-not-proposed lines only (the 4 old-spec misfiles — operator
+corpus decision pending: fetch the true new-spec 2019-06 papers (K-b
+precedent) and/or refile into the zero-image wph06/wbi06 lanes; the
+WCH trio predates this class and stays pending; wbi14-2026-06 OCR
+q1-marker subclass; wph15-2021-01 / wbi15-2026-01A / wph12-2022-01
+lib-extension classes) + the legacy W*01-06 tails, CIE backlog,
+GCE-2008 science, old-W* non-science lanes, Task-42-R docs rewrite +
+the repo-2 SPM 640-image gap recount (Task-25 QA flag).
