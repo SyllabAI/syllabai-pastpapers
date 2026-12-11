@@ -101,7 +101,7 @@ def main():
           "allowed)",
           len(chain) >= 6
           and chain[0] == head
-          and chain[-5:] == [fam_shas[f] for f in FAMILIES]
+          and chain[-5:] == [fam_shas[f] for f in reversed(FAMILIES)]
           and ok_mid,
           f"{len(chain)} commits: {[c[:10] for c in reversed(chain)]}")
     lib = git("rev-parse", "HEAD:scripts/pp_2121_trim_lib.py").strip()
