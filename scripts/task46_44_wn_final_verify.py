@@ -90,18 +90,26 @@ def main():
     check("V1 HEAD==origin", head == remote, f"{head[:10]}")
     chain = git("log", "--format=%H",
                 f"{BASE_TIP}..{head}").split()
-    # git log is newest-first: chain[-5:] == the 5 family commits oldest-
-    # first; anything between the sync tip and the newest family commit
-    # must be tools-only sync commits (the Wave K convention)
-    mid = chain[1:-5]
+    # git log is newest-first. Locate the docs+tools sync commit (the
+    # newest commit touching DOCS): everything ABOVE it must be
+    # tools-only (Wave K convention), everything BELOW it exactly the 5
+    # family commits oldest-first.
+    docs_sync = None
+    for c in chain:
+        if DOCS in git("diff", "--name-only", f"{c}^..{c}").split():
+            docs_sync = c
+            break
+    idx = chain.index(docs_sync) if docs_sync else -1
+    mid = chain[:idx]
+    below = chain[idx + 1:]
     ok_mid = all(
         set(git("diff", "--name-only", f"{c}^..{c}").split())
         <= set(TOOLS) for c in mid)
-    check("V1b chain linear (5 family + sync on base, tools-only tail "
-          "allowed)",
-          len(chain) >= 6
+    check("V1b chain linear (5 family + docs sync + tools-only tail)",
+          docs_sync is not None
           and chain[0] == head
-          and chain[-5:] == [fam_shas[f] for f in reversed(FAMILIES)]
+          and len(below) == 5
+          and below == [fam_shas[f] for f in reversed(FAMILIES)]
           and ok_mid,
           f"{len(chain)} commits: {[c[:10] for c in reversed(chain)]}")
     lib = git("rev-parse", "HEAD:scripts/pp_2121_trim_lib.py").strip()
