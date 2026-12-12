@@ -5003,3 +5003,181 @@ q1-marker subclass; wph15-2021-01 / wbi15-2026-01A / wph12-2022-01
 lib-extension classes) + the legacy W*01-06 tails, CIE backlog,
 GCE-2008 science, old-W* non-science lanes, Task-42-R docs rewrite +
 the repo-2 SPM 640-image gap recount (Task-25 QA flag).
+
+
+## Wave O probe: the 4-dir refusal residue resolved — 2 dirs close on ratified modes zero-lib, 1 dir closes on a gated OCR normalization, 1 dir is a two-sided extension residue (Task 46 addendum 45, 2026-12-12)
+
+Operator directive: *"proceed with next"* (2026-12-12, gateway trace
+`1a269bc0bc0b3b01`, session `web-0f4fd8ca`) — the first directive after
+Wave N closed the 8-dir frozen-route payload (addendum 44). The
+remaining-of-record list headed with the addendum-43 flagged-not-proposed
+lines, so Wave O opened as their probe: the 4 genuine refusal dirs
+(wph15-2021-01 q3miss, wbi15-2026-01A dprun, wph12-2022-01 ms910,
+wbi14-2026-06 ocrq1) plus the misfile corpus decision pack.
+
+Session open: recycle #13 — local main stale at `ab92cee6`, worktree
+gutted (55,277 staged deletions, sparse config lost), fetch advanced
+origin/main `ab92cee6..b7c152eb` (483 commits; the addendum-44 tip incl.
+its verify-tool syncs). Recovery variant of record: update-ref pure-ff +
+read-tree origin/main under re-armed sparse patterns (`/*`, `!/past-papers/`)
++ surgical `git show` materialization of `scripts/` (86 files), `docs/`
+(37) and the root files — `git checkout -f HEAD -- .` (the pathspec form)
+timed out twice (300s/480s) walking the full 184k-entry index; the
+playbook lesson is to run the pathspec-less `checkout -f HEAD` (skip-worktree
+fast path) or the git-show loop. Preflight green: HEAD == origin ==
+`b7c152eb`; lib blob byte-verified `d717a4cc0a26` (no lib change in the
+Wave-L lineage, the preflight assertion held).
+
+### Route matrix (probe of record, base `b7c152eb`)
+
+`scripts/task46_45_wo_{materialize,worker,probe,forensics}.py`; stage
+trees `wave_o_stage/` outside the repo (pdfs sha-pinned vs the git blobs,
+lib variants, renders, forensics JSONs). Fresh interpreter per dir x
+route; every frozen_text refusal reproduced VERBATIM first:
+
+| dir | frozen_text (reproduction) | candidate closure route | result |
+|---|---|---|---|
+| wph15 2021-01 WPH15-01 | `QP: run max 2 != expected 20` | `qp_marker_mode='boldwaive'` (the ratified Wave-K Regular-gutter-digit mode) | **GREEN 63 rows, chains qp/ms 1..20/1..20, marks 90 per-question exact, det2 byte-identical** |
+| wph12 2022-01 WPH12-01 | `MS: run max 8 != expected 18` | `ms_marker_mode='legacy24'` (the ratified low-side widening) | **GREEN 56 rows, chains qp/ms 1..18/1..18, marks 80 per-question exact, det2 byte-identical** |
+| wbi14 2026-06 WBI14-01 | `page-1/2 text does not carry the paper reference` (scan: no text layer; the dir's route is ocr_raster) | ocr_raster + **gated OCR marker-word paren normalization** (lib variant, one gated branch) | **GREEN 70 rows, chains qp/ms 1..8/1..8, marks 90 per-question exact, det2 byte-identical** |
+| wbi15 2026-06 WBI15-01A | `QP marker run not 1..N: [8]` | `qp_marker_mode='booklet'` (the ratified section-restart mode) | still refuses (`QP booklet run not 1..N: [1, 2, 2, 2, 2, 2, 2, 2, 3, ...]` — the same-q repeats enter the widened zone); **NOT closed** |
+
+ms_headerrow on wph12-2022-01 still refuses verbatim (evidence that the
+header-row mode does not touch this geometry); the psm-4 and dpi-600 OCR
+variants on wbi14-2026-06 both FAIL differently (psm 4 loses the 2..8
+gutter markers wholesale — `QP: run max 1 != expected 8`; dpi 600 recovers
+the q1 marker as a regex-valid `1.` but degrades the q5 footer digits to
+`°`, losing its marks payload — marks 81/90) — the stock psm6/dpi400 OCR
+plus the gated normalization is the only config closing BOTH channels.
+
+### The boldwaive closure (wph15-2021-01) — measured
+
+q3's number sits inside the single Regular span `"3 The penetration of
+matter by radiation depends on the ionising power of the radiation. "`
+(TimesNewRomanPSMT, size 12.0, x0=42.7 — forensics3 of record). boldwaive
+admits it: the boldwaive census counts 21 candidates total, exactly TWO
+Regular-font — the true q3 and one benign Regular `0` at p5 x0=47.8 that
+cannot join the strictly-increasing DP (it sorts after the 1..4 chain
+openers) and is absorbed as a leftover. The DP resolves exactly 1..20.
+Marks channel = the printed numbered footers (q1..q10 = 1 mark each —
+the 10-MCQ lead — then 2/6/4/5/6/7/9/13/14/14), placed `q.marks`
+per-question exact, sum 90 (fresh recompute twice: footer lines and
+placed rows).
+
+### The legacy24 closure (wph12-2022-01) — measured
+
+MS p5 (the continuation page that lacked the capital `Question` header
+per the addendum-43 record) resolves its anchor to 62.3 (border-anchored;
+the header word found sits at x0 62.3). The true continuation labels `9`
+(x0=47.9, y=55.9) and `10` (x0=47.9, y=132.3) MISS the task44 window low
+side (48.3) by **0.4pt**; the ratified `legacy24` widening (low side
+anchor-24 = 38.3) admits them. Under legacy24 p5 emits (9, y55.9), (10,
+y132.3) plus the three body `11` strays (x0=62.3) — the DP run machinery
+absorbs the strays and the chain resolves 1..18. Marks channel = numbered
+QP footers (q1..q10 = 1 mark each — the 10-MCQ lead — then
+8/7/6/9/8/12/10/10), placed `q.marks` per-question exact, sum 80.
+
+### The ocrparen closure (wbi14-2026-06) — measured, with a correction of record
+
+The QP is a true scan (raster-synthesized frames x0 23.0-29.8; no vector
+frame). At the stock psm6/dpi400 OCR the q1 marker word is `1)` at
+(32.4, 121.1)-(36.4, 129.6) with **ink 0.41** — ABOVE `OCR_BOLD_INK`
+0.30, and scan_mode waives the Bold gate anyway. **CORRECTION of
+addendum 43**: the recorded root cause "ink fraction below the boldness
+proxy threshold" is wrong on the route evidence — the actual killer is
+the `QP_MARKER_RE` fullmatch on the fused closing paren (`1)` is not a
+valid spelling). The gated fix (lib variant `lib_ocrparen`, the proposed
+O-b commit): inside `qp_markers`, ONLY on OCR-attached pages
+(`_OCR_TEXT.get(pv.xref) is not None`), a word failing the base
+fullmatch may retry after stripping ONE trailing `)` when the remainder
+fullmatches and the word is <=4 chars. Every other gate unchanged;
+non-OCR behavior bit-identical; the 2..8 markers and the 1..8 footer
+channel (marks 10/9/10/9/9/12/15/16, sum 90) all ride the stock
+psm6/dpi400 OCR unchanged. Visual spot check: qp_q01_p02 crop carries
+the full q1 (HIV/TMV structure table) — trim-v3 ink-bounded.
+
+### The two-sided residue (wbi15-2026-01A) — measured root causes, correction of record
+
+QP side: every gutter candidate is a clean `MyriadPro-Bold` digit at
+x0=42.5 (= fr.x0+7.5, the standard gutter; fr.x0=35.0 on all 46 framed
+pages; only 1/20/26 frameless). **CORRECTION of addendum 43**: the
+recorded "p2 marker x-drift (x0=72.1)" mis-read the marker's y0 as x0 —
+there is no x-drift. The true QP-side failure: the template repeats each
+question's gutter label on every page/block of the question (p2 five `1`
+markers, p4 five `2`s, p19 six `8`s...), the DP picks first occurrences
+(run 1: q8 lands p17; run 2: q8 lands p43), and the TRAILING same-q
+repeats beyond each run's first-occurrence window (p18/p19 after run 1;
+p43@y206 below-last-marker and p44-46 after run 2) survive both
+`_absorb_window` spans and compose the refusing `[8]` chain
+(`_absorb_window` bounds = the chain's first/last marker, not the
+section's true end). booklet mode does not close it (the repeats enter
+the widened zone and break the greedy contiguity). MS side starves
+independently: task44 markers only on pages 4, 22-27 (labels at x0=48.0
+admitted there, pages 5-21 emit none) — `MS: run max 1 != expected 8`
+under the QP-derived expected [8, 8]. Closing this dir needs BOTH a QP
+same-q stray-absorption extension (run window = section end, not chain
+end) and an MS-side continuation-anchor/markers investigation — a real
+lib-work wave, now with the full geometry of record.
+
+### The misfile corpus decision pack (operator decision pending, evidence refreshed at HEAD)
+
+The 4 old-spec misfiles (addendum-43 cover reads; manifests claim the
+new-spec refs WBI16/01, WPH14/01, WPH15/01, WPH16/01): all four dirs'
+qp.pdf AND ms.pdf byte-differ from the old-spec lanes' own 2019-06
+copies (fresh blob-sha verification at `b7c152eb`, all 8 pairs) — they
+are not duplicates of the old-spec lane files. The refile lanes: wph06
+2019-06 and wbi06 2019-06 remain ZERO-IMAGE at HEAD (refile targets);
+wph04/wph05 2019-06 are imaged (repo-2-era v2 lineage). June 2019 ran
+both specs; the true new-spec WBI16/01 + WPH14/15/16-01 2019-06 papers
+should exist and be fetchable (the Wave K-b 4CP0-2B/2C QP-fetch
+precedent). Decision options unchanged: (a) fetch the true new-spec
+papers into the four dirs, (b) refile the old-spec copies into the
+zero-image wph06/wbi06 lanes, (c) both (a)+(b). The WCH trio
+(wch14/15/16 2019-06) predates this class and stays pending.
+
+### Wave O proposal (awaiting operator ratify)
+
+- **O-a (executable payload, zero lib change)**: 2 dirs on ratified
+  instrumentation modes — wph15-2021-01 via `qp_marker_mode='boldwaive'`,
+  wph12-2022-01 via `ms_marker_mode='legacy24'` (all other parameters
+  frozen-standard: `ref_check='text'`, `body_extent_mode='widest-family'`,
+  `qp_text_source='pdf'`, `qp_scan='off'`). Phase A: re-render both dirs
+  at HEAD into fresh stage trees (fresh interpreters, det2 x2), assert
+  row-for-row equality vs the probe staging (modulo `src.repo` head) +
+  the 10-gate QA at HEAD (schema parity vs the Wave-L 4IT1-02 reference
+  keyset, provenance stamp/path/sha, prestate zero-image — both dirs
+  carry no images at HEAD, replace semantics vacuous, INDEX==tree,
+  projections vs the probe staging, chains qp/ms complete, G10 marks
+  reconciliation fresh recompute per-question exact, sums 90/80, the
+  MS-total channel asserted structurally absent per the addendum-44
+  amendment). Phase B: two per-family commits (wph15, wph12),
+  append-only (+63/-0, +56/-0), push + ls-remote confirm, docs
+  addendum-46 execution record + tools sync commit, final verify.
+- **O-b (one gated lib commit + 1 dir)**: the gated OCR marker-word
+  paren normalization inside `qp_markers` (OCR-attached pages only,
+  single trailing `)`, <=4 chars — the `lib_ocrparen` variant exactly as
+  probed, default behavior bit-identical), then wbi14-2026-06 on the
+  stock OCR route (`ref_check='ratified'`, `qp_text_source='ocr'`,
+  `qp_scan='raster'`, `qp_marker_mode='task44'`, NO psm/dpi change) +
+  Phase A gates + Phase B family commit wbi14 (+70/-0). O-b's lib commit
+  precedes its family commit; both after the O-a placements.
+- **Not proposed for execution (flagged with measured root causes of
+  record)**: wbi15-2026-01A (the two-sided residue — QP trailing same-q
+  absorption + MS-side starvation, the full geometry recorded above);
+  the 4 old-spec misfiles (operator corpus decision (a)/(b)/(c) pending —
+  O-a/O-b do not touch the 2019-06 misfile dirs).
+- Census projection: O-a + O-b close 3 dirs both sides — pearson census
+  qp 2,014 -> 2,017/3,173, ms 1,983 -> 1,986/3,132; the WPH/WBI 12-family
+  format census moves 270 trim-v3 + 8 v2 -> 273 trim-v3 + 5 v2, zero mixed
+  (the residue is then exactly wbi15-2026-01A + the 4 misfile dirs;
+  the exact post-state recomputed at execution).
+- Probe tools committed with this addendum for recycle-survival:
+  `scripts/task46_45_wo_{materialize,worker,probe,forensics}.py`; stage
+  trees `wave_o_stage/` outside the repo (probe renders + reports + the
+  three lib variants `lib_psm4`/`lib_d600`/`lib_ocrparen` kept as
+  evidence).
+
+Base `b7c152eb` (the addendum-44 tip). Probe chain of record: recovery
+preflight -> route matrix (frozen reproductions verbatim -> candidate
+closures) -> det2 determinism -> per-class deep forensics (with the two
+corrections of record) -> misfile pack refresh -> this proposal.
